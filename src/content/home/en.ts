@@ -65,7 +65,7 @@ ${tableau(H)}
 <h2>From reminder to enforcement: the same four steps</h2>
 <ol><li>A reminder from the creditor, with a small capped fee.</li><li>A collection letter from an agency, with a capped collection fee and statutory late interest.</li><li>A decision that makes the debt enforceable: an order to pay, a court judgment or a settlement.</li><li>Enforcement against pay or property, and an entry in a credit register.</li></ol>
 <h2>Country by country</h2>
-${actifs.map((p) => SECTION[p]?.(H) ?? '').join('\n')}
+${actifs.map((p) => `${SECTION[p]?.(H) ?? ''}\n<ul>${PAGES.filter((g) => g.pays === p).map((g) => `<li>${hp(p).a(g.id, g.en.nav)}: ${g.en.card}</li>`).join('')}</ul>`).join('\n')}
 ${manquants.length ? `<h2>${noms(manquants)}</h2>
 <p>${manquants.length > 1 ? 'These countries have their' : 'This country has its'} own enforcement authority, protected income and debt-relief procedure. The calculators will appear here, in the national language as well as English, once every amount has been read in the official source. Until then this site gives no figures for ${manquants.length > 1 ? 'them' : 'it'}.</p>` : ''}
 <h2>About these Nordic debt calculators</h2>
