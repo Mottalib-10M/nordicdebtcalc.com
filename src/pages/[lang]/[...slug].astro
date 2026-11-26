@@ -1,0 +1,16 @@
+---
+/** Pages de contenu : `/sv/<slug>/` (langue du pays) et `/en/<pays>/<slug>/` (anglais). Un fichier de src/content/<pays>/ = deux pages. */
+import ContentPage from '../../components/ContentPage.astro';
+import { PAGES } from '../../lib/guides';
+import { PAYS } from '../../lib/pays';
+import type { PageDef } from '../../lib/guide-types';
+import type { Locale } from '../../i18n/routes';
+export function getStaticPaths() {
+  return PAGES.flatMap((page) => [
+    { params: { lang: PAYS[page.pays].lang, slug: page.local.slug }, props: { page, lang: PAYS[page.pays].lang } },
+    { params: { lang: 'en', slug: `${PAYS[page.pays].segmentEn}/${page.en.slug}` }, props: { page, lang: 'en' } },
+  ]);
+}
+const { page, lang } = Astro.props as { page: PageDef; lang: Locale };
+---
+<ContentPage page={page} lang={lang} />

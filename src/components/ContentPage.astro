@@ -1,0 +1,51 @@
+---
+/**
+ * Rendu d'une page de `src/content/<pays>/` (RECETTE §9.3, §21, trame 2026-11-26 §5) : à l'écran le titre, le chapeau,
+ * l'outil, la réponse (Clamp) et l'éditeur ; le texte de fond va dans <Fond> (slot « fond » de PageLayout), replié,
+ * présent dans le HTML. FAQ, pages liées, sources et encart auteur : PageLayout.
+ */
+import PageLayout from '../layouts/PageLayout.astro';
+import MiniSim from './calc/MiniSim';
+import Clamp from './Clamp.astro';
+import { route, ROUTES, type Locale } from '../i18n/routes';
+import { label } from '../i18n/nav';
+import { t } from '../i18n/ui';
+import { pageById, texte } from '../lib/guides';
+import { helpers } from '../lib/helpers';
+import { PP } from '../lib/engine/params';
+import { PAYS } from '../lib/pays';
+import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+import { AUTHOR_NAME } from '../data/site-config';
+import type { PageDef } from '../lib/guide-types';
+interface Props { page: PageDef; lang: Locale }
+const { page, lang } = Astro.props;
+const x = texte(page, lang)!;
+const ui = t(lang);
+const path = route(page.id, lang);
+const H = helpers(lang, page.pays);
+const resume = x.resume(H).replace(/<[^>]+>/g, '');
+const parts = x.body(H).split(/<!--mini:([A-Za-z0-9_-]+)-->/);
+const faqs = x.faqs(H).map((f) => ({ ...f, q: f.q.replace(/<[^>]+>/g, ''), a: f.a.replace(/<[^>]+>/g, '') }));
+const crumb = lang === 'en' ? `${PAYS[page.pays].nomEn}: ${x.nav}` : x.nav;
+const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: crumb, path }]), webApplicationSchema({ name: x.h1, description: x.description, path, lang })];
+if (faqs.length) jsonLd.push(faqSchema(faqs, lang));
+const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => { const p = pageById(id); return { href: route(id, lang), name: label(id, lang), description: (p && texte(p, lang)?.card) ?? '' }; });
+const sources = page.sources.map((k) => ({ name: PP[page.pays].sources[k].label[lang] ?? PP[page.pays].sources[k].label.en, url: PP[page.pays].sources[k].url }));
+const intro = (typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[^>]+>/g, '');
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: crumb }]}>
+  <article>
+    <div class="hero">
+      <header class="mb-4">
+        <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
+        <p class="mt-2 text-base text-navy-700 sm:text-lg">{intro}</p>
+      </header>
+      <div id="outil" data-outil class="scroll-mt-24"><MiniSim client:load kind={page.mini} lang={lang} idPrefix="outil" defaults={page.outil} /></div>
+    </div>
+    <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={2} class="mb-3 mt-6" />
+    <p class="mb-4 text-sm text-navy-700">{ui.publishedBy} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{ui.independent} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={route('method', lang)} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
+  </article>
+  <Fragment slot="fond">
+    {parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="mini-bloc"><MiniSim client:load kind={p} lang={lang} idPrefix={`b${i}`} /></div>)}
+  </Fragment>
+</PageLayout>

@@ -1,0 +1,24 @@
+{
+  "_lisezmoi": "Site multi-pays : ce fichier porte le personnage d'exemple commun et la date de lecture ; les paramètres légaux et les sources de chaque pays sont dans data/pays-<se|no|dk|fi>.json (une monnaie par pays). Jamais un chiffre en dur dans le code (RECETTE §4).",
+  "year": 2026,
+  "retrieved_at": "2026-11-26",
+  "valid_from": "2026-01-01",
+  "valid_to": "2027-12-31",
+  "sources": {},
+  "exemple": {
+    "_regle": "UN personnage d'exemple pour tout le site (MASTERFACTORY §9.3) : un parent seul avec un enfant de 8 ans, une dette de consommation chez une agence de recouvrement. Site multi-pays (contournement local) : le même personnage, chiffré dans la monnaie de chaque pays (valeurs.<pays>). Montants illustratifs, pas des moyennes officielles. Chaque outil part de ces valeurs (def: EX.<pays>.<champ>).",
+    "description": {
+      "en": "Example for a single parent with one child aged 8",
+      "sv": "Exempel för en ensamstående förälder med ett barn på 8 år",
+      "nb": "Eksempel for en enslig forelder med ett barn på 8 år",
+      "da": "Eksempel for en enlig forsørger med ét barn på 8 år",
+      "fi": "Esimerkki: yksinhuoltaja, jolla on yksi 8-vuotias lapsi"
+    },
+    "valeurs": {
+      "se": { "netPay": 25000, "housing": 8000, "adults": 1, "children": 1, "childAge": 8, "debt": 30000 },
+      "no": { "netPay": 32000, "housing": 11000, "adults": 1, "children": 1, "childAge": 8, "debt": 30000 },
+      "dk": { "netPay": 24000, "housing": 7500, "adults": 1, "children": 1, "childAge": 8, "debt": 30000 },
+      "fi": { "netPay": 2200, "housing": 750, "adults": 1, "children": 1, "childAge": 8, "debt": 3000 }
+    }
+  }
+}

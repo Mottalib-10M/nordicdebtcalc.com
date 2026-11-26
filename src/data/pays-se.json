@@ -1,0 +1,11 @@
+{
+  "_lisezmoi": "Sverige : paramètres légaux 2026 et 2027 (RECETTE §4, §17.4). Chaque valeur porte sa source (clé de « sources ») et a été lue sur la source citée à « retrieved_at » ; « statut » : lu / extrait. 2027 : seulement ce qui est publié ; sinon null.",
+  "retrieved_at": "2026-11-26",
+  "inkasso": { "paminnelse": 60, "inkassokrav": 180, "avbetalningsplan": 170, "forseningsersattning": 450, "src": "inkassokostnadslag" },
+  "drojsmalsranta": { "tillagg": 0.08, "referensranta": [ { "fran": "2026-01-01", "ranta": 0.02 }, { "fran": "2026-07-01", "ranta": 0.02 } ], "src": "rantelag" },
+  "sources": {
+    "inkassokostnadslag": { "url": "https://data.riksdagen.se/dokument/sfs-1981-739.text", "label": { "sv": "Lag (1981:739) om ersättning för inkassokostnader m.m., 2–4 a §§ (riksdagen.se)", "en": "Swedish Act on compensation for debt-collection costs (1981:739), ss. 2–4 a (riksdagen.se)" }, "statut": "lu" },
+    "rantelag": { "url": "https://data.riksdagen.se/dokument/sfs-1975-635.text", "label": { "sv": "Räntelag (1975:635), 3, 4, 6 och 9 §§ (riksdagen.se)", "en": "Swedish Interest Act (1975:635), ss. 3, 4, 6 and 9 (riksdagen.se)" }, "statut": "lu" },
+    "referensranta": { "url": "https://www.riksbank.se/sv/statistik/rantor-och-valutakurser/referensranta/", "label": { "sv": "Riksbanken – referensränta", "en": "Sveriges Riksbank – reference rate" }, "statut": "lu" }
+  }
+}
