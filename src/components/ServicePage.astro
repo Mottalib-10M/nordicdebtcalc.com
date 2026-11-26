@@ -19,7 +19,7 @@ const sources = PAYS_LISTE.map((p) => `<h3>${lang === 'en' ? PAYS[p].nomEn : PAY
 const [avant, ...reste] = x.html.replace('<!--sources-->', sources).split(/<!--(identite|hebergeur)-->/);
 const jsonLd = noindex ? [] : [webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: t(lang).breadcrumbHome, path: route('home', lang) }, { name: x.h1, path }])];
 ---
-<PageLayout title={x.title} description={x.description} lang={lang} noindex={noindex} jsonLd={jsonLd} breadcrumbs={[{ label: x.h1 }]} showAuthor={service === 'about'}>
+<PageLayout title={x.title} description={x.description} lang={lang} noindex={noindex} jsonLd={jsonLd} breadcrumbs={[{ label: x.h1 }]} showAuthor={service === 'about' || service === 'method'}>
   <div class="prose prose-slate max-w-none">
     <h1>{x.h1}</h1>
     <Fragment set:html={avant} />

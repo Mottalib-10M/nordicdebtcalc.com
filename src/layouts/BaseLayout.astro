@@ -205,6 +205,7 @@ const crumbAside = Astro.slots.has('crumb-aside') ? (await Astro.slots.render('c
             {(GA4_ID || CLARITY_ID) && CONSENT_MODE !== 'none' && <p><button type="button" data-consent-manage class="underline hover:text-navy-900">{consentStrings(lang).manage}</button></p>}
           </div>
         </div>
+        <p class="mt-6 text-xs text-navy-600">{ui.disclaimer}</p>
       </details>
     </footer>
     <script is:inline>(() => { const d = document.querySelector('details[data-pied]'); if (!d) return; const m = matchMedia('(max-width: 767px)'); const f = () => { d.open = !m.matches; }; f(); m.addEventListener?.('change', f); })();</script>

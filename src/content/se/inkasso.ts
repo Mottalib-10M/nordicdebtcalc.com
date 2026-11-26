@@ -47,7 +47,7 @@ export default defineGuide({
     },
     body: (H) => {
       const b = bsp(H);
-      return `<h2>Avgifterna har ett tak</h2>
+      return `<h2>Inkasso: avgifterna har ett tak</h2>
 ${avgifter(H)}
 <p>Beloppen står i ${H.src('inkassokostnadslag', '4 § lagen om ersättning för inkassokostnader')}. Taken gäller per åtgärd, inte per brev: skickar byrån två kravbrev för samma skuld får den ändå bara ersättning för ett krav. Mellan företag gäller dessutom en förseningsersättning, men den får aldrig tas ut av en konsument.</p>
 <h2>Dröjsmålsräntan</h2>
@@ -64,7 +64,7 @@ ${avgifter(H)}
     title: 'Inkasso in Sweden 2026: collection fees and late interest',
     description: 'Inkasso in Sweden 2026: what an unpaid bill costs with the reminder fee, collection fee, instalment plan and statutory late interest. Work out your maximum.',
     h1: 'Inkasso in Sweden: what does an unpaid bill cost now?',
-    intro: 'Enter the debt and how many days late it is. The calculator shows the most a Swedish collection agency may ask you to pay today.',
+    intro: 'Inkasso in Sweden: enter the debt and how many days late it is. The calculator shows the most a Swedish collection agency may ask you to pay today.',
     resume: (H) => {
       const k = H.P.inkasso; const b = bsp(H);
       return `When a bill is passed to inkasso (debt collection) in Sweden, the creditor may add three kinds of fee, each capped by the Act on compensation for debt-collection costs (1981:739): at most ${H.kr(k.paminnelse)} for a written reminder, and only if that fee was agreed when the debt arose; at most ${H.kr(k.inkassokrav)} for the collection demand; and at most ${H.kr(k.avbetalningsplan)} if you agree an instalment plan. On top comes late-payment interest under the Interest Act: the Riksbank reference rate plus eight percentage points, ${H.pct(b.ranteSats)} a year today, running from the due date if it was fixed in advance. A debt of ${H.kr(H.ex.debt)} that is ${DAGAR} days late therefore costs at most ${H.kr(b.totalt)} with a reminder and a demand. Anything more can be disputed. A collection demand is not a decision: only if you neither pay nor dispute can the creditor turn to Kronofogden, the Swedish Enforcement Authority.`;
@@ -80,7 +80,7 @@ ${avgifter(H)}
     },
     body: (H) => {
       const b = bsp(H);
-      return `<h2>The fees are capped</h2>
+      return `<h2>Inkasso in Sweden: the fees are capped</h2>
 ${avgifter(H)}
 <p>The amounts are set in ${H.src('inkassokostnadslag', 'section 4 of the Act on compensation for debt-collection costs')}. The caps apply per step, not per letter: an agency that sends two demand letters for the same debt is still only paid for one demand. Between businesses a fixed late-payment compensation also applies, but it can never be charged to a consumer.</p>
 <h2>Late-payment interest</h2>

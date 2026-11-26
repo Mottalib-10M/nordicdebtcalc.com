@@ -22,7 +22,7 @@ export default defineGuide({
     title: 'Betalningsanmärkning 2026: när försvinner den? Ditt datum',
     description: 'Betalningsanmärkning 2026: räkna ut när en anmärkning för obetald skuld, utslag eller skuldsanering ska tas bort enligt kreditupplysningslagen. Svar direkt.',
     h1: 'Betalningsanmärkning: när försvinner den?',
-    intro: 'Välj vad anmärkningen gäller och när det hände. Räknaren visar den sista dag då uppgiften får finnas kvar.',
+    intro: 'Betalningsanmärkning: välj vad anmärkningen gäller och när det hände. Räknaren visar den sista dag då uppgiften får finnas kvar.',
     resume: (H) => {
       const a = H.P.anmarkning; const b = bsp(H);
       return `En betalningsanmärkning är en uppgift hos ett kreditupplysningsföretag om att du inte har betalat en skuld, till exempel ett utslag från Kronofogden. Kreditupplysningslagen 8 § sätter en yttersta gräns för hur länge uppgiften får sparas om en privatperson: ${H.num(a.privatAr)} år från den dag då händelsen inträffade. Ett utslag i mars ${H.today.slice(0, 4)} ska alltså vara borta senast i mars ${b.datum.slice(0, 4)}. För skuldsanering gäller ${H.num(a.skuldsaneringAr)} år från beslutet att inleda, och för F-skuldsanering ${H.num(a.fSkuldsaneringAr)} år, men om betalningsplanen löper längre ska uppgiften tas bort först när planen slutar. Att du betalar skulden förkortar inte tiden för en anmärkning från ett utslag: uppgiften om att du inte betalade i tid finns kvar. Däremot ska en uppgift som är felaktig rättas eller tas bort direkt, och du har rätt att få veta vilka uppgifter som finns om dig.`;
@@ -33,7 +33,7 @@ export default defineGuide({
       { q: 'Hur ser jag vilka anmärkningar jag har?', a: 'Du har rätt att gratis få veta vilka uppgifter ett kreditupplysningsföretag har om dig. Begär ett registerutdrag direkt från företaget. Hittar du en uppgift som är felaktig eller för gammal kan du kräva att den rättas eller tas bort, och klaga hos Integritetsskyddsmyndigheten om det inte sker.' },
       { q: 'Räknas tiden från skulden eller från utslaget?', a: 'Tiden räknas från den dag då den omständighet som uppgiften gäller inträffade. För ett utslag är det dagen för utslaget, inte dagen då skulden förföll. En uppgift om att någon begärt en kreditupplysning om dig sparas kortare tid, högst ett år.' },
     ],
-    body: (H) => `<h2>Hur länge uppgifterna får sparas</h2>
+    body: (H) => `<h2>Betalningsanmärkning: hur länge uppgifterna får sparas</h2>
 ${tider(H)}
 <p>Tiderna står i ${H.src('kreditupplysningslag', '8 § kreditupplysningslagen')}. De är längsta tider: ett kreditupplysningsföretag får ta bort uppgifter tidigare men aldrig spara dem längre.</p>
 <h2>Var anmärkningen kommer ifrån</h2>
@@ -49,7 +49,7 @@ ${tider(H)}
     title: 'Betalningsanmärkning in Sweden 2026: when is it deleted?',
     description: 'Betalningsanmärkning, the Swedish payment remark, in 2026: when an entry for unpaid debt, a judgment or debt restructuring must be deleted. Get your date.',
     h1: 'Betalningsanmärkning: when does a Swedish payment remark go?',
-    intro: 'Choose what the remark is about and when it happened. The calculator shows the last day the entry may be kept.',
+    intro: 'Betalningsanmärkning in Sweden: choose what the remark is about and when it happened. The calculator shows the last day the entry may be kept.',
     resume: (H) => {
       const a = H.P.anmarkning; const b = bsp(H);
       return `A betalningsanmärkning (payment remark) is an entry held by a Swedish credit reference agency saying that you did not pay a debt, for example after a judgment (utslag) from Kronofogden, the Swedish Enforcement Authority. Section 8 of the Credit Information Act sets the outer limit for how long such an entry about a private person may be kept: ${H.num(a.privatAr)} years from the day of the event. A judgment in March ${H.today.slice(0, 4)} must therefore be gone by March ${b.datum.slice(0, 4)} at the latest. For debt restructuring the limit is ${H.num(a.skuldsaneringAr)} years from the decision to open the case, and ${H.num(a.fSkuldsaneringAr)} years for business owners' F-restructuring, but if the payment plan runs longer the entry is only deleted when the plan ends. Paying the debt does not shorten the period for a remark based on a judgment: the record that you did not pay on time stays. An entry that is wrong must however be corrected or deleted at once, and you are entitled to know what is held about you.`;
@@ -60,7 +60,7 @@ ${tider(H)}
       { q: 'How can I see my payment remarks in Sweden?', a: 'You are entitled to know, free of charge, what a credit reference agency holds about you. Ask the agency for an extract. If you find an entry that is wrong or too old, you can demand that it be corrected or deleted, and complain to the Swedish data protection authority (IMY) if nothing happens.' },
       { q: 'Does the Swedish period run from the debt or from the judgment?', a: 'It runs from the day of the event the entry is about. For a judgment that is the date of the judgment, not the day the debt fell due. An entry saying that someone requested a credit report on you is kept for a shorter time, one year at most.' },
     ],
-    body: (H) => `<h2>How long entries may be kept</h2>
+    body: (H) => `<h2>Betalningsanmärkning in Sweden: how long entries may be kept</h2>
 ${tider(H)}
 <p>The periods are set by ${H.src('kreditupplysningslag', 'section 8 of the Credit Information Act')}. They are maximum periods: an agency may delete an entry earlier but never keep it longer.</p>
 <h2>Where the remark comes from</h2>

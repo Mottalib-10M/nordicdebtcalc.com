@@ -22,7 +22,7 @@ export default defineGuide({
     title: 'Löneutmätning 2026: förbehållsbelopp och vad Kronofogden tar',
     description: 'Löneutmätning 2026: räkna ut förbehållsbeloppet med normalbelopp och boendekostnad, och hur mycket Kronofogden får dra från din lön varje månad. Svar direkt.',
     h1: 'Löneutmätning: hur mycket får du behålla?',
-    intro: 'Skriv in din nettolön och din hyra. Räknaren visar förbehållsbeloppet och vad Kronofogden kan dra varje månad.',
+    intro: 'Löneutmätning: skriv in din nettolön och din hyra. Räknaren visar förbehållsbeloppet och vad Kronofogden kan dra varje månad.',
     resume: (H) => {
       const b = bsp(H);
       return `Vid löneutmätning tar Kronofogden den del av lönen som överstiger förbehållsbeloppet, det du behöver för att leva. Förbehållsbeloppet består enligt utsökningsbalken 7 kap. 4–5 §§ av ett normalbelopp för levnadskostnader plus din faktiska och skäliga boendekostnad. Normalbeloppet bestäms varje år av Kronofogden: för ${H.num(H.P.normalbelopp.ar)} är det ${H.kr(H.P.normalbelopp.ensam)} i månaden för en ensamstående vuxen, ${H.kr(H.P.normalbelopp.sambor)} för makar eller sambor tillsammans och mellan ${H.kr(H.P.normalbelopp.barn[0].belopp)} och ${H.kr(H.P.normalbelopp.barn[H.P.normalbelopp.barn.length - 1].belopp)} per barn beroende på ålder. Lever du med någon delas de gemensamma kostnaderna efter era inkomster. För en ensamstående förälder med ett barn på ${H.num(H.ex.childAge)} år, ${H.kr(H.ex.netPay)} i nettolön och ${H.kr(H.ex.housing)} i hyra blir förbehållsbeloppet ${H.kr(b.totalt)}, och Kronofogden kan dra ${H.kr(b.utmatning)} i månaden. Arbetsgivaren gör avdraget och betalar direkt till Kronofogden.`;
@@ -33,7 +33,7 @@ export default defineGuide({
       { q: 'Kan jag få behålla mer än normalbeloppet?', a: 'Ja, om du har nödvändiga kostnader som normalbeloppet inte täcker, till exempel resor till arbetet, umgänge med barn som bor hos den andra föräldern eller sjukvård. Visa kvitton eller intyg för Kronofogden, som prövar om kostnaden ska läggas till förbehållsbeloppet.' },
       { q: 'Hur länge pågår en löneutmätning?', a: 'Tills skulden är betald eller Kronofogden avslutar utmätningen. Ändras din lön eller din familjesituation kan du begära att förbehållsbeloppet räknas om. Beslutet om löneutmätning skickas till dig och till arbetsgivaren, som drar beloppet vid varje löneutbetalning och betalar det direkt till Kronofogden.' },
     ],
-    body: (H) => `<h2>Normalbeloppen ${H.num(H.P.normalbelopp.ar)}</h2>
+    body: (H) => `<h2>Löneutmätning: normalbeloppen ${H.num(H.P.normalbelopp.ar)}</h2>
 ${tabell(H)}
 <p>Beloppen kommer från ${H.src('kfmfs', 'Kronofogdens föreskrifter KFMFS 2025:1')}. Beloppen för nästa år publiceras normalt mot slutet av året; när de finns läggs de till här.</p>
 <h2>Så räknas förbehållsbeloppet</h2>
@@ -49,7 +49,7 @@ ${tabell(H)}
     title: 'Löneutmätning in Sweden 2026: protected pay and deductions',
     description: 'Löneutmätning, Swedish wage garnishment, in 2026: work out the protected amount from the standard amounts and housing, and what Kronofogden deducts each month.',
     h1: 'Löneutmätning: what you keep under Swedish wage garnishment',
-    intro: 'Enter your net pay and your rent. The calculator shows your protected amount and what Kronofogden can deduct each month.',
+    intro: 'Löneutmätning in Sweden: enter your net pay and your rent. The calculator shows your protected amount and what Kronofogden can deduct each month.',
     resume: (H) => {
       const b = bsp(H);
       return `Under löneutmätning (wage garnishment) in Sweden, Kronofogden, the Swedish Enforcement Authority, takes the part of your pay above the protected amount (förbehållsbelopp), the sum you need to live on. Under chapter 7, sections 4 and 5 of the Enforcement Code, that amount is a standard amount (normalbelopp) for living costs plus your actual and reasonable housing cost. Kronofogden sets the standard amounts every year: for ${H.num(H.P.normalbelopp.ar)} they are ${H.kr(H.P.normalbelopp.ensam)} a month for a single adult, ${H.kr(H.P.normalbelopp.sambor)} for a couple together, and between ${H.kr(H.P.normalbelopp.barn[0].belopp)} and ${H.kr(H.P.normalbelopp.barn[H.P.normalbelopp.barn.length - 1].belopp)} per child depending on age. If you live with a partner, shared costs are split according to your incomes. For a single parent with one child aged ${H.num(H.ex.childAge)}, net pay of ${H.kr(H.ex.netPay)} and rent of ${H.kr(H.ex.housing)}, the protected amount is ${H.kr(b.totalt)} and Kronofogden can deduct ${H.kr(b.utmatning)} a month. Your employer makes the deduction and pays it to Kronofogden.`;
@@ -60,7 +60,7 @@ ${tabell(H)}
       { q: 'Can I keep more than the standard amount in Sweden?', a: 'Yes, if you have necessary costs the standard amount does not cover, such as travel to work, contact with children who live with the other parent, or healthcare. Show receipts or certificates to Kronofogden, which decides whether to add the cost.' },
       { q: 'How long does Swedish wage garnishment last?', a: 'Until the debt is paid or Kronofogden ends the garnishment. If your pay or family situation changes, you can ask for the protected amount to be recalculated. The decision is sent to you and to your employer, who deducts the amount from every pay packet.' },
     ],
-    body: (H) => `<h2>Standard amounts for ${H.num(H.P.normalbelopp.ar)}</h2>
+    body: (H) => `<h2>Löneutmätning in Sweden: standard amounts for ${H.num(H.P.normalbelopp.ar)}</h2>
 ${tabell(H)}
 <p>The amounts come from ${H.src('kfmfs', 'Kronofogden regulation KFMFS 2025:1')}. The next year's amounts are normally published towards the end of the year and will be added here once they are.</p>
 <h2>How the protected amount is worked out</h2>

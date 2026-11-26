@@ -22,7 +22,7 @@ export default defineGuide({
     title: 'Inkassokrav 2026: vad händer om du inte betalar? Alla steg',
     description: 'Inkassokrav 2026: se steg för steg vad som händer om kravet inte betalas, från betalningsföreläggande och utslag till utmätning, och vad varje steg kostar dig.',
     h1: 'Inkassokrav: vad händer om du inte betalar?',
-    intro: 'Skriv in skulden och välj hur långt ärendet går. Räknaren visar vad som har lagts till och vilka följder steget får.',
+    intro: 'Inkassokrav: skriv in skulden och välj hur långt ärendet går. Räknaren visar vad som har lagts till och vilka följder steget får.',
     resume: (H) => {
       const b = bsp(H);
       return `Ett inkassokrav är ett brev där en borgenär eller ett inkassobolag kräver betalt för en förfallen skuld. Det är inget beslut och ger ingen betalningsanmärkning, men det är första steget i en kedja. Betalar eller bestrider du inte, kan borgenären ansöka om betalningsföreläggande hos Kronofogden och betala en ansökningsavgift som läggs på skulden. Svarar du inte där, meddelas utslag, och utslaget ger en betalningsanmärkning som får sparas i upp till ${H.num(H.P.anmarkning.privatAr)} år. Därefter kan borgenären begära utsökning: Kronofogden kan utmäta lön eller egendom, och en grundavgift tas ut för varje år ärendet pågår. För en skuld på ${H.kr(H.ex.debt)} som går hela vägen blir avgifterna minst ${H.kr(b.avgifter)}, innan dröjsmålsräntan räknas in. Det billigaste är nästan alltid att agera vid första brevet: betala det som är riktigt och bestrida resten skriftligt, eller be om en avbetalningsplan.`;
@@ -33,7 +33,7 @@ export default defineGuide({
       { q: 'När blir det en betalningsanmärkning?', a: 'Inte av inkassokravet. Anmärkningen kommer när Kronofogden meddelar utslag eller när skulden lämnas till Kronofogden för indrivning. Därför spelar det stor roll att svara på ett betalningsföreläggande i tid, även om du inte kan betala hela skulden just nu. Ett svar stoppar utslaget.' },
       { q: 'Kan ett inkassokrav vara fel?', a: 'Ja. Skulden kan redan vara betald, beloppet kan vara fel, avgifterna kan överstiga lagens tak eller fordran kan vara preskriberad. Kontrollera brevet och bestrid det som är fel skriftligt. Ett bestritt krav kan inte bli utslag hos Kronofogden utan att en domstol prövar det.' },
     ],
-    body: (H) => `<h2>Kedjan från krav till utmätning</h2>
+    body: (H) => `<h2>Inkassokrav: kedjan från krav till utmätning</h2>
 ${forlopp(H)}
 <p>Avgifterna kommer från ${H.src('inkassokostnadslag', 'lagen om ersättning för inkassokostnader')} och ${H.src('avgiftsforordning', 'förordningen om avgifter vid Kronofogdemyndigheten')}. Tiden för anmärkningen står i ${H.src('kreditupplysningslag', 'kreditupplysningslagen')}.</p>
 <h2>Varför tidiga steg är billigast</h2>
@@ -48,7 +48,7 @@ ${forlopp(H)}
     title: 'Inkassokrav in Sweden 2026: what happens if you do not pay',
     description: 'Inkassokrav, the Swedish collection demand, in 2026: step by step from order to pay and judgment to enforcement, and what each step adds to the debt you owe.',
     h1: 'Inkassokrav: what happens in Sweden if you do not pay?',
-    intro: 'Enter the debt and choose how far the case goes. The calculator shows what has been added and what the step leads to.',
+    intro: 'Inkassokrav in Sweden: enter the debt and choose how far the case goes. The calculator shows what has been added and what the step leads to.',
     resume: (H) => {
       const b = bsp(H);
       return `An inkassokrav (collection demand) is a letter in which a creditor or collection agency in Sweden demands payment of an overdue debt. It is not a decision and does not lead to a payment remark, but it is the first link in a chain. If you neither pay nor dispute, the creditor can apply to Kronofogden, the Swedish Enforcement Authority, for an order to pay, and the application fee is added to the debt. If you do not reply there, a judgment (utslag) follows, and the judgment brings a payment remark that may be kept for up to ${H.num(H.P.anmarkning.privatAr)} years. The creditor can then ask for enforcement: Kronofogden can garnish wages or seize property, and a basic fee is charged for each year the case runs. For a debt of ${H.kr(H.ex.debt)} that goes all the way, the fees come to at least ${H.kr(b.avgifter)} before late interest. Acting on the first letter is almost always cheapest: pay what is correct and dispute the rest in writing, or ask for an instalment plan.`;
@@ -59,7 +59,7 @@ ${forlopp(H)}
       { q: 'When does a Swedish payment remark appear?', a: 'Not with the collection demand. The remark comes when Kronofogden issues a judgment or when the debt is passed to Kronofogden for enforcement. That is why replying to an order to pay in time matters so much, even if you cannot pay.' },
       { q: 'Can a Swedish collection demand be wrong?', a: 'Yes. The debt may already be paid, the amount may be wrong, the fees may exceed the legal caps or the claim may be time-barred. Check the letter and dispute in writing what is wrong. A disputed claim cannot become a judgment at Kronofogden without a court looking at it.' },
     ],
-    body: (H) => `<h2>The chain from demand to enforcement</h2>
+    body: (H) => `<h2>Inkassokrav in Sweden: the chain from demand to enforcement</h2>
 ${forlopp(H)}
 <p>The fees come from ${H.src('inkassokostnadslag', 'the Act on compensation for debt-collection costs')} and ${H.src('avgiftsforordning', 'the Ordinance on Enforcement Authority fees')}. The remark period is set by ${H.src('kreditupplysningslag', 'the Credit Information Act')}.</p>
 <h2>Why early steps are cheapest</h2>

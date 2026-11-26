@@ -23,7 +23,7 @@ export default defineGuide({
     title: 'Skuldsanering 2026: månadsbelopp och vad som skrivs av',
     description: 'Skuldsanering 2026: räkna ut betalningsutrymmet efter förbehållsbeloppet, vad du betalar på fem år och hur stor del av skulderna som skrivs av hos Kronofogden.',
     h1: 'Skuldsanering: vad betalar du, och vad skrivs av?',
-    intro: 'Skriv in din nettoinkomst och dina skulder. Räknaren visar ett troligt månadsbelopp under planen och hur mycket som skrivs av när den är klar.',
+    intro: 'Skuldsanering: skriv in din nettoinkomst och dina skulder. Räknaren visar ett troligt månadsbelopp under planen och hur mycket som skrivs av när den är klar.',
     resume: (H) => {
       const b = bsp(H);
       return `Skuldsanering beviljas av Kronofogden enligt skuldsaneringslagen (2016:675) till en privatperson som är så skuldsatt att skulderna inte kan betalas inom överskådlig tid, om det är skäligt. Under en betalningsplan på normalt ${H.num(H.P.skuldsanering.planAr)} år betalar du det som blir över när förbehållsbeloppet är avräknat: normalbeloppet för dig och barnen plus en skälig boendekostnad, samma riktmärke som vid löneutmätning. Det som återstår av skulderna när planen är fullföljd skrivs av. För en ensamstående förälder med ett barn på ${H.num(H.ex.childAge)} år, ${H.kr(H.ex.netPay)} i nettolön, ${H.kr(H.ex.housing)} i hyra och ${H.kr(SKULDER(H))} i skulder blir betalningsutrymmet cirka ${H.kr(b.perManad)} i månaden, ${H.kr(b.totalt)} på fem år, och ${H.pct(b.andelAvskriven, 0)} av skulderna skrivs av. Planen kan bli kortare om det finns beaktansvärda skäl. Kronofogden tar också ut en årlig avgift för att hantera betalningarna.`;
@@ -50,7 +50,7 @@ ${villkor(H)}
     title: 'Skuldsanering in Sweden 2026: payments and debt written off',
     description: 'Skuldsanering, Swedish debt restructuring, in 2026: work out the monthly payment after the protected amount, the five-year total and the share written off.',
     h1: 'Skuldsanering: debt restructuring in Sweden, worked out',
-    intro: 'Enter your net income and your debts. The calculator shows a likely monthly payment under the plan and how much is written off once it ends.',
+    intro: 'Skuldsanering in Sweden: enter your net income and your debts. The calculator shows a likely monthly payment under the plan and how much is written off once it ends.',
     resume: (H) => {
       const b = bsp(H);
       return `In Sweden, skuldsanering (debt restructuring) is granted by Kronofogden, the Swedish Enforcement Authority, under the Debt Restructuring Act (2016:675) to a private individual so indebted that the debts cannot be repaid within a foreseeable time, provided it is reasonable. During a payment plan that normally lasts ${H.num(H.P.skuldsanering.planAr)} years you pay what is left once the protected amount is set aside: the standard amount for you and your children plus a reasonable housing cost, the same benchmark as for wage garnishment. Whatever remains of the debts when the plan is completed is written off. For a single parent with one child aged ${H.num(H.ex.childAge)}, net pay of ${H.kr(H.ex.netPay)}, rent of ${H.kr(H.ex.housing)} and debts of ${H.kr(SKULDER(H))}, the room to pay is about ${H.kr(b.perManad)} a month, ${H.kr(b.totalt)} over five years, and ${H.pct(b.andelAvskriven, 0)} of the debts is written off. The plan can be shorter for weighty reasons, and Kronofogden charges an annual fee for handling the payments.`;
@@ -61,7 +61,7 @@ ${villkor(H)}
       { q: 'Can I keep my home during debt restructuring in Sweden?', a: 'Yes, if the housing cost is reasonable for you and your family; it is counted in the protected amount. If you own a home worth more than the loans on it, Kronofogden can require a sale, because all assets are meant to go towards the debts.' },
       { q: 'How long does a Swedish restructuring stay on my credit record?', a: `The entry may be kept by Swedish credit reference agencies for at most ${H.num(H.P.anmarkning.skuldsaneringAr)} years from the decision to open the case, or until the plan ends if that is later. During that time new credit is hard to get. See the page on ${H.a('se-betalningsanmarkning', 'payment remarks in Sweden')}.` },
     ],
-    body: (H) => `<h2>The conditions</h2>
+    body: (H) => `<h2>Skuldsanering in Sweden: the conditions</h2>
 ${villkor(H)}
 <p>The conditions are in ${H.src('skuldsaneringslag', 'sections 5 to 9 of the Debt Restructuring Act')}. Kronofogden looks in particular at how the debts arose, how old they are, what you have done to pay and how you cooperate. A second restructuring after an earlier one needs special reasons.</p>
 <h2>How the payment is worked out</h2>

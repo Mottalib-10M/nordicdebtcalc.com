@@ -32,7 +32,7 @@ export default defineGuide({
       { q: 'Vad gör jag om avgiften är för hög?', a: 'Skriv till inkassobolaget, ange ärendenumret och att du bestrider den del av avgiften som överstiger lagens tak. Betala resten för att slippa ränta på den. Bolaget ska då inte driva den bestridda delen vidare som om den vore ostridig, och spara gärna en kopia.' },
       { q: 'Får inkassobolaget höja räntan?', a: 'Inte över det som gäller enligt avtalet med den ursprungliga borgenären. Finns ingen avtalad ränta gäller räntelagens dröjsmålsränta, referensräntan plus åtta procentenheter. En köpt skuld får inte heller bli dyrare för att den har bytt ägare, och avtalet med den ursprungliga borgenären gäller fortfarande.' },
     ],
-    body: (H) => `<h2>Vad kravbrevet ska innehålla</h2>
+    body: (H) => `<h2>Inkassobolag: vad kravbrevet ska innehålla</h2>
 ${krav(H)}
 <p>Avgifterna jämförs med taken i ${H.src('inkassokostnadslag', 'lagen om ersättning för inkassokostnader')}. Se också sidan om ${H.a('se-inkasso', 'vad inkasso kostar')} för räntan per dag.</p>
 <h2>Köpta skulder</h2>
@@ -48,7 +48,7 @@ ${krav(H)}
     title: 'Inkassobolag in Sweden 2026: check the fees in the letter',
     description: 'Inkassobolag, Swedish collection agencies, in 2026: check whether the collection, reminder and plan fees in a demand letter respect the legal caps in full.',
     h1: 'Inkassobolag: is a Swedish collection agency overcharging you?',
-    intro: 'Enter the fees shown in the letter from the collection agency. The calculator compares them with the legal caps and shows the excess.',
+    intro: 'Inkassobolag in Sweden: enter the fees shown in the letter from the collection agency. The calculator compares them with the legal caps and shows the excess.',
     resume: (H) => {
       const k = H.P.inkasso;
       return `An inkassobolag (collection agency) collects debts for others in Sweden and must be licensed by the Swedish data protection authority, IMY. It may only add the fees allowed by the Act on compensation for debt-collection costs (1981:739), and against a private person only within the amounts in section 4: at most ${H.kr(k.inkassokrav)} for a collection demand, at most ${H.kr(k.avbetalningsplan)} for a complete instalment plan, and at most ${H.kr(k.paminnelse)} for a reminder, the last only if it was agreed when the debt arose. Other charges, such as a fee for a second letter, a phone call or "handling", have no basis in the Act against a consumer. Interest may not exceed the rate in the contract or, without one, the statutory late interest of the Interest Act. If the letter asks for more, you can dispute the difference in writing and pay the rest. A demand is not a decision: only Kronofogden, the Swedish Enforcement Authority, or a court can rule that you must pay, and the fees are examined then too.`;
@@ -59,7 +59,7 @@ ${krav(H)}
       { q: 'What should I do if a Swedish collection fee is too high?', a: 'Write to the agency, quote the case number and say that you dispute the part of the fee above the statutory cap. Pay the rest so that interest stops on it. The agency should then not pursue the disputed part as if it were undisputed.' },
       { q: 'Can a Swedish collection agency raise the interest rate?', a: 'Not above what the contract with the original creditor allows. Without an agreed rate, the statutory late interest applies: the reference rate plus eight percentage points. A debt that has been sold may not become more expensive because it changed owner.' },
     ],
-    body: (H) => `<h2>What the demand letter must contain</h2>
+    body: (H) => `<h2>Inkassobolag in Sweden: what the demand letter must contain</h2>
 ${krav(H)}
 <p>The fees are compared with the caps in ${H.src('inkassokostnadslag', 'the Act on compensation for debt-collection costs')}. See also the page on ${H.a('se-inkasso', 'what inkasso costs')} for interest by the day.</p>
 <h2>Purchased debts</h2>

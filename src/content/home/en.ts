@@ -21,6 +21,7 @@ export default defineHome({
       { q: 'Can I use a Swedish calculator if I live abroad?', a: 'The Swedish rules apply when the debt is enforced in Sweden, for example by Kronofogden against pay from a Swedish employer. If you live and work in another country, enforcement normally follows that country’s rules. Check which authority has written to you before relying on a result.' },
       { q: 'Are the results binding?', a: 'No. Every calculator applies the published rules to the figures you enter, but the decision in your case is made by the enforcement authority, the court or the creditor. Use the result to check a letter, prepare a reply or ask for an instalment plan, and keep the official decision as the reference.' },
       { q: 'Where do the figures come from?', a: `From the statutes and the authorities themselves: the Swedish collection-costs Act, the Interest Act, the Enforcement Code and Kronofogden’s yearly regulation for the protected amount. Each page links to its sources. Figures for ${H.num(H.P.normalbelopp.ar + 1)} are added once they have been decided and published.` },
+      { q: 'What should I do if Kronofogden writes to me?', a: 'Read the letter at once and note the last day. If it is an order to pay, you can pay or dispute within that time; if you do nothing, a judgment and a payment remark follow. If it is about enforcement, the letter says what is being taken and why. Calling Kronofogden costs nothing.' },
     ],
     body: (H) => `<h2>The same path in four countries</h2>
 <p>An unpaid bill in any Nordic country usually goes through the same stages: a reminder from the creditor, a collection letter, a decision that makes the debt enforceable, and enforcement against pay or property. In Sweden that decision comes from Kronofogden, the Swedish Enforcement Authority, through an ${H.a('se-betalningsforelaggande', 'order to pay')}. The names, fees and time limits differ from country to country, which is why each calculator applies one country’s law only.</p>
@@ -34,7 +35,7 @@ export default defineHome({
 <p>A judgment leads to a ${H.a('se-betalningsanmarkning', 'payment remark')}, which ${H.src('kreditupplysningslag', 'the Credit Information Act')} allows to be kept for up to ${H.num(H.P.anmarkning.privatAr)} years. If you lend money to a friend or relative, a ${H.a('se-skuldebrev', 'written IOU')} records the amount, interest and repayment and becomes your evidence if the loan is not repaid.</p>
 <h2>Norway, Denmark and Finland</h2>
 <p>Each of these countries has its own enforcement authority, its own protected amount under wage deduction and its own debt-settlement procedure. Their calculators will appear here, in Norwegian, Danish and Finnish as well as English, once every amount has been read in the official source. Until then this site gives no figures for them.</p>
-<h2>About these calculators</h2>
+<h2>About these Nordic debt calculators</h2>
 <p>Each calculator applies the statute and the amounts the authorities have published, with a link to the source. Results are calculations, not decisions: the authority, the court or the creditor decides your case. Nothing you type is stored or sent.</p>`,
   },
 });

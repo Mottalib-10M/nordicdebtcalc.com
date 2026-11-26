@@ -24,7 +24,7 @@ export default defineGuide({
     title: 'Skuldebrev 2026: månadsbelopp, ränta och preskription',
     description: 'Skuldebrev 2026: räkna ut månadsbelopp och ränta för ett lån mellan privatpersoner, och när fordran preskriberas om inget krav skickas. Vad som ska stå med.',
     h1: 'Skuldebrev: vad ska låntagaren betala, och hur länge gäller det?',
-    intro: 'Skriv in lånebeloppet, räntan och antalet månader. Räknaren visar månadsbeloppet och när fordran preskriberas om inget händer.',
+    intro: 'Skuldebrev: skriv in lånebeloppet, räntan och antalet månader. Räknaren visar månadsbeloppet och när fordran preskriberas om inget händer.',
     resume: (H) => {
       const b = bsp(H);
       return `Ett skuldebrev är ett skriftligt löfte att betala tillbaka ett lån, till exempel mellan vänner eller släktingar. Det behöver ingen särskild form, men det bör ange vem som lånar ut och vem som lånar, beloppet, räntan, hur och när lånet ska betalas tillbaka, och låntagarens underskrift. Med ett skuldebrev blir det lättare att visa att det var ett lån och inte en gåva, och att få hjälp av Kronofogden om pengarna inte kommer tillbaka. Ett lån på ${H.kr(H.ex.debt)} utan ränta som ska betalas på ${H.num(MANADER)} månader ger ${H.kr(b.manad)} i månaden. Fordran preskriberas enligt preskriptionslagen efter ${H.num(H.P.preskription.allmanAr)} år från tillkomsten om ingenting görs. Tiden bryts av en betalning, ett skriftligt krav eller att låntagaren erkänner skulden, och då börjar en ny period. Räntan får avtalas fritt mellan privatpersoner; saknas avtal om ränta gäller räntelagens regler när betalningen är försenad.`;
@@ -50,7 +50,7 @@ ${innehall(H)}
     title: 'Skuldebrev in Sweden 2026: IOU payments and limitation date',
     description: 'Skuldebrev, the Swedish IOU, in 2026: the monthly payment and total interest of a private loan, and when the claim becomes time-barred if nothing happens.',
     h1: 'Skuldebrev: what a Swedish IOU costs and how long it lasts',
-    intro: 'Enter the amount lent, the interest and the number of months. The calculator shows the monthly payment and when the claim becomes time-barred if nothing happens.',
+    intro: 'Skuldebrev in Sweden: enter the amount lent, the interest and the number of months. The calculator shows the monthly payment and when the claim becomes time-barred if nothing happens.',
     resume: (H) => {
       const b = bsp(H);
       return `A skuldebrev is a written promise to repay a loan, for example between friends or relatives in Sweden. It needs no special form, but it should name the lender and the borrower and state the amount, the interest, how and when the loan is to be repaid, and carry the borrower's signature. With an IOU it is easier to show that the money was a loan and not a gift, and to get help from Kronofogden, the Swedish Enforcement Authority, if it is not repaid. A loan of ${H.kr(H.ex.debt)} without interest, repaid over ${H.num(MANADER)} months, means ${H.kr(b.manad)} a month. Under the Limitation Act the claim becomes time-barred ${H.num(H.P.preskription.allmanAr)} years after it arose if nothing is done. The period is interrupted by a payment, a written demand or an acknowledgement of the debt, and a new period then starts. Private persons may agree any interest rate; without an agreed rate, the Interest Act applies once payment is late.`;
@@ -61,7 +61,7 @@ ${innehall(H)}
       { q: 'What interest can I charge on a private loan in Sweden?', a: 'Between private persons you are free to agree the rate. Write the annual rate in the IOU. If the borrower pays late and you agreed nothing else, the Interest Act’s late interest applies from the due date: the reference rate plus eight percentage points.' },
       { q: 'What if a private loan is not repaid in Sweden?', a: 'First send a written demand with a last day to pay. If it is still not paid, you can apply to Kronofogden for an order to pay, using the IOU as evidence. If the borrower disputes it, the district court can decide. A clear IOU makes that much simpler.' },
     ],
-    body: (H) => `<h2>What the IOU should contain</h2>
+    body: (H) => `<h2>Skuldebrev in Sweden: what the IOU should contain</h2>
 ${innehall(H)}
 <h2>Limitation and interruption</h2>
 <p>${H.src('preskriptionslag', 'The Limitation Act')} sets a general period of ${H.num(H.P.preskription.allmanAr)} years. For a claim a business has on a consumer for goods or services the period is ${H.num(H.P.preskription.konsumentAr)} years, but that does not apply to ordinary loans between private persons. The period is interrupted when the borrower pays, pays interest or otherwise acknowledges the debt, when the lender sends a written demand, or when the lender sues or applies to Kronofogden.</p>

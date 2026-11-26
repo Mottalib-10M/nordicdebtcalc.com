@@ -22,7 +22,7 @@ export default defineGuide({
     title: 'Betalningsföreläggande 2026: sista dag att bestrida',
     description: 'Betalningsföreläggande 2026: räkna ut sista dagen att bestrida hos Kronofogden, vad ansökningsavgiften och räntan lägger till och vad som händer vid utslag.',
     h1: 'Betalningsföreläggande: hur lång tid har du på dig?',
-    intro: 'Skriv in beloppet och dagen då du fick brevet från Kronofogden. Räknaren visar sista dagen att svara och vad ett utslag skulle kosta.',
+    intro: 'Betalningsföreläggande: skriv in beloppet och dagen då du fick brevet från Kronofogden. Räknaren visar sista dagen att svara och vad ett utslag skulle kosta.',
     resume: (H) => {
       const b = H.P.betalningsforelaggande;
       return `Ett betalningsföreläggande är borgenärens ansökan hos Kronofogden om att få en skuld fastställd utan rättegång, enligt lagen (1990:746) om betalningsföreläggande och handräckning. Kronofogden delger dig ansökan och förelägger dig att svara inom en viss tid, som enligt 25 § inte utan särskilda skäl får vara längre än ${H.num(b.svarstidMaxDagar)} dagar. Den exakta sista dagen står i brevet. Bestrider du inom tiden kan Kronofogden inte meddela utslag: borgenären får i stället inom ${H.num(b.overflyttningVeckor)} veckor begära att målet går över till tingsrätten. Svarar du inte meddelar Kronofogden snarast utslag enligt ansökan. Då läggs ansökningsavgiften på ${H.kr(b.ansokningsavgift)} till skulden, dröjsmålsräntan löper senast från delgivningen, och utslaget ger en betalningsanmärkning. Om borgenären sedan begär verkställighet tillkommer en grundavgift på ${H.kr(b.grundavgiftUtsokning)} för varje år ärendet pågår, som borgenären betalar till staten och som Kronofogden kan kräva tillbaka av dig.`;
@@ -33,7 +33,7 @@ export default defineGuide({
       { q: 'Kostar det något att bestrida?', a: 'Nej, det kostar inget att bestrida hos Kronofogden. Går målet vidare till tingsrätten kan den som förlorar få betala motpartens rättegångskostnader, men i mål om små belopp är de kostnader som kan krävas begränsade. Läs brevet från tingsrätten noga om det kommer.' },
       { q: 'Måste jag betala hela kravet för att slippa utslag?', a: `Betalar du hela beloppet med ränta och avgift före sista dagen återkallar borgenären normalt ansökan. Är du bara oense om en del, till exempel en inkassoavgift över ${H.kr(H.P.inkasso.inkassokrav)}, kan du betala resten och bestrida just den delen, med en kort förklaring.` },
     ],
-    body: (H) => `<h2>Steg för steg</h2>
+    body: (H) => `<h2>Betalningsföreläggande: steg för steg</h2>
 ${steg(H)}
 <p>Reglerna står i ${H.src('forelaggandelag', 'lagen om betalningsföreläggande och handräckning')} och avgifterna i ${H.src('avgiftsforordning', 'förordningen om avgifter vid Kronofogdemyndigheten')}. Räntan följer ${H.src('rantelag', 'räntelagen')}.</p>
 <h2>Delgivningen avgör tiden</h2>
@@ -49,7 +49,7 @@ ${steg(H)}
     title: 'Betalningsföreläggande in Sweden 2026: deadline and fees',
     description: 'Betalningsföreläggande, the Swedish order to pay, in 2026: the last day to dispute at Kronofogden, the fee and interest added, and what a judgment means.',
     h1: 'Betalningsföreläggande: how long do you have to reply in Sweden?',
-    intro: 'Enter the amount and the day you received the letter from Kronofogden. The calculator shows the last day to reply and what a judgment would cost.',
+    intro: 'Betalningsföreläggande in Sweden: enter the amount and the day you received the letter from Kronofogden. The calculator shows the last day to reply and what a judgment would cost.',
     resume: (H) => {
       const b = H.P.betalningsforelaggande;
       return `A betalningsföreläggande (order to pay) is a creditor's application to Kronofogden, the Swedish Enforcement Authority, to have a debt confirmed without a court case, under the Act on orders to pay and assistance (1990:746). Kronofogden serves you with the application and orders you to reply within a set time, which under section 25 may not exceed ${H.num(b.svarstidMaxDagar)} days without special reasons. The exact last day is in the letter. If you dispute in time, Kronofogden cannot issue a judgment: the creditor may instead ask within ${H.num(b.overflyttningVeckor)} weeks for the case to go to the district court. If you do not reply, Kronofogden promptly issues a judgment (utslag) in line with the application. The application fee of ${H.kr(b.ansokningsavgift)} is then added to the debt, late interest runs at the latest from service, and the judgment leads to a payment remark. If the creditor then seeks enforcement, a basic fee of ${H.kr(b.grundavgiftUtsokning)} applies for each year the case runs, paid by the creditor to the state and recoverable from you.`;
@@ -60,7 +60,7 @@ ${steg(H)}
       { q: 'Does disputing an order to pay in Sweden cost anything?', a: 'No, disputing at Kronofogden is free. If the case goes on to the district court, the losing side may have to pay the other side’s legal costs, but in small claims the costs that can be charged are limited. Read any letter from the court carefully.' },
       { q: 'Must I pay the whole claim to avoid a Swedish judgment?', a: `If you pay the full amount with interest and the fee before the deadline, the creditor normally withdraws the application. If you only disagree with part of it, such as a collection fee above ${H.kr(H.P.inkasso.inkassokrav)}, you can pay the rest and dispute that part alone.` },
     ],
-    body: (H) => `<h2>Step by step</h2>
+    body: (H) => `<h2>Betalningsföreläggande in Sweden: step by step</h2>
 ${steg(H)}
 <p>The rules are in ${H.src('forelaggandelag', 'the Act on orders to pay and assistance')} and the fees in ${H.src('avgiftsforordning', 'the Ordinance on Enforcement Authority fees')}. Interest follows ${H.src('rantelag', 'the Interest Act')}.</p>
 <h2>Service sets the clock</h2>
