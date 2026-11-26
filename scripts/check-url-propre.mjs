@@ -92,9 +92,13 @@ for (const u of urls) {
   const redirs = [];
   const onResp = (r) => { if (r.request().isNavigationRequest() && r.status() >= 300 && r.status() < 400) redirs.push(`${r.status()} ${chemin(r.url())}`); };
   page.on('response', onResp);
-  const resp = await page.goto(u, { waitUntil: 'load' }).catch(() => null);
+  // Site (2026-11-26) : sous la file du verrou, 31 pages sur 61 « ne chargeaient pas » d'un coup (même défaut vu sur un
+  // autre site le même soir). Un second essai après 2 s, et la cause est écrite.
+  let cause = '';
+  let resp = await page.goto(u, { waitUntil: 'load' }).catch((e) => { cause = String(e.message || e).split('\n')[0]; return null; });
+  if (!resp) { await new Promise((r) => setTimeout(r, 2000)); redirs.length = 0; resp = await page.goto(u, { waitUntil: 'load' }).catch(() => null); }
   page.off('response', onResp);
-  if (!resp) { fautes.push(`${c} — ne charge pas`); continue; }
+  if (!resp) { fautes.push(`${c} — ne charge pas (${cause})`); continue; }
   if (redirs.length) fautes.push(`${c} — redirection depuis l'URL du sitemap (${redirs.join(', ')})`);
   if (resp.status() !== 200) fautes.push(`${c} — répond ${resp.status()}`);
 
