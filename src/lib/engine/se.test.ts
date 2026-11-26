@@ -15,3 +15,44 @@ describe('Sverige – inkasso', () => {
     expect(r.ranta).toBe(0); expect(r.avgifter).toBe(SE.inkasso.inkassokrav);
   });
 });
+import { forbehallsbelopp, loneutmatning, skuldsanering, anmarkningGallras, inkassoSteg, kontrolleraKrav, skuldebrev, normalbeloppBarn } from './se';
+describe('Sverige – förbehållsbelopp och utmätning', () => {
+  it('ensam med barn 8 år och hyra', () => {
+    const f = forbehallsbelopp({ vuxna: 1, barnAldrar: [8], boende: 8000 });
+    expect(f.totalt).toBe(SE.normalbelopp.ensam + normalbeloppBarn(8) + 8000);
+    expect(normalbeloppBarn(8)).toBe(SE.normalbelopp.barn[1].belopp);
+  });
+  it('sambor delar gemensamma kostnader efter inkomst', () => {
+    const f = forbehallsbelopp({ vuxna: 2, barnAldrar: [], boende: 10000, andel: 0.6 });
+    expect(f.totalt).toBeCloseTo(SE.normalbelopp.sambor / 2 + 6000, 5);
+  });
+  it('ingen utmätning under förbehållsbeloppet', () => {
+    expect(loneutmatning(5000, { vuxna: 1, barnAldrar: [], boende: 4000 }).utmatning).toBe(0);
+  });
+  it('skuldsanering över fem år, aldrig mer än skulden', () => {
+    const s = skuldsanering({ netto: 25000, skulder: 600000, vuxna: 1, barnAldrar: [8], boende: 8000 });
+    expect(s.ar).toBe(5); expect(s.totalt).toBe(s.perManad * 60); expect(s.avskrivs).toBe(600000 - s.totalt);
+    expect(skuldsanering({ netto: 90000, skulder: 1000, vuxna: 1, barnAldrar: [], boende: 0 }).totalt).toBe(1000);
+  });
+});
+describe('Sverige – anmärkning, steg, kontroll, skuldebrev', () => {
+  it('gallring 3 år, skuldsanering 5 år eller planens slut', () => {
+    expect(anmarkningGallras(1, '2026-03-10').datum).toBe('2029-03-10');
+    expect(anmarkningGallras(2, '2026-03-10').datum).toBe('2031-03-10');
+    expect(anmarkningGallras(2, '2026-03-10', '2032-01-01').datum).toBe('2032-01-01');
+    expect(anmarkningGallras(3, '2026-03-10').datum).toBe('2029-03-10');
+  });
+  it('kostnader per steg', () => {
+    expect(inkassoSteg(1000, 1).avgifter).toBe(SE.inkasso.inkassokrav);
+    expect(inkassoSteg(1000, 4).avgifter).toBe(SE.inkasso.inkassokrav + SE.betalningsforelaggande.ansokningsavgift + SE.betalningsforelaggande.grundavgiftUtsokning);
+    expect(inkassoSteg(1000, 2).anmarkning).toBe(false);
+  });
+  it('överdebitering', () => {
+    expect(kontrolleraKrav({ paminnelse: 60, inkassokrav: 250, plan: 0, avtalPaminnelse: false }).totalt).toBe(60 + 250 - SE.inkasso.inkassokrav);
+  });
+  it('annuitet och preskription', () => {
+    const s = skuldebrev({ belopp: 12000, ranta: 0, manader: 12, start: '2026-01-15', konsument: false });
+    expect(s.manad).toBe(1000); expect(s.preskription).toBe('2036-01-15');
+    expect(skuldebrev({ belopp: 10000, ranta: 0.06, manader: 12, start: '2026-01-15', konsument: true }).manad).toBeCloseTo(860.66, 1);
+  });
+});

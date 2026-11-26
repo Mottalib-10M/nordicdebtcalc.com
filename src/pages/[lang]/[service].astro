@@ -1,0 +1,11 @@
+---
+/** Pages de service des cinq langues (chemins dans i18n/routes.ts, SERVICE). */
+import ServicePage from '../../components/ServicePage.astro';
+import { SERVICE, LOCALES, type Locale } from '../../i18n/routes';
+import type { Service } from '../../content/service';
+export function getStaticPaths() {
+  return SERVICE.filter((r) => r.id !== 'widget').flatMap((r) => LOCALES.map((l) => ({ params: { lang: l, service: r.paths[l]!.split('/')[2] }, props: { service: r.id as Service, lang: l } })));
+}
+const { service, lang } = Astro.props as { service: Service; lang: Locale };
+---
+<ServicePage service={service} lang={lang} />

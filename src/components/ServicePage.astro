@@ -1,0 +1,28 @@
+---
+/** Pages de service (à propos, méthode, mentions, confidentialité, cookies) dans les cinq langues : textes de content/service.ts. */
+import PageLayout from '../layouts/PageLayout.astro';
+import LegalIdentity from './LegalIdentity.astro';
+import { SERVICE_TEXTES, type Service } from '../content/service';
+import { route, NOINDEX_PATHS, type Locale } from '../i18n/routes';
+import { CONTACT_EMAIL, SITE_URL, LAST_UPDATED, LANG_TAGS } from '../data/site-config';
+import { displayDate } from '../lib/format';
+import { PP } from '../lib/engine/params';
+import { PAYS, PAYS_LISTE } from '../lib/pays';
+import { webPageSchema, breadcrumbSchema } from '../lib/seo';
+import { t } from '../i18n/ui';
+interface Props { service: Service; lang: Locale }
+const { service, lang } = Astro.props;
+const x = SERVICE_TEXTES[lang][service]({ mail: CONTACT_EMAIL, site: SITE_URL, maj: displayDate(LAST_UPDATED, LANG_TAGS[lang]), r: (id) => route(id, lang) });
+const path = route(service, lang);
+const noindex = NOINDEX_PATHS.includes(path);
+const sources = PAYS_LISTE.map((p) => `<h3>${lang === 'en' ? PAYS[p].nomEn : PAYS[p].lang === lang ? PAYS[p].nom : PAYS[p].nomEn}</h3><ul>${Object.values(PP[p].sources).map((s) => `<li><a href="${s.url}" target="_blank" rel="nofollow noopener noreferrer">${s.label[lang] ?? s.label.en}</a></li>`).join('')}</ul>`).join('');
+const [avant, ...reste] = x.html.replace('<!--sources-->', sources).split(/<!--(identite|hebergeur)-->/);
+const jsonLd = noindex ? [] : [webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: t(lang).breadcrumbHome, path: route('home', lang) }, { name: x.h1, path }])];
+---
+<PageLayout title={x.title} description={x.description} lang={lang} noindex={noindex} jsonLd={jsonLd} breadcrumbs={[{ label: x.h1 }]} showAuthor={service === 'about'}>
+  <div class="prose prose-slate max-w-none">
+    <h1>{x.h1}</h1>
+    <Fragment set:html={avant} />
+    {reste.map((p, i) => i % 2 === 0 ? (p === 'identite' ? <LegalIdentity lang={lang} /> : <LegalIdentity mode="hosting" lang={lang} />) : <Fragment set:html={p} />)}
+  </div>
+</PageLayout>

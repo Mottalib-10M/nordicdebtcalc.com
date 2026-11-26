@@ -1,11 +1,170 @@
 {
-  "_lisezmoi": "Sverige : paramètres légaux 2026 et 2027 (RECETTE §4, §17.4). Chaque valeur porte sa source (clé de « sources ») et a été lue sur la source citée à « retrieved_at » ; « statut » : lu / extrait. 2027 : seulement ce qui est publié ; sinon null.",
-  "retrieved_at": "2026-11-26",
-  "inkasso": { "paminnelse": 60, "inkassokrav": 180, "avbetalningsplan": 170, "forseningsersattning": 450, "src": "inkassokostnadslag" },
-  "drojsmalsranta": { "tillagg": 0.08, "referensranta": [ { "fran": "2026-01-01", "ranta": 0.02 }, { "fran": "2026-07-01", "ranta": 0.02 } ], "src": "rantelag" },
-  "sources": {
-    "inkassokostnadslag": { "url": "https://data.riksdagen.se/dokument/sfs-1981-739.text", "label": { "sv": "Lag (1981:739) om ersättning för inkassokostnader m.m., 2–4 a §§ (riksdagen.se)", "en": "Swedish Act on compensation for debt-collection costs (1981:739), ss. 2–4 a (riksdagen.se)" }, "statut": "lu" },
-    "rantelag": { "url": "https://data.riksdagen.se/dokument/sfs-1975-635.text", "label": { "sv": "Räntelag (1975:635), 3, 4, 6 och 9 §§ (riksdagen.se)", "en": "Swedish Interest Act (1975:635), ss. 3, 4, 6 and 9 (riksdagen.se)" }, "statut": "lu" },
-    "referensranta": { "url": "https://www.riksbank.se/sv/statistik/rantor-och-valutakurser/referensranta/", "label": { "sv": "Riksbanken – referensränta", "en": "Sveriges Riksbank – reference rate" }, "statut": "lu" }
+ "_lisezmoi": "Sverige : paramètres légaux 2026 et 2027 (RECETTE §4, §17.4). Chaque valeur porte sa source (clé de « sources ») et a été lue sur la source citée à « retrieved_at » ; « statut » : lu / extrait. 2027 : seulement ce qui est publié ; sinon null.",
+ "retrieved_at": "2026-11-26",
+ "inkasso": {
+  "paminnelse": 60,
+  "inkassokrav": 180,
+  "avbetalningsplan": 170,
+  "forseningsersattning": 450,
+  "src": "inkassokostnadslag"
+ },
+ "drojsmalsranta": {
+  "tillagg": 0.08,
+  "referensranta": [
+   {
+    "fran": "2026-01-01",
+    "ranta": 0.02
+   },
+   {
+    "fran": "2026-07-01",
+    "ranta": 0.02
+   }
+  ],
+  "src": "rantelag"
+ },
+ "sources": {
+  "inkassokostnadslag": {
+   "url": "https://data.riksdagen.se/dokument/sfs-1981-739.text",
+   "label": {
+    "sv": "Lag (1981:739) om ersättning för inkassokostnader m.m., 2–4 a §§ (riksdagen.se)",
+    "en": "Swedish Act on compensation for debt-collection costs (1981:739), ss. 2–4 a (riksdagen.se)"
+   },
+   "statut": "lu"
+  },
+  "rantelag": {
+   "url": "https://data.riksdagen.se/dokument/sfs-1975-635.text",
+   "label": {
+    "sv": "Räntelag (1975:635), 3, 4, 6 och 9 §§ (riksdagen.se)",
+    "en": "Swedish Interest Act (1975:635), ss. 3, 4, 6 and 9 (riksdagen.se)"
+   },
+   "statut": "lu"
+  },
+  "referensranta": {
+   "url": "https://www.riksbank.se/sv/statistik/rantor-och-valutakurser/referensranta/",
+   "label": {
+    "sv": "Riksbanken – referensränta",
+    "en": "Sveriges Riksbank – reference rate"
+   },
+   "statut": "lu"
+  },
+  "kfmfs": {
+   "url": "https://www.kronofogden.se/download/18.83b850719a9c3f421e15d26/1764319364714/Kronofogdemyndighetens-foreskrifter-om-bestammande-av-forbehallsbeloppet-vid-loneutmatning-under-2026.pdf",
+   "label": {
+    "sv": "KFMFS 2025:1 – Kronofogdens föreskrifter om förbehållsbeloppet vid löneutmätning under 2026",
+    "en": "KFMFS 2025:1 – Kronofogden regulations on the protected amount for wage garnishment in 2026"
+   },
+   "statut": "lu"
+  },
+  "utsokningsbalk": {
+   "url": "https://data.riksdagen.se/dokument/sfs-1981-774.text",
+   "label": {
+    "sv": "Utsökningsbalk (1981:774), 7 kap. 4–5 §§",
+    "en": "Swedish Enforcement Code (1981:774), chapter 7, ss. 4–5"
+   },
+   "statut": "lu"
+  },
+  "skuldsaneringslag": {
+   "url": "https://data.riksdagen.se/dokument/sfs-2016-675.text",
+   "label": {
+    "sv": "Skuldsaneringslag (2016:675), 5–9, 33–35 och 51 §§",
+    "en": "Swedish Debt Restructuring Act (2016:675), ss. 5–9, 33–35 and 51"
+   },
+   "statut": "lu"
+  },
+  "prisbasbelopp": {
+   "url": "https://www.regeringen.se/pressmeddelanden/2026/09/prisbasbeloppet-for-2027/",
+   "label": {
+    "sv": "Regeringen – prisbasbeloppet för 2027",
+    "en": "Swedish Government – price base amount for 2027"
+   },
+   "statut": "lu"
+  },
+  "forelaggandelag": {
+   "url": "https://data.riksdagen.se/dokument/sfs-1990-746.text",
+   "label": {
+    "sv": "Lag (1990:746) om betalningsföreläggande och handräckning, 25, 33–37 och 42 §§",
+    "en": "Swedish Act on orders to pay and assistance (1990:746), ss. 25, 33–37 and 42"
+   },
+   "statut": "lu"
+  },
+  "avgiftsforordning": {
+   "url": "https://data.riksdagen.se/dokument/sfs-1992-1094.text",
+   "label": {
+    "sv": "Förordning (1992:1094) om avgifter vid Kronofogdemyndigheten",
+    "en": "Swedish Ordinance on Enforcement Authority fees (1992:1094)"
+   },
+   "statut": "lu"
+  },
+  "kreditupplysningslag": {
+   "url": "https://data.riksdagen.se/dokument/sfs-1973-1173.text",
+   "label": {
+    "sv": "Kreditupplysningslag (1973:1173), 8 §",
+    "en": "Swedish Credit Information Act (1973:1173), s. 8"
+   },
+   "statut": "lu"
+  },
+  "preskriptionslag": {
+   "url": "https://data.riksdagen.se/dokument/sfs-1981-130.text",
+   "label": {
+    "sv": "Preskriptionslag (1981:130), 2 och 5 §§",
+    "en": "Swedish Limitation Act (1981:130), ss. 2 and 5"
+   },
+   "statut": "lu"
   }
+ },
+ "normalbelopp": {
+  "ar": 2026,
+  "ensam": 6243,
+  "sambor": 10314,
+  "barn": [
+   {
+    "till": 6,
+    "belopp": 3336
+   },
+   {
+    "till": 10,
+    "belopp": 4004
+   },
+   {
+    "till": 14,
+    "belopp": 4672
+   },
+   {
+    "till": 99,
+    "belopp": 5339
+   }
+  ],
+  "src": "kfmfs",
+  "_2027": "KFMFS för 2027 inte publicerad 2026-11-26"
+ },
+ "prisbasbelopp": {
+  "2026": 59200,
+  "2027": 59600,
+  "src": "prisbasbelopp"
+ },
+ "skuldsanering": {
+  "planAr": 5,
+  "planArMax": 7,
+  "fPlanAr": 3,
+  "src": "skuldsaneringslag"
+ },
+ "betalningsforelaggande": {
+  "ansokningsavgift": 300,
+  "grundavgiftUtsokning": 600,
+  "svarstidMaxDagar": 14,
+  "overflyttningVeckor": 4,
+  "src": "forelaggandelag",
+  "srcAvgift": "avgiftsforordning"
+ },
+ "anmarkning": {
+  "privatAr": 3,
+  "skuldsaneringAr": 5,
+  "fSkuldsaneringAr": 3,
+  "src": "kreditupplysningslag"
+ },
+ "preskription": {
+  "allmanAr": 10,
+  "konsumentAr": 3,
+  "src": "preskriptionslag"
+ }
 }

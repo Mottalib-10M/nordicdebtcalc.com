@@ -18,3 +18,16 @@ export const unite = (pays: Pays) => PAYS[pays].unit;
 export const exemple = (l: string, suite = '') => `${(P.exemple.description as Record<string, string>)[l] ?? P.exemple.description.en}${suite}`;
 /** Jour de référence (AAAA-MM-JJ) → nombre de jours depuis l'époque, et retour : pour les dates saisies en AAAAMMJJ. */
 export const jourDe = (aaaammjj: number) => { const s = String(aaaammjj); return `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}`; };
+/** Options de mois dans la langue de la page (1–12). */
+export const moisOpts = (l: string) => Array.from({ length: 12 }, (_, i) => ({ value: String(i + 1), label: new Intl.DateTimeFormat(l === 'nb' ? 'nb-NO' : l, { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, i, 1))) }));
+/** Options d'année de `de` à `a`. */
+export const anneeOpts = (de: number, a: number) => Array.from({ length: a - de + 1 }, (_, i) => ({ value: String(de + i), label: String(de + i) }));
+/** Date ISO du 1er du mois. */
+export const iso = (annee: number, mois: number) => `${annee}-${String(mois).padStart(2, '0')}-01`;
+/** « mars 2029 » dans la langue de la page. */
+export const moisAnnee = (isoDate: string, l: string) => new Intl.DateTimeFormat(l === 'nb' ? 'nb-NO' : l, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${isoDate.slice(0, 10)}T00:00:00Z`));
+/** Oui / non dans la langue. */
+const OUI: Record<string, [string, string]> = { sv: ['Ja', 'Nej'], nb: ['Ja', 'Nei'], da: ['Ja', 'Nej'], fi: ['Kyllä', 'Ei'], en: ['Yes', 'No'] };
+export const ouiNon = (l: string) => [{ value: '1', label: (OUI[l] ?? OUI.en)[0] }, { value: '2', label: (OUI[l] ?? OUI.en)[1] }];
+/** Âges des enfants : `n` enfants de même âge. */
+export const ages = (n: number, age: number) => Array.from({ length: Math.max(0, Math.round(n)) }, () => age);
