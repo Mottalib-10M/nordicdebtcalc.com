@@ -1,4 +1,6 @@
 ---
-import PageLayout from '../layouts/PageLayout.astro';
+/** Accueil anglais `/en/` : même gabarit que les accueils locaux ; seule la Suède est construite pour l'instant. */
+import HomePage from './HomePage.astro';
+import hub from '../content/home/en';
 ---
-<PageLayout title="Nordic debt calculators" description="placeholder" lang="en"><h1>Nordic Debt Calc</h1></PageLayout>
+<HomePage home={hub} lang="en" />

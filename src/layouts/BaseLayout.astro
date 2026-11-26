@@ -7,7 +7,7 @@ import ConsentBanner from '../components/ConsentBanner.astro';
 import { consentStrings } from '../data/consent-strings';
 import { SITE_URL, YEAR, LAST_UPDATED, BING_VERIFY_CODE, GOOGLE_VERIFY_CODE, CONSENT_MODE, GA4_ID, CLARITY_ID, THEME_COLOR, AUTHOR_NAME, SITE_NAMES, BRAND_ACCENT, LANG_TAGS, OG_LOCALES, LOGO_SYMBOL } from '../data/site-config';
 import { t } from '../i18n/ui';
-import { altPaths, route, LOCALES, DEFAULT_LOCALE, type Locale } from '../i18n/routes';
+import { altPaths, route, LOCALES, LANGUES_ACTIVES, DEFAULT_LOCALE, type Locale } from '../i18n/routes';
 import * as NAV from '../i18n/nav';
 const { navCategories, navDirect, footerColumns, popularLinks } = NAV;
 
@@ -32,7 +32,7 @@ const choix: Choix = (NAV as unknown as Record<string, ((l: Locale) => Choix) | 
 const cats = navCategories(lang) as Array<{ label: string; sub?: string; links: Array<{ href: string; label: string }> }>; const direct = navDirect(lang); const footerCols = footerColumns(lang); const popular = popularLinks(lang);
 // Site multi-pays (nordicdebtcalc.com) : une page n'existe que dans la langue de son pays + l'anglais ; le sélecteur
 // ne propose que les langues où la page existe (sinon href « undefined »).
-const otherLocales = LOCALES.filter((l) => l !== lang && (!alts || alts[l]));
+const otherLocales = LOCALES.filter((l) => l !== lang && (alts ? alts[l] : LANGUES_ACTIVES.includes(l)));
 // Un emplacement passé sous condition ({cond && <p slot=…>}) compte comme présent pour
 // Astro.slots.has : on regarde ce qu'il rend, sinon une rangée vide de 13 px s'ajoute (/en/).
 const crumbAside = Astro.slots.has('crumb-aside') ? (await Astro.slots.render('crumb-aside')).trim() : '';

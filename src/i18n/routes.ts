@@ -10,7 +10,10 @@ import { PAYS } from '../lib/pays';
 export const LOCALES = ['en', 'sv', 'nb', 'da', 'fi'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'en';
-const R = (id: string, en: string, sv: string, nb: string, da: string, fi: string, noindex = false): RouteDef<Locale> => ({ id, paths: { en: `/en/${en}/`, sv: `/sv/${sv}/`, nb: `/nb/${nb}/`, da: `/da/${da}/`, fi: `/fi/${fi}/` }, ...(noindex ? { noindex } : {}) });
+/** Langues construites : l'anglais + la langue de chaque pays qui a au moins une page. Les autres n'ont ni accueil ni pages de service. */
+export const LANGUES_ACTIVES: Locale[] = LOCALES.filter((l) => l === 'en' || PAGES.some((p) => PAYS[p.pays].lang === l));
+const actives = (paths: RouteDef<Locale>['paths']) => Object.fromEntries(Object.entries(paths).filter(([l]) => LANGUES_ACTIVES.includes(l as Locale))) as RouteDef<Locale>['paths'];
+const R = (id: string, en: string, sv: string, nb: string, da: string, fi: string, noindex = false): RouteDef<Locale> => ({ id, paths: actives({ en: `/en/${en}/`, sv: `/sv/${sv}/`, nb: `/nb/${nb}/`, da: `/da/${da}/`, fi: `/fi/${fi}/` }), ...(noindex ? { noindex } : {}) });
 export const SERVICE: RouteDef<Locale>[] = [
   R('about', 'about', 'om-oss', 'om-oss', 'om-os', 'tietoa'),
   R('method', 'method', 'metod', 'metode', 'metode', 'laskentatapa'),
@@ -20,7 +23,7 @@ export const SERVICE: RouteDef<Locale>[] = [
   { id: 'widget', paths: { en: '/en/widget/' }, noindex: true },
 ];
 export const ROUTES: RouteDef<Locale>[] = [
-  { id: 'home', paths: { en: '/en/', sv: '/sv/', nb: '/nb/', da: '/da/', fi: '/fi/' } },
+  { id: 'home', paths: actives({ en: '/en/', sv: '/sv/', nb: '/nb/', da: '/da/', fi: '/fi/' }) },
   ...PAGES.map((p) => ({ id: p.id, paths: { [PAYS[p.pays].lang]: `/${PAYS[p.pays].lang}/${p.local.slug}/`, en: `/en/${PAYS[p.pays].segmentEn}/${p.en.slug}/` } as RouteDef<Locale>['paths'] })),
   ...SERVICE,
 ];
