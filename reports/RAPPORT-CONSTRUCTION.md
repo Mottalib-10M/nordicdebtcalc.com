@@ -1,17 +1,54 @@
 # nordicdebtcalc.com — rapport de construction
 
-État au 2026-11-26 20:30, commit `a047260` (local, aucun remote).
+État au 2026-11-26 21:20 (local, aucun remote). **Les quatre pays sont construits, en langue locale + anglais, et l'accueil anglais
+compare les quatre pays.** Dernier contrôle complet : build **80 pages** (61 indexables) sans erreur ; vitest **168/168** ;
+`npm run check:statique` **code 0**.
 
 ## Construit
 
-- **Suède complète, sv + en** : 8 pages × 2 langues (inkasso, inkassobolag, inkassokrav, betalningsföreläggande,
-  löneutmätning, skuldsanering, betalningsanmärkning, skuldebrev), chacune avec son mini-outil.
-- Accueils `/sv/` (mini `se-check`) et `/en/`. L'accueil anglais ne couvre que la Suède : il dit en clair que la
-  Norvège, le Danemark et la Finlande ne sont pas encore couverts, sans donner de chiffre pour eux.
-- Pages de service sv + en (about, method, terms, privacy, cookies). Page `/en/widget/` et iframe `/embed/sweden-debt/`.
-- Icône propre (plein cadre marine, triangle jaune, « kr » blanc), `gen-icons.mjs` lancé. Copie dans
-  `_trame/icones-propres/nordicdebtcalc.com.svg`. Les anciens fichiers sont gardés dans `reports/icone-avant/`.
-- **Résultats** : build 32 pages, sans erreur ; vitest 115/115 ; `npm run check:statique` sort en code 0.
+- Suède (sv) 8 pages, Norvège (nb) 6, Danemark (da) 4, Finlande (fi) 5 : 23 pages de contenu × 2 langues = 46, chacune avec son mini-outil.
+- Accueils `/sv/`, `/nb/`, `/da/`, `/fi/` (minis `<pays>-check`) et `/en/` : tableau comparatif + outil `en-compare` (minimum laissé,
+  durée du plan, durée du fichage, taux de retard), une section et la liste des pages par pays. L'accueil anglais se compose seul à partir
+  de `synthese()` de chaque moteur (`src/content/home/en.ts`).
+- Pages de service dans les 5 langues (phrase « aucun cookie » dans chaque page de confidentialité), `/en/widget/`, `/embed/sweden-debt/`.
+- Par pays : `src/data/pays-<p>.json`, `src/lib/engine/<p>.ts` + tests, `src/lib/minis/<p>-*.ts`, `src/content/<p>/*.ts`, `src/content/home/<p>.ts`.
+
+## Ce qui reste
+
+- **À relire sur la source avant mise en ligne** (détail dans les sections par pays) : versions consolidées danoises plus récentes de la
+  renteloven et de la databeskyttelsesloven ; viitekorko finlandais 2,5 % (lu par l'agent de recherche du matin, la page de Suomen Pankki
+  ne se lit pas en automatique) ; gratuité de la velkaneuvonta (loi 813/2017, non relue) ; forældelse danoise (non relue) ;
+  modification 41/2026 de la luottotietolaki (contenu non lu).
+- **2027** : rien de publié n'a été trouvé pour NO (rettsgebyr proposé seulement), DK (rådighedsbeløb), FI (suojaosuus, viitekorko), SE
+  (normalbelopp). Aucune valeur 2027 n'est affichée hors prisbasbelopp SE. À guetter fin novembre – décembre.
+- Testeurs naïfs, `check:navigateur`, captures, vérification de l'icône à l'œil : reportés (brief). Le widget n'embarque que l'outil suédois.
+- Les textes nb, da et fi ont été écrits directement dans la langue, sans relecture par un locuteur natif.
+- Registre `_trame/icones-drapeau.txt` : ligne `nordicdebtcalc.com se ND` inchangée (le brief interdit de l'éditer).
+
+### Finlande — paramètres (lus le 2026-11-26 soir, sauf mention)
+
+| Paramètre | Valeur | Source |
+|---|---|---|
+| Suojaosuus 2026 | 33,03 €/jour + 9,65 €/jour par personne à charge ; mois de 30 jours (990,90 € seul) | ulosottolaitos.fi (lu) |
+| Saisie sur salaire | ≤ P : rien ; P–2P : 2/3 de l'excédent ; 2P–4P : 1/3 du salaire ; > 4P : 1/3 de 4P + 4/5 du surplus, ≤ 1/2 | ulosottolaitos.fi (lu) ; les 4 exemples officiels sont des tests du moteur |
+| Vapaakuukaudet | après 1 an ; 3 par an d'office (tulorajaulosmittaus) ; 1 par an d'office (1/3) | ulosottolaitos.fi (lu) |
+| Taulukkomaksu | 2,50 … 210 € selon le montant perçu ; käsittelymaksu 10 / 5 € ; tilitysmaksu 1,45 % | asetus 35/1995 §§ 2, 3, 3 a (lu sur opendata.finlex.fi, version 2021) |
+| Velkajärjestely | 3 ans ; 5 ans (accordé malgré un obstacle / libération totale) ; ≤ 10 ans si logement gardé ; + 2 ans créancier particulier | laki 57/1993 §§ 9, 10, 30, 31 a, 32 (lu sur opendata, texte consolidé au 27.6.2025) |
+| Perintäkulut (consommateur) | muistutus 5 € ; maksuvaatimus 14 / 24 / 50 € ; plan 20 / 30 / 50 € ; pidennys 5 € ; **total 60 / 120 / 210 € ; 51 € si directement exécutoire** ; 14 jours entre les lettres | laki 513/1999 §§ 5, 10 a, 10 b, **10 d** (lu sur opendata, version 2018 ; dernière modification listée : 299/2022) |
+| Maksuhäiriömerkintä | créancier / reconnue : 2 ans ; autorité, ulosotto : 3 ans au plus ; **1 mois après l'information du paiement** ; faillite 5 ans | luottotietolaki 18 § dans la rédaction de la loi 331/2022, en vigueur le 1.12.2022 (lue sur opendata) |
+| Vanhentuminen | 3 ans ; 5 ans après jugement ; définitive 20 ans (25 si créancier particulier) | laki 728/2003 §§ 4, 8, 10, 11, 13, 13 a (lu sur opendata, version 2016) |
+| Viivästyskorko | viitekorko 2,5 % + 7 points = 9,5 % | korkolaki 4 § ; Suomen Pankki — **non relu ce soir** (statut « extrait » dans le JSON) |
+| Velkaneuvonta gratuite | — | laki 813/2017 1 § — **non relue ce soir** |
+
+Écarts avec le plan : le plafond total des perintäkulut est au **10 d §** (le plan disait 10 c §). finlex.fi ne se lit pas avec WebFetch
+(application JavaScript) : lecture par l'API ouverte `opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute-consolidated/<année>/<n°>`,
+dont les versions consolidées sont parfois anciennes (luottotietolaki arrêtée à 2020 : la loi modificative 331/2022 a été lue à part).
+
+Non lu, donc non affiché (Finlande) : montants des « välttämättömät elinkustannukset » de la velkajärjestely (asetus du ministère) —
+l'outil demande la valeur au lecteur et la page le dit ; suojaosuus 2027 ; viitekorko du 1.1.2027 ; HE 259/2026 (proposition) ; frais de
+justice de la demande ; durée du titre exécutoire (15/20 ans). Affirmé sans relecture (connaissance générale) : exemples d'obstacles du
+10 § (dette née d'un délit, endettement léger), lisäsuoritukset, conditions d'inscription d'un défaut (luottotietolaki 13 §), recours au
+tietosuojavaltuutettu, interdiction de recouvrer une créance clairement contestée.
 
 ## Reprise du 2026-11-26 (soir) — Norvège construite
 
@@ -138,3 +175,16 @@ redevance annuelle de skuldsanering, qui n'est pas dans la loi. Ni l'une ni l'au
 9. Le `DISCLAIMER` de `check-trame.py` accepte « does not replace » mais refuse « do not replace » (pluriel).
 10. Les sous-agents par pays n'ont pas pu être lancés (« Concurrent subagent limit reached (20) »). C'est un défaut
     d'organisation : avec une seule session, un site de 4 pays ne tient pas.
+11. `check-simulateurs.py` l. 32 (regex SERVICE) ne connaît pas le slug danois `om-os` (check-seo l. 100 et check-trame l. 74/97 le
+    connaissent) : `/da/om-os/` était compté comme page de contenu sans simulateur. Contournement : slug `kontakt-om-os`, puis
+    check-motcle (qui a encore une autre liste) a exigé le terme du titre dans un H2. Quatre contrôles, quatre listes de slugs de service.
+12. `scripts/sources-officielles.txt` ignore lovdata.no, retsinformation.dk, nationalbanken.dk, ulosottolaitos.fi, suomenpankki.fi,
+    kronofogden.se : un accueil nb avec 8 liens vers Lovdata était jugé « 0 source officielle ». Corrigé par `scripts/sources-primaires.txt`.
+13. `check-unique.py` : les pages « méthode » de deux langues se ressemblaient à 49 % à cause de la liste des sources retombant sur le
+    libellé anglais (`label[lang] ?? label.en`). Corrigé dans `ServicePage.astro` (sources du pays de la langue seulement).
+14. `check-regles.py` règle « trame » : l'accueil est comparé aux builds locaux des autres sites, dont nordicestatecalc.com qui a copié
+    cette ossature (61 % de blocs communs, seuil 60) ; le résultat change d'une minute à l'autre selon l'état du voisin. Corrigé en
+    donnant à l'accueil anglais une structure propre (ol, h3, listes par pays) ; le voisin devra faire de même.
+15. `check-trame.py` refuse 6 FAQ sur une page « secondaire » (3 à 5) alors que le brief et `content.test.ts` en acceptent 4 à 8.
+16. finlex.fi (nouveau site) et retsinformation.dk sont des applications JavaScript : WebFetch n'y lit que le menu. Voies qui marchent :
+    `retsinformation.dk/eli/lta/<année>/<n°>/xml` et l'API `opendata.finlex.fi` ; à écrire dans le brief des agents.

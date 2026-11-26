@@ -1,1 +1,36 @@
-{ "_lisezmoi": "Paramètres légaux du pays (à remplir par la page du pays).", "retrieved_at": "2026-11-26", "sources": {} }
+{
+ "_lisezmoi": "Suomi : paramètres légaux 2026 (RECETTE §4, §17.4). Sources : ulosottolaitos.fi (lu), Finlex via l'API ouverte opendata.finlex.fi (lu ; le site finlex.fi ne se lit pas en automatique). « statut: extrait » = valeur lue par l'agent de recherche du matin, non relue le soir (viitekorko). 2027 : suojaosuus et viitekorko non publiés.",
+ "retrieved_at": "2026-11-26",
+ "suojaosuus": { "vuosi": 2026, "velallinen": 33.03, "huollettava": 9.65, "paivat": 30, "src": "ulosottolaitos" },
+ "ulosmittaus": { "tulorajaOsuus": 0.6666666667, "kolmasosa": 0.3333333333, "ylaOsuus": 0.8, "enintaan": 0.5, "vapaaTuloraja": 3, "vapaaKolmasosa": 1, "src": "ulosottolaitos" },
+ "taulukkomaksu": [
+  { "asti": 14, "maksu": 2.5 }, { "asti": 27, "maksu": 5 }, { "asti": 67, "maksu": 7 }, { "asti": 165, "maksu": 12 }, { "asti": 335, "maksu": 27 },
+  { "asti": 670, "maksu": 56 }, { "asti": 1680, "maksu": 84 }, { "asti": 8400, "maksu": 134 }, { "asti": 1e15, "maksu": 210 }
+ ],
+ "velkajarjestely": { "vuodet": 3, "esteVuodet": 5, "asuntoEnintaan": 10, "yksityisvelkojaLisa": 2, "src": "velkajarjestelylaki" },
+ "perinta": {
+  "muistutus": 5, "pidennys": 5, "vahimmaisPaivat": 14,
+  "portaat": [
+   { "asti": 100, "vaatimus": 14, "suunnitelma": 20, "yhteensa": 60 },
+   { "asti": 1000, "vaatimus": 24, "suunnitelma": 30, "yhteensa": 120 },
+   { "asti": 1e15, "vaatimus": 50, "suunnitelma": 50, "yhteensa": 210 }
+  ],
+  "suoraVaatimus": 14, "suoraSuunnitelma": 20, "suoraYhteensa": 51,
+  "src": "perintalaki"
+ },
+ "viivastyskorko": { "lisa": 0.07, "viitekorko": [{ "alkaen": "2026-01-01", "korko": 0.025 }, { "alkaen": "2026-07-01", "korko": 0.025 }], "src": "korkolaki" },
+ "merkinta": { "velkojaVuodet": 2, "viranomainenVuodet": 3, "konkurssiVuodet": 5, "maksunJalkeenKk": 1, "src": "luottotietolaki" },
+ "vanhentuminen": { "yleinen": 3, "tuomio": 5, "lopullinen": 20, "lopullinenYksityinen": 25, "src": "vanhentumislaki" },
+ "sources": {
+  "ulosottolaitos": { "url": "https://ulosottolaitos.fi/en/information-on-enforcement/information-for-debtors/calculation-of-the-garnished-amount/", "label": { "fi": "Ulosottolaitos – ulosmittauksen määrän laskeminen ja suojaosuus 2026", "en": "National Enforcement Authority Finland – calculation of the garnished amount and the 2026 protected portion" }, "statut": "lu" },
+  "vapaakuukaudet": { "url": "https://ulosottolaitos.fi/en/information-on-enforcement/information-for-debtors/deferral-or-restriction-of-garnishment-and-payment-free-months/", "label": { "fi": "Ulosottolaitos – ulosmittauksen lykkäys, rajoittaminen ja vapaakuukaudet", "en": "National Enforcement Authority Finland – deferral, restriction and payment-free months" }, "statut": "lu" },
+  "ulosottomaksuasetus": { "url": "https://www.finlex.fi/fi/lainsaadanto/1995/35", "label": { "fi": "Asetus ulosottomaksuista (35/1995), 2–3 a § (Finlex)", "en": "Finnish Decree on enforcement fees (35/1995), ss. 2–3 a (Finlex)" }, "statut": "lu" },
+  "velkajarjestelylaki": { "url": "https://www.finlex.fi/fi/lainsaadanto/1993/57", "label": { "fi": "Laki yksityishenkilön velkajärjestelystä (57/1993), 9, 10 ja 30–32 § (Finlex)", "en": "Finnish Act on the Adjustment of the Debts of a Private Individual (57/1993), ss. 9, 10 and 30–32 (Finlex)" }, "statut": "lu" },
+  "perintalaki": { "url": "https://www.finlex.fi/fi/lainsaadanto/1999/513", "label": { "fi": "Laki saatavien perinnästä (513/1999), 5 ja 10 a–10 d § (Finlex)", "en": "Finnish Debt Collection Act (513/1999), ss. 5 and 10 a–10 d (Finlex)" }, "statut": "lu" },
+  "korkolaki": { "url": "https://www.finlex.fi/fi/lainsaadanto/1982/633", "label": { "fi": "Korkolaki (633/1982), 4 ja 12 § (Finlex)", "en": "Finnish Interest Act (633/1982), ss. 4 and 12 (Finlex)" }, "statut": "extrait" },
+  "viitekorko": { "url": "https://www.suomenpankki.fi/fi/tilastot/korot-ja-valuuttakurssit/korot/", "label": { "fi": "Suomen Pankki – korkolain mukainen viitekorko ja viivästyskorot", "en": "Bank of Finland – reference rate under the Interest Act and late-payment rates" }, "statut": "extrait" },
+  "luottotietolaki": { "url": "https://www.finlex.fi/fi/lainsaadanto/2007/527", "label": { "fi": "Luottotietolaki (527/2007), 18 § sellaisena kuin se on laissa 331/2022 (Finlex)", "en": "Finnish Credit Information Act (527/2007), s. 18 as amended by Act 331/2022 (Finlex)" }, "statut": "lu" },
+  "vanhentumislaki": { "url": "https://www.finlex.fi/fi/lainsaadanto/2003/728", "label": { "fi": "Laki velan vanhentumisesta (728/2003), 4, 8, 10, 11, 13 ja 13 a § (Finlex)", "en": "Finnish Act on the Limitation of Debts (728/2003), ss. 4, 8, 10, 11, 13 and 13 a (Finlex)" }, "statut": "lu" },
+  "velkaneuvontalaki": { "url": "https://www.finlex.fi/fi/lainsaadanto/2017/813", "label": { "fi": "Laki talous- ja velkaneuvonnasta (813/2017), 1 § (Finlex)", "en": "Finnish Act on Financial and Debt Counselling (813/2017), s. 1 (Finlex)" }, "statut": "extrait" }
+ }
+}

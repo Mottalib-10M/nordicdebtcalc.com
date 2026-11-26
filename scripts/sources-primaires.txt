@@ -7,3 +7,9 @@ retsinformation.dk
 
 # Danmarks Nationalbank : fixe l'udlånsrente qui sert de taux de référence à la morarente (renteloven § 5).
 nationalbanken.dk
+
+# Ulosottolaitos : l'autorité nationale finlandaise de l'exécution forcée ; publie la suojaosuus de l'année et le calcul de la saisie.
+ulosottolaitos.fi
+
+# Suomen Pankki : la banque centrale publie le viitekorko de la korkolaki chaque semestre.
+suomenpankki.fi
