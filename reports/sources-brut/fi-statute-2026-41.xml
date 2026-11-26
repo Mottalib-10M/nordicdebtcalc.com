@@ -1,0 +1,125 @@
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:finlex="http://data.finlex.fi/schema/finlex" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <act contains="originalVersion" name="main">
+        <meta>
+            <identification source="#organization_fi.finlex">
+                <FRBRWork>
+                    <FRBRthis value="/akn/fi/act/statute/2026/41/!main"/>
+                    <FRBRuri value="/akn/fi/act/statute/2026/41"/>
+                    <FRBRalias name="eli" value="http://data.finlex.fi/eli/sd/2026/41/alkup"/>
+                    <FRBRdate date="2026-01-16" name="dateIssued"/>
+                    <FRBRdate date="2026-01-21" name="datePublished"/>
+                    <FRBRauthor as="#role_author" href="#organization_fi.parliament"/>
+                    <FRBRcountry value="fi"/>
+                    <FRBRsubtype value="statute"/>
+                    <FRBRnumber value="41"/>
+                    <FRBRprescriptive value="true"/>
+                    <FRBRauthoritative value="true"/>
+                </FRBRWork>
+                <FRBRExpression>
+                    <FRBRthis value="/akn/fi/act/statute/2026/41/fin@/!main"/>
+                    <FRBRuri value="/akn/fi/act/statute/2026/41/fin@"/>
+                    <FRBRalias name="eli" value="http://data.finlex.fi/eli/sd/2026/41/alkup/fin"/>
+                    <FRBRdate date="2026-01-16" name="dateIssued"/>
+                    <FRBRdate date="2026-01-21" name="datePublished"/>
+                    <FRBRauthor as="#role_author" href="#organization_fi.parliament"/>
+                    <FRBRlanguage language="fin"/>
+                </FRBRExpression>
+                <FRBRManifestation>
+                    <FRBRthis value="/akn/fi/act/statute/2026/41/fin@/!main.xml"/>
+                    <FRBRuri value="/akn/fi/act/statute/2026/41/fin@.akn"/>
+                    <FRBRalias name="eli" value="http://data.finlex.fi/eli/sd/2026/41/alkup/fin/xml"/>
+                    <FRBRdate date="2026-01-21" name="dateProduced"/>
+                    <FRBRdate date="2026-01-21" name="datePublished"/>
+                    <FRBRauthor as="#role_editor" href="#organization_fi.finlex"/>
+                    <FRBRformat value="xml"/>
+                </FRBRManifestation>
+            </identification>
+            <references source="#organization_fi.finlex">
+                <TLCOrganization eId="organization_fi.finlex" href="/akn/ontology/organization/fi.finlex" showAs="Finlex"/>
+                <TLCRole eId="role_author" href="/akn/ontology/role/author" showAs="Tekijä"/>
+                <TLCRole eId="role_editor" href="/akn/ontology/role/editor" showAs="Toimittaja"/>
+                <TLCConcept eId="act" href="/akn/ontology/concept/statute/type-statute.act" showAs="Laki"/>
+                <TLCConcept eId="amending-statute" href="/akn/ontology/concept/statute/category-statute.amending-statute" showAs="Muutossäädös"/>
+            </references>
+            <proprietary source="#organization_fi.finlex">
+                <finlex:typeStatute refersTo="#act"/>
+                <finlex:categoryStatute refersTo="#amending-statute"/>
+                <finlex:documentYear>2026</finlex:documentYear>
+            </proprietary>
+        </meta>
+        <preface>
+            <p>
+                <docNumber>41/2026</docNumber>
+                <docTitle>Laki luottotietolain 13 ja 19 §:n muuttamisesta</docTitle>
+            </p>
+        </preface>
+        <preamble>
+            <formula name="enactingClause">
+                <p>Eduskunnan päätöksen mukaisesti </p>
+                <blockContainer>
+                    <block name="substitutions">
+                        <i>muutetaan</i>
+                         luottotietolain (<affectedDocument href="/akn/fi/act/statute/2007/527">527/2007</affectedDocument>) 13 §:n 5 momentti sekä 19 §:n 6 momentti, sellaisina kuin ne ovat laissa 331/2022, seuraavasti:
+                    </block>
+                </blockContainer>
+            </formula>
+        </preamble>
+        <body>
+            <hcontainer finlex:outline="Säädöksen teksti" name="statuteProvisionsWrapper">
+                <section eId="sec_13">
+                    <num>13 §</num>
+                    <heading>Maksuhäiriötiedot ja niitä täydentävät tiedot</heading>
+                    <hcontainer name="omission"/>
+                    <subsection>
+                        <content>
+                            <p>Luonnolliselle henkilölle, jota koskeva 1 momentissa tarkoitettu tieto on ensimmäistä kertaa merkitty luottotietorekisteriin, on annettava tieto saatavan suorittamisen vaikutuksesta tiedon säilytysaikaan. Jos kyse on 1 momentin 5 kohdassa tarkoitetusta tiedosta, on lisäksi jokaisesta merkinnästä annettava tieto 30 päivän kuluessa tiedon merkitsemisestä luottotietorekisteriin.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_19">
+                    <num>19 §</num>
+                    <heading>Henkilöluottotietojen luovuttamisen ja käyttämisen yleiset edellytykset</heading>
+                    <hcontainer name="omission"/>
+                    <subsection>
+                        <content>
+                            <p>Luottotietorekisteristä henkilöluottotietoja hankkineen, joka hylkää luottohakemuksen 12 §:n 1 momentissa tai 13 §:ssä tarkoitettujen tietojen perusteella, on välittömästi päätöksen jälkeen ilmoitettava luonnolliselle henkilölle tällaisesta luottotiedon käytöstä, huomioon otetuista tietoryhmistä ja siitä, mistä luottotietorekisteristä tiedot ovat peräisin.</p>
+                        </content>
+                    </subsection>
+                </section>
+            </hcontainer>
+            <hcontainer name="entryIntoForceStart"/>
+            <hcontainer eId="entryIntoForce" name="entryIntoForce">
+                <content>
+                    <p>Tämä laki tulee voimaan 20 päivänä marraskuuta 2026.</p>
+                </content>
+            </hcontainer>
+            <hcontainer finlex:outline="Esityöt ja allekirjoitukset" name="conclusions">
+                <hcontainer finlex:outline="Esityöt" name="preliminaryWork">
+                    <content>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/2025/120">HE 120/2025</ref>
+                        </p>
+                        <p>TaVM 20/2025</p>
+                        <p>EV 152/2025</p>
+                        <p>Euroopan parlamentin ja neuvoston direktiivi (EU) 2023/2225 (32023L2225); EUVL L, 2225, 30.10.2023</p>
+                    </content>
+                </hcontainer>
+                <hcontainer finlex:outline="Allekirjoitukset" name="signatures">
+                    <content>
+                        <p>Helsingissä 16.1.2026</p>
+                        <p>
+                            <signature>
+                                <role refersTo="">Tasavallan Presidentti</role>
+                                <person refersTo="">Alexander Stubb</person>
+                            </signature>
+                            <signature>
+                                <role refersTo="">Oikeusministeri</role>
+                                <person refersTo="">Leena Meri</person>
+                            </signature>
+                        </p>
+                    </content>
+                </hcontainer>
+            </hcontainer>
+        </body>
+    </act>
+</akomaNtoso>

@@ -16,21 +16,21 @@ export default defineGuide({
     nav: 'Brev fra inkassoselskap',
     card: 'Fristene i inkassobrevene, og dagen salæret dobles.',
     title: 'Inkassoselskap 2026: frister i brevene og når salæret dobles',
-    description: 'Inkassoselskap 2026: se hvor mange dager du har igjen før lett salær blir tungt, og hva det koster. Fristene for inkassovarsel og betalingsoppfordring.',
-    h1: 'Inkassoselskap: hvor lenge kan du vente før det blir dyrere?',
+    description: 'Inkassoselskap 2026: Se hvor mange dager du har igjen før lett salær blir tungt, og hva det koster. Fristene for inkassovarsel og betalingsoppfordring.',
+    h1: 'Inkassoselskap: Hvor lenge kan du vente før det blir dyrere?',
     intro: 'Brev fra et inkassoselskap? Skriv inn kravet og hvor mange dager det er siden betalingsoppfordringen ble sendt. Kalkulatoren viser dagene som er igjen før salæret dobles.',
     resume: (H) => {
       const k = H.P.inkasso; const b = bsp(H);
-      return `Et inkassoselskap må følge en bestemt rekkefølge før det kan gå til rettslig inndriving. Først skal du ha fått et skriftlig inkassovarsel, sendt etter forfall, med minst ${H.num(k.ventedager)} dagers betalingsfrist. Deretter kommer betalingsoppfordringen, som også skal gi deg minst ${H.num(k.ventedager)} dager til enten å betale eller komme med innsigelser. Så lenge du er innenfor denne fristen og de neste ${H.num(k.tungtDager)} dagene, gjelder lett salær. Oversitter du fristen i betalingsoppfordringen med mer enn ${H.num(k.tungtDager)} dager, kan selskapet kreve tungt salær, som er det dobbelte. Med lovens korteste frister skjer det ${H.num(b.grense + 1)} dager etter at oppfordringen ble sendt. For et krav på ${H.kr(H.ex.debt)} betyr det at salæret går fra høyst ${H.kr(b.lett)} til høyst ${H.kr(b.tung)}. Er det ${DAGER} dager siden brevet ble sendt, har du ${H.num(b.dagerIgjen)} dager igjen. Selskapet kan ikke sette i verk rettslig inndriving før fristene er ute og det har vurdert om kravet er rettmessig.`;
+      return `Et inkassoselskap må følge en bestemt rekkefølge før det kan gå til rettslig inndriving. Først skal du ha fått et skriftlig inkassovarsel, sendt etter forfall, med minst ${H.num(k.ventedager)} dagers betalingsfrist. Deretter kommer betalingsoppfordringen, som også skal gi deg minst ${H.num(k.ventedager)} dager til enten å betale eller komme med innsigelser. Så lenge du er innenfor denne fristen og de neste ${H.num(k.tungtDager)} dagene, gjelder lett salær. Oversitter du fristen i betalingsoppfordringen med mer enn ${H.num(k.tungtDager)} dager, kan selskapet kreve tungt salær, som er det dobbelte. Med lovens korteste frister skjer det ${H.num(b.grense + 1)} dager etter at oppfordringen ble sendt. For et krav på ${H.kr(H.ex.debt)} betyr det at salæret går fra høyst ${H.kr(b.lett)} til høyst ${H.kr(b.tung)}. Er det ${DAGER} dager siden brevet ble sendt, har du ${H.num(b.dagerIgjen)} dager igjen. Selskapet kan ikke starte rettslig inndriving før fristene er ute og det har vurdert om kravet er rettmessig.`;
     },
     faqs: (H) => {
       const k = H.P.inkasso;
       return [
         { q: 'Hva må stå i en betalingsoppfordring?', a: `Betalingsoppfordringen skal være skriftlig og oppgi kreditors navn, hva kravet gjelder, og hvor stort det er. Den skal gi deg minst ${H.num(k.ventedager)} dager til å betale eller komme med innsigelser, og opplyse om at manglende betaling kan føre til flere kostnader og rettslig inndriving. Mangler noe av dette, kan du påpeke feilen, og kostnadene kan falle bort.` },
         { q: 'Hva er god inkassoskikk?', a: 'Inkassoloven krever at inkasso drives i samsvar med god inkassoskikk. Det er i strid med loven å bruke metoder som utsetter noen for urimelig påtrykk, skade eller ulempe. Gjentatte telefoner til arbeidsplassen eller trusler om tiltak selskapet ikke har rett til, er eksempler du kan klage på. Brudd kan føre til at du ikke skal betale inkassokostnadene.' },
-        { q: 'Kan inkassoselskapet gå rett til namsfogden?', a: 'Nei. Før rettslig inndriving settes i verk, må selskapet ha sendt deg en betalingsoppfordring, fristen i den må være ute, og selskapet må ha vurdert om kravet er rettmessig. Har det gått mer enn seks måneder siden den siste betalingsoppfordringen, kreves det en ny før saken kan sendes til forliksrådet eller namsfogden.' },
+        { q: 'Kan inkassoselskapet gå rett til namsfogden?', a: 'Nei. Før rettslig inndriving starter, må selskapet ha sendt deg en betalingsoppfordring, fristen i den må være ute, og selskapet må ha vurdert om kravet er rettmessig. Har det gått mer enn seks måneder siden den siste betalingsoppfordringen, kreves det en ny før saken kan sendes til forliksrådet eller namsfogden.' },
         { q: 'Lønner det seg å betale litt av kravet?', a: 'Salæret regnes etter kravets størrelse, og renten løper bare på det som står ubetalt. En delbetaling reduserer derfor renten med en gang. Avtal skriftlig hvordan betalingen skal føres, slik at den går til hovedkravet og ikke bare til kostnader. Er du uenig i gebyr eller salær, betaler du hovedkravet og bestrider resten.' },
-        { q: 'Blir inkassoloven erstattet av en ny lov?', a: 'Stortinget vedtok en ny inkassolov i mai 2026, men den trer først i kraft når Kongen bestemmer, og det var ikke fastsatt da denne siden sist ble kontrollert. Inntil videre gjelder inkassoloven av 1988 med forskrift, og det er disse reglene og satsene kalkulatoren bruker. Siden blir oppdatert når den nye loven settes i kraft.' },
+        { q: 'Blir inkassoloven erstattet av en ny lov?', a: 'Stortinget vedtok en ny inkassolov i mai 2026, men den trer først i kraft når Kongen bestemmer, og datoen var ikke fastsatt da denne siden sist ble kontrollert. Inntil videre gjelder inkassoloven av 1988 med forskrift, og det er disse reglene og satsene kalkulatoren bruker. Siden blir oppdatert når den nye loven trer i kraft.' },
       ];
     },
     body: (H) => {
@@ -45,7 +45,7 @@ ${H.table(
           [`Mer enn ${H.num(k.tungtDager)} dager over fristen`, '', `tungt salær, ${H.kr(b.tung)} i eksemplet`],
         ],
       )}
-<p>Fristene står i ${H.src('inkassoloven', 'inkassoloven §§ 9 og 10')}, og satsene i ${H.src('inkassoforskriften', 'inkassoforskriften')}. Fristen regnes fra den dagen brevet ble sendt, ikke fra du mottok det. En betaling regnes som rettidig når betalingsoppdraget er levert til banken før fristen er ute.</p>
+<p>Fristene står i ${H.src('inkassoloven', 'inkassoloven §§ 9 og 10')}, og satsene i ${H.src('inkassoforskriften', 'inkassoforskriften')}. Fristen regnes fra den dagen brevet ble sendt, ikke fra du mottok det. En betaling regnes som betalt i tide når betalingsoppdraget er levert til banken før fristen er ute.</p>
 <h2>Når du er uenig</h2>
 <p>Betalingsoppfordringen gir deg to valg: betale eller komme med innsigelser. Skriv til selskapet innen fristen og forklar hva du er uenig i. Var det rimelig grunn til å få innsigelsen vurdert, kan kostnadene ikke kreves av deg, og et omtvistet krav skal heller ikke gi ${H.a('no-betalingsanmerkning', 'betalingsanmerkning')}.</p>
 <h2>Etter tungt salær</h2>

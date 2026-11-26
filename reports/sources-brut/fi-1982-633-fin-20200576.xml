@@ -1,0 +1,833 @@
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:finlex="http://data.finlex.fi/schema/finlex" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <act contains="multipleVersions" name="main">
+        <meta>
+            <identification source="#organization_fi.finlex">
+                <FRBRWork>
+                    <FRBRthis value="/akn/fi/act/statute-consolidated/1982/633/!main"/>
+                    <FRBRuri value="/akn/fi/act/statute-consolidated/1982/633"/>
+                    <FRBRalias name="eli" value="http://data.finlex.fi/eli/sd/1982/633/ajantasa"/>
+                    <FRBRdate date="1982-08-20" name="dateIssued"/>
+                    <FRBRauthor as="#role_author" href="#organization_fi.finlex"/>
+                    <FRBRcountry value="fi"/>
+                    <FRBRsubtype value="statute-consolidated"/>
+                    <FRBRnumber value="633"/>
+                    <FRBRprescriptive value="false"/>
+                    <FRBRauthoritative value="false"/>
+                </FRBRWork>
+                <FRBRExpression>
+                    <FRBRthis value="/akn/fi/act/statute-consolidated/1982/633/fin@20200576/!main"/>
+                    <FRBRuri value="/akn/fi/act/statute-consolidated/1982/633/fin@20200576"/>
+                    <FRBRalias name="eli" value="http://data.finlex.fi/eli/sd/1982/633/ajantasa/2020-07-09/fin"/>
+                    <FRBRdate date="1982-08-20" name="dateIssued"/>
+                    <FRBRdate date="2020-07-09" name="dateConsolidated"/>
+                    <FRBRauthor as="#role_author" href="#organization_fi.finlex"/>
+                    <FRBRversionNumber value="20200576"/>
+                    <FRBRlanguage language="fin"/>
+                </FRBRExpression>
+                <FRBRManifestation>
+                    <FRBRthis value="/akn/fi/act/statute-consolidated/1982/633/fin@20200576/!main.xml"/>
+                    <FRBRuri value="/akn/fi/act/statute-consolidated/1982/633/fin@20200576.akn"/>
+                    <FRBRalias name="eli" value="http://data.finlex.fi/eli/sd/1982/633/ajantasa/2020-07-09/fin/xml"/>
+                    <FRBRdate date="2026-10-15" name="dateProduced"/>
+                    <FRBRauthor as="#role_editor" href="#organization_fi.finlex"/>
+                    <FRBRformat value="xml"/>
+                </FRBRManifestation>
+            </identification>
+            <classification source="#organization_fi.finlex">
+                <keyword dictionary="/akn/ontology/concept/statute-keyword" showAs="Korko" value="/akn/ontology/concept/statute-keyword.2103"/>
+            </classification>
+            <references source="#organization_fi.finlex">
+                <TLCOrganization eId="organization_fi.finlex" href="/akn/ontology/organization/fi.finlex" showAs="Finlex"/>
+                <TLCRole eId="role_author" href="/akn/ontology/role/author" showAs="Tekijä"/>
+                <TLCRole eId="role_editor" href="/akn/ontology/role/editor" showAs="Toimittaja"/>
+                <TLCOrganization eId="fi.ministry-of-justice" href="/akn/ontology/organization/fi.ministry-of-justice" showAs="Oikeusministeriö"/>
+                <TLCConcept eId="act" href="/akn/ontology/concept/statute/type-statute.act" showAs="Laki"/>
+            </references>
+            <proprietary source="#organization_fi.finlex">
+                <finlex:documentYear>1982</finlex:documentYear>
+                <finlex:administrativeBranch refersTo="#fi.ministry-of-justice"/>
+                <finlex:typeStatute refersTo="#act"/>
+                <finlex:isInForce value="true"/>
+                <finlex:inForce>
+                    <finlex:dateEntryIntoForce date="1983-01-01"/>
+                </finlex:inForce>
+                <finlex:amendedBy>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/1998/997">997/1998</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="1999-01-01">1.1.1999</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>muutt. 3, 4 ja 12 a §, kum. 12 §</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/2009/846">846/2009</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="2010-02-01">1.2.2010</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>muutt. 4 §</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/2019/597">597/2019</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="2019-09-01">1.9.2019</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>muutt. 2 §:ää</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/2013/32">32/2013</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="2013-03-16">16.3.2013</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>muutt. 12 a §, lis. 4 a §</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/2014/271">271/2014</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="2014-09-01">1.9.2014</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>muutt. 1 §:ää</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/2002/340">340/2002</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="2002-07-01">1.7.2002</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/1994/544">544/1994</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="1995-07-01">1.7.1995</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>muutt. 7 §:ää</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/2013/209">209/2013</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="2013-06-01">1.6.2013</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>muutt. 2 §</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/1983/943">943/1983</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/1995/284">284/1995</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="1995-05-01">1.5.1995</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/1993/974">974/1993</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="1994-01-01">1.1.1994</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>muutt. 1 §:ää</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/1998/675">675/1998</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="1999-01-01">1.1.1999</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>muutt. 1 §:ää</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/2020/576">576/2020</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="2020-07-15">15.7.2020</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>lis. 12 b §</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                </finlex:amendedBy>
+                <finlex:issuedUnderThisAct>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2018/499">499/2018</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2020/483">483/2020</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2004/1426">1426/2004</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2018/1160">1160/2018</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2011/1501">1501/2011</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1998/897">897/1998</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1993/757">757/1993</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1988/1017">1017/1988</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2002/1335">1335/2002</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2005/502">502/2005</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1983/534">534/1983</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1996/976">976/1996</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2007/1510">1510/2007</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2012/380">380/2012</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2009/496">496/2009</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2016/518">518/2016</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1985/23">23/1985</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2008/1128">1128/2008</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2021/692">692/2021</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2012/1016">1016/2012</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2005/1271">1271/2005</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1982/1094">1094/1982</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2010/1395">1395/2010</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1993/162">162/1993</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2022/519">519/2022</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2022/1276">1276/2022</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1993/428">428/1993</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2017/416">416/2017</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2009/1703">1703/2009</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2024/393">393/2024</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1995/1161">1161/1995</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2015/829">829/2015</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2025/1407">1407/2025</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1994/44">44/1994</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2019/1552">1552/2019</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2024/1123">1123/2024</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1985/985">985/1985</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1998/896">896/1998</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2026/654">654/2026</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2016/1331">1331/2016</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1999/1135">1135/1999</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2014/1434">1434/2014</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2021/1300">1300/2021</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2002/557">557/2002</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2007/732">732/2007</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1993/663">663/1993</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2003/1350">1350/2003</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2003/586">586/2003</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2004/612">612/2004</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1996/28">28/1996</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1993/1012">1012/1993</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2017/1016">1016/2017</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2010/639">639/2010</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1995/515">515/1995</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1995/1378">1378/1995</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1995/1379">1379/1995</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2014/479">479/2014</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2025/362">362/2025</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1997/1077">1077/1997</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2013/1306">1306/2013</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2013/472">472/2013</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1992/1399">1399/1992</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1988/404">404/1988</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2024/1">1/2024</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2023/882">882/2023</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2011/775">775/2011</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1989/927">927/1989</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1986/359">359/1986</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2020/1213">1213/2020</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2006/537">537/2006</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1992/248">248/1992</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2019/792">792/2019</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2015/1594">1594/2015</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/1986/178">178/1986</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2006/1428">1428/2006</finlex:ref>
+                    </finlex:statuteReference>
+                </finlex:issuedUnderThisAct>
+            </proprietary>
+        </meta>
+        <preface>
+            <p>
+                <docNumber>633/1982</docNumber>
+                <docTitle>Korkolaki</docTitle>
+            </p>
+        </preface>
+        <preamble>
+            <formula eId="enactingClause" name="enactingClause">
+                <p>Eduskunnan päätöksen mukaisesti säädetään:</p>
+            </formula>
+        </preamble>
+        <body>
+            <hcontainer finlex:outline="Säädöksen teksti" name="statuteProvisionsWrapper">
+                <section eId="sec_1">
+                    <num>1 §</num>
+                    <heading eId="sec_1__heading">Soveltamisala</heading>
+                    <subsection eId="sec_1__subsec_1">
+                        <content>
+                            <p>Rahavelalle maksettavasta korosta säädetään tässä laissa.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_1__subsec_2v19830943" finlex:originalVersion="@19830943" finlex:originalVersionLabel="16.12.1983/943">
+                        <intro eId="sec_1__subsec_2v19830943__introv19830943">
+                            <p>Tätä lakia ei sovelleta:</p>
+                        </intro>
+                        <paragraph eId="sec_1__subsec_2v19830943__para_1v20140271" finlex:originalVersion="@20140271" finlex:originalVersionLabel="28.3.2014/271">
+                            <num>1)</num>
+                            <content>
+                                <p>julkisoikeudellisesta perusteesta johtuvaan velkasuhteeseen, ellei muualla laissa toisin säädetä;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_1__subsec_2v19830943__para_2v19930974" finlex:originalVersion="@19930974" finlex:originalVersionLabel="19.11.1993/974">
+                            <num>2)</num>
+                            <content>
+                                <p>liikennevakuutukseen, potilasvakuutukseen, lakisääteiseen tapaturmavakuutukseen tai lakisääteiseen eläkevakuutukseen eikä työntekijän ryhmähenkivakuutukseen tai sitä vastaavaan kunnallisen eläkelaitoksen myöntämään etuuteen;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_1__subsec_2v19830943__para_3v19980675" finlex:originalVersion="@19980675" finlex:originalVersionLabel="21.8.1998/675">
+                            <num>3)</num>
+                            <content>
+                                <p>
+                                    määräajoin maksettavaan elatusapuun, joka on vahvistettu suoritettavaksi avioliittolain 
+                                    <ref href="/akn/fi/act/statute-consolidated/1929/234">(234/1929)</ref>
+                                     nojalla, tai kunnan takautumissaatavaan, joka perustuu elatusturvalain 
+                                    <ref href="/akn/fi/act/statute-consolidated/1998/671">(671/1998)</ref>
+                                     nojalla lapselle maksettuun elatustukeen; eikä
+                                </p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_1__subsec_2v19830943__para_4v19830943">
+                            <num>4)</num>
+                            <content>
+                                <p>velvoitteeseen palauttaa saatu vastike tai etuus, kun sopimus puretaan tai etuus osoittautuu perusteettomaksi, siltä osin kuin kysymys on koron maksamisesta velan eräpäivää edeltäneeltä ajalta.</p>
+                            </content>
+                        </paragraph>
+                    </subsection>
+                </section>
+                <hcontainer eId="note_1" finlex:outline="huomautus" name="noteAuthorial">
+                    <content>
+                        <p>
+                            ElatusturvaL 
+                            <ref href="/akn/fi/act/statute-consolidated/1998/671">671/1998</ref>
+                             on kumottu ElatustukiL:lla 
+                            <ref href="/akn/fi/act/statute-consolidated/2008/580">580/2008</ref>. Ks. myös AvioliittoL 
+                            <ref href="/akn/fi/act/statute-consolidated/1929/234">234/1929</ref>
+                             II osa 4 luku.
+                        </p>
+                    </content>
+                </hcontainer>
+                <section eId="sec_2v20190597" finlex:originalVersion="@20190597" finlex:originalVersionLabel="26.4.2019/597">
+                    <num>2 §</num>
+                    <heading eId="sec_2v20190597__headingv20190597">Tahdonvaltaisuus</heading>
+                    <subsection eId="sec_2v20190597__subsec_1v20190597">
+                        <content>
+                            <p>Velvollisuus maksaa korkoa määräytyy tämän lain mukaan, jollei muuta johdu velallisen sitoumuksesta tai kauppatavasta taikka toisin ole säädetty.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_2v20190597__subsec_2v20190597">
+                        <content>
+                            <p>Jos velallisen sitoumus liittyy kuluttajaluottoa tai muuta kulutushyödykettä koskevaan elinkeinonharjoittajan ja kuluttajan väliseen sopimukseen taikka sellaiseen sopimukseen, jonka perusteella velallinen ostamalla tai vuokraamalla hankkii asunnon itseään tai perheenjäseniään varten, sitoumus on tehoton siltä osin kuin velallinen olisi velvollinen maksamaan enemmän viivästyskorkoa kuin 4 tai 5–11 §:ssä säädetään. Jos velallinen näissä tapauksissa on viivästyksen varalta sitoutunut viivästyskoron sijasta tai sen lisäksi maksamaan provisiota, palkkiota tai vastaavaa suoritusta, sitoumus on tehoton siltä osin kuin viivästyskoron ja mainitun suorituksen yhteenlaskettu määrä ylittää 4 tai 5–11 §:n mukaan lasketun koron.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_2v20190597__subsec_3v20190597">
+                        <content>
+                            <p>Tämän lain säännöksiä sovellettaessa kuluttajaluottoon rinnastetaan myös luotto, jonka joku muu kuin elinkeinonharjoittaja myöntää tai lupaa myöntää kuluttajalle lainana, maksunlykkäyksenä tai muuna vastaavana taloudellisena järjestelynä, jos elinkeinonharjoittaja välittää luoton kuluttajalle.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_3v20020340" finlex:originalVersion="@20020340" finlex:originalVersionLabel="3.5.2002/340">
+                    <num>3 §</num>
+                    <heading eId="sec_3v20020340__headingv20020340">Velasta maksettava korko</heading>
+                    <subsection eId="sec_3v20020340__subsec_1v20020340">
+                        <content>
+                            <p>Velallinen ei ole velvollinen maksamaan korkoa velan eräpäivää edeltävältä ajalta.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_3v20020340__subsec_2v20020340">
+                        <content>
+                            <p>Jos velasta on sovittu maksettavaksi korkoa korkokantaa kuitenkaan määräämättä, velallisen on maksettava vuotuista korkoa kulloinkin voimassa olevan 12 §:ssä tarkoitetun viitekoron mukaisesti.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_4v20090846" finlex:originalVersion="@20090846" finlex:originalVersionLabel="6.11.2009/846">
+                    <num>4 §</num>
+                    <heading eId="sec_4v20090846__headingv20090846">Viivästyskoron määrä</heading>
+                    <subsection eId="sec_4v20090846__subsec_1v20090846">
+                        <content>
+                            <p>Velan maksun viivästyessä velallisen on maksettava viivästyneelle määrälle vuotuista viivästyskorkoa, joka on seitsemän prosenttiyksikköä korkeampi kuin kulloinkin voimassa oleva 12 §:ssä tarkoitettu viitekorko.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_4v20090846__subsec_2v20090846">
+                        <content>
+                            <p>Jos 1 momentin mukaan määräytyvä viivästyskorko on alempi kuin velalle eräpäivää edeltäneeltä ajalta maksettava korko, viivästyskorkoa on maksettava saman perusteen mukaan kuin ennen eräpäivää. Jos velallisen sitoumus liittyy kulutusluottosopimukseen tai muuhun 2 §:n 2 momentissa tarkoitettuun sopimukseen, viivästyskorkoa on kuitenkin maksettava saman perusteen mukaan kuin ennen eräpäivää enintään 180 vuorokauden ajan siitä, kun velka on kokonaisuudessaan erääntynyt. Jos velkaa koskeva tuomioistuimen tuomio annetaan ennen mainitun ajanjakson päättymistä, korkoa on maksettava saman perusteen mukaan kuin ennen eräpäivää tuomion antamiseen.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_4av20130032" finlex:originalVersion="@20130032" finlex:originalVersionLabel="18.1.2013/32">
+                    <num>4 a §</num>
+                    <heading eId="sec_4av20130032__headingv20130032">Viivästyskoron määrä kaupallisissa sopimuksissa</heading>
+                    <subsection eId="sec_4av20130032__subsec_1v20130032">
+                        <content>
+                            <p>
+                                Jos viivästys koskee kaupallisten sopimusten maksuehdoista annetun lain 
+                                <ref href="/akn/fi/act/statute-consolidated/2013/30#sec_1">(30/2013) 1 §:ssä</ref>
+                                 tarkoitettua maksua, velallisen on maksettava viivästyneelle määrälle vuotuista viivästyskorkoa, joka on kahdeksan prosenttiyksikköä korkeampi kuin kulloinkin voimassa oleva tämän lain 12 §:ssä tarkoitettu viitekorko.
+                            </p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_4av20130032__subsec_2v20130032">
+                        <content>
+                            <p>Jos 1 momentin mukaan määräytyvä viivästyskorko on alempi kuin velalle eräpäivää edeltäneeltä ajalta maksettava korko, viivästyskorkoa on maksettava saman perusteen mukaan kuin ennen eräpäivää.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_5">
+                    <num>5 §</num>
+                    <heading eId="sec_5__heading">Viivästyskorko velalle, jonka eräpäivä on määrätty</heading>
+                    <subsection eId="sec_5__subsec_1">
+                        <content>
+                            <p>Jos velan eräpäivä on velallista sitovasti ennalta määrätty, viivästyskorkoa on maksettava eräpäivästä lukien.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_5__subsec_2">
+                        <content>
+                            <p>Tilintekovelvollisuuteen perustuvalle toimitsijan tai muun velalle on maksettava viivästyskorkoa tilintekopäivästä. Jollei tilitystä ole tehty oikeassa ajassa, viivästyskorkoa on maksettava siitä päivästä, jona se olisi ollut viimeistään tehtävä.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_6v20020340" finlex:originalVersion="@20020340" finlex:originalVersionLabel="3.5.2002/340">
+                    <num>6 §</num>
+                    <heading eId="sec_6v20020340__headingv20020340">Viivästyskorko velalle, jonka eräpäivää ei ole määrätty</heading>
+                    <subsection eId="sec_6v20020340__subsec_1v20020340">
+                        <content>
+                            <p>Jollei eräpäivää ole velallista sitovasti ennalta määrätty, viivästyskorkoa on maksettava siitä lähtien, kun 30 päivää on kulunut siitä päivästä, jona velkoja lähetti velalliselle laskun tai muutoin vaati määrätyn rahamäärän suorittamista. Velallinen ei kuitenkaan ole velvollinen maksamaan viivästyskorkoa ajalta ennen laskun tai vaatimuksen saapumista hänelle.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_6v20020340__subsec_2v20020340">
+                        <content>
+                            <p>Jos kysymys on 2 §:n 2 momentissa tarkoitetusta velasta, laskussa tai muussa maksuvaatimuksessa on mainittava tuolloin voimassa olevan viivästyskoron suuruus ja se ajankohta, josta lukien viivästyskorkoa on suoritettava. Velallinen ei ole velvollinen maksamaan viivästyskorkoa siltä ajalta, joka on kulunut ennen kuin hän on saanut velkojalta viivästyskorkoa koskevat tiedot.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_7v20020340" finlex:originalVersion="@20020340" finlex:originalVersionLabel="3.5.2002/340">
+                    <num>7 §</num>
+                    <heading eId="sec_7v20020340__headingv20020340">Viivästyskorko korvausvelalle</heading>
+                    <subsection eId="sec_7v20020340__subsec_1v20020340">
+                        <content>
+                            <p>Vahingonkorvaukselle tai vastaavanlaiselle velalle, jonka määrän ja perusteen toteaminen edellyttää erityistä selvitystä, viivästyskorkoa on maksettava siitä lähtien, kun 30 päivää on kulunut päivästä, jona velkoja esitti vaatimuksensa sekä sellaisen korvauksen perustetta ja määrää koskevan selvityksen, jota häneltä kohtuudella voidaan vaatia ottaen huomioon myös velallisen mahdollisuudet hankkia selvitys. Jos selvitystä on pidettävä riittämättömänä ainoastaan velan määrän osalta, viivästyskorkoa on kuitenkin maksettava sille velan määrälle, jota kohtuudella voidaan pitää selvitettynä.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_7v20020340__subsec_2v20020340">
+                        <content>
+                            <p>
+                                Vakuutuksenantajan maksuvelvollisuuden täyttämisen ajasta säädetään vakuutussopimuslain 
+                                <ref href="/akn/fi/act/statute-consolidated/1994/543#sec_70">(543/1994) 70 §:ssä</ref>.
+                            </p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_8">
+                    <num>8 §</num>
+                    <heading eId="sec_8__heading">Viivästyskorko tahallisella rikoksella aiheutetun vahingon korvaukselle</heading>
+                    <subsection eId="sec_8__subsec_1">
+                        <content>
+                            <p>Tahallisella rikoksella aiheutetun vahingon korvaukselle viivästyskorkoa on maksettava vahingon tapahtumisesta lähtien.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_9v20020340" finlex:originalVersion="@20020340" finlex:originalVersionLabel="3.5.2002/340">
+                    <num>9 §</num>
+                    <heading eId="sec_9v20020340__headingv20020340">Viivästyskoron maksamisvelvollisuuden alkamisajankohta eräissä tapauksissa</heading>
+                    <subsection eId="sec_9v20020340__subsec_1v20020340">
+                        <content>
+                            <p>Edellä 6 ja 7 §:ssä tarkoitetuissa tapauksissa viivästyskorkoa on kuitenkin maksettava viimeistään siitä päivästä, jona velan maksua koskeva haaste annettiin velalliselle tiedoksi, tai, jos vaatimus esitetään oikeudenkäynnin aikana, sen esittämisestä lukien.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_10">
+                    <num>10 §</num>
+                    <heading eId="sec_10__heading">Vapautumisperusteet</heading>
+                    <subsection eId="sec_10__subsec_1">
+                        <content>
+                            <p>Milloin velkaa ei ole voitu velkojasta johtuvasta syystä maksaa oikeassa ajassa, velallinen ei ole velvollinen eräpäivän jälkeen maksamaan korkoa pitemmältä ajalta kuin siitä päivästä, jona este velallisen tieten on lakannut.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_10__subsec_2">
+                        <content>
+                            <p>Jos maksu viivästyy lain säännöksen johdosta tai yleisen liikenteen tai maksuliikenteen keskeytymisen taikka muun senkaltaisen ylivoimaisen esteen vuoksi, velallinen on tällaisen esteen aiheuttamalta viivästysajalta velvollinen maksamaan ainoastaan sellaista korkoa, jota hänen tuli suorittaa maksun erääntymistä edeltäneeltä ajalta.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_11v20020340" finlex:originalVersion="@20020340" finlex:originalVersionLabel="3.5.2002/340">
+                    <num>11 §</num>
+                    <heading eId="sec_11v20020340__headingv20020340">Viivästyskoron sovittelu</heading>
+                    <subsection eId="sec_11v20020340__subsec_1v20020340">
+                        <intro eId="sec_11v20020340__subsec_1v20020340__introv20020340">
+                            <p>Viivästyskorkoa voidaan sovitella, jos velallisena on luonnollinen henkilö eikä velka liity velallisen harjoittamaan elinkeinotoimintaan. Sovittelun edellytyksenä on, että:</p>
+                        </intro>
+                        <paragraph eId="sec_11v20020340__subsec_1v20020340__para_1v20020340">
+                            <num>1)</num>
+                            <content>
+                                <p>maksun viivästyminen on johtunut maksuvaikeuksista, joihin velallinen on joutunut sairauden, työttömyyden tai muun erityisen seikan vuoksi pääasiallisesti omatta syyttään;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_11v20020340__subsec_1v20020340__para_2v20020340">
+                            <num>2)</num>
+                            <content>
+                                <p>sovitteluun on painavat perusteet ottaen huomioon viivästyskoron määrä suhteessa velallisen taloudelliseen asemaan eikä maksun viivästyminen johdu velallisen ilmeisen kevytmielisestä suhtautumisesta velkaantumiseen tai velkojen maksuun; tai</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_11v20020340__subsec_1v20020340__para_3v20020340">
+                            <num>3)</num>
+                            <content>
+                                <p>velallisella on katsottava olleen perusteltua aihetta kieltäytyä maksamasta velkaansa.</p>
+                            </content>
+                        </paragraph>
+                    </subsection>
+                    <subsection eId="sec_11v20020340__subsec_2v20020340">
+                        <content>
+                            <p>Viivästyskorkoa voidaan 1 momentin 2 kohdan nojalla sovitella myös siltä osalta, joka on aikaisemmin vahvistettu lainvoimaisella tuomiolla.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_12v20020340" finlex:originalVersion="@20020340" finlex:originalVersionLabel="3.5.2002/340">
+                    <num>12 §</num>
+                    <heading eId="sec_12v20020340__headingv20020340">Viitekorko</heading>
+                    <subsection eId="sec_12v20020340__subsec_1v20020340">
+                        <content>
+                            <p>Tässä laissa tarkoitettu viitekorko on Euroopan keskuspankin viimeisimpään perusrahoitusoperaatioon ennen kunkin puolivuotiskauden ensimmäistä kalenteripäivää soveltama korko pyöristettynä ylöspäin lähimpään seuraavaan puoleen prosenttiyksikköön. Kyseisen puolivuotiskauden ensimmäisenä kalenteripäivänä voimassa olevaa viitekorkoa sovelletaan seuraavien kuuden kuukauden ajan.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_12av20130032" finlex:originalVersion="@20130032" finlex:originalVersionLabel="18.1.2013/32">
+                    <num>12 a §</num>
+                    <heading eId="sec_12av20130032__headingv20130032">Ilmoitus viitekoron vahvistamisesta</heading>
+                    <subsection eId="sec_12av20130032__subsec_1v20130032">
+                        <content>
+                            <p>Suomen Pankin on viipymättä julkaistava Suomen säädöskokoelmassa ilmoitus 12 §:ssä tarkoitetusta viitekorosta ja sen voimassaoloajasta. Ilmoituksessa on myös mainittava 4 §:n 1 momentissa ja 4 a §:n 1 momentissa tarkoitettujen viivästyskorkojen suuruus.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_12bv20200576" finlex:originalVersion="@20200576" finlex:originalVersionLabel="9.7.2020/576">
+                    <num>12 b §</num>
+                    <heading eId="sec_12bv20200576__headingv20200576">Seuraamusmaksu</heading>
+                    <subsection eId="sec_12bv20200576__subsec_1v20200576">
+                        <content>
+                            <p>
+                                Kuluttajansuojaviranomaisten eräistä toimivaltuuksista annetussa laissa 
+                                <ref href="/akn/fi/act/statute-consolidated/2020/566">(566/2020)</ref>
+                                 säädetään seuraamusmaksun määräämisestä vaadittaessa eräissä tämän lain 2 §:n 2 momentissa tarkoitetuissa tapauksissa korkeampaa viivästyskorkoa kuin mitä tämän lain 4 §:ssä säädetään.
+                            </p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_13" finlex:entryIntoForce="true" finlex:vsId="633/1982">
+                    <num>13 §</num>
+                    <heading eId="sec_13__heading">Voimaantulo</heading>
+                    <subsection eId="sec_13__subsec_1">
+                        <content>
+                            <p>Tämä laki tulee voimaan 1 päivänä tammikuuta 1983. Sillä kumotaan kauppakaaren 9 luvun 8 ja 10 §. Lakia ei kuitenkaan sovelleta ennen lain voimaantuloa annettuun sitoumukseen koron maksamisesta eikä maksuun, joka lain tullessa voimaan oli viivästynyt.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_13__subsec_2">
+                        <content>
+                            <p>Jos laissa tai asetuksessa on viitattu säännökseen, jonka sijaan on tullut tämän lain säännös, on viimeksi mainittua sovellettava.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_13__subsec_3">
+                        <content>
+                            <p>Ennen lain voimaantuloa on julkaistava 12 §:n 1 momentissa tarkoitettua ilmoitusta vastaava ilmoitus.</p>
+                        </content>
+                    </subsection>
+                </section>
+            </hcontainer>
+            <hcontainer finlex:outline="Esityöt ja allekirjoitukset" name="conclusions">
+                <hcontainer finlex:outline="Esityöt" name="preliminaryWork">
+                    <content>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/1981/109">HE 109/81</ref>
+                        </p>
+                        <p>lvk.miet. 4/82</p>
+                        <p>suvk.miet. 106/82</p>
+                    </content>
+                </hcontainer>
+            </hcontainer>
+            <hcontainer name="amendmentEntryIntoForceAndApplianceProvisions">
+                <heading>Muutossäädösten voimaantulo ja soveltaminen</heading>
+                <hcontainer eId="entryIntoForce_19830943" name="entryIntoForce">
+                    <heading>16.12.1983/943:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 1 päivänä tammikuuta 1984.</p>
+                        <p>Tämän lain säännöksiä ei sovelleta:</p>
+                        <p>1)ennen tämän lain voimaantuloa sopimuksella, sitoumuksella tai tuomioistuimen päätöksellä vahvistettuun velvollisuuteen maksaa korkoa; eikä</p>
+                        <p>2)velvollisuuteen maksaa viivästyskorkoa tämän lain voimaantuloa edeltäneeltä ajalta.</p>
+                        <p>Jos määräajoin maksettavalle elatusavulle ei ole ennen tämän lain voimaantuloa sopimuksella tai tuomioistuimen päätöksellä vahvistettu suoritettavaksi korkoa, on koron maksamista vaadittava kanteella, joka on pantava vireille vuoden kuluessa tämän lain voimaantulosta.</p>
+                        <p>Hallituksen esitys 64/83, Lakivaliok. miet. 3/83, Suuren valiok. miet. 96/83</p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_19930974" name="entryIntoForce">
+                    <heading>19.11.1993/974:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 1 päivänä tammikuuta 1994.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/1993/147">HE 147/93</ref>, StVM 21/93
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_19940544" name="entryIntoForce">
+                    <heading>28.6.1994/544:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 1 päivänä heinäkuuta 1995.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/1993/114">HE 114/93</ref>, TaVM 17/93
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_19950284" name="entryIntoForce">
+                    <heading>3.3.1995/284:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 1 päivänä toukokuuta 1995.</p>
+                        <p>Ennen tämän lain voimaantuloa annettuun sitoumukseen koron maksamisesta ja tämän lain voimaan tullessa viivästyneenä olleeseen maksuun sovelletaan tämän lain voimaan tullessa voimassa olleita säännöksiä.</p>
+                        <p>Suomen Pankki voi ennen tämän lain voimaantuloa vahvistaa ja 12 a §:n mukaisesti julkaista Suomen Pankin vahvistaman viitekoron niin, että korkokantaa sovelletaan lain voimaantulopäivästä. Ensimmäisen vuoden viitekorko vahvistetaan kuukautta ennen lain voimaantuloa päättyvän kalenterikuukauden lopussa lasketun kolmen kuukauden markkinakoron vuosikeskiarvon perusteella.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/1994/292">HE 292/94</ref>, TaVM 58/94
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_19980675" name="entryIntoForce">
+                    <heading>21.8.1998/675:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 1 päivänä tammikuuta 1999.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/1997/128">HE 128/1997</ref>, LaVM 4/1998, 
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+83/1998">EV 83/1998</a>
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_19980997" name="entryIntoForce">
+                    <heading>18.12.1998/997:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 1 päivänä tammikuuta 1999.</p>
+                        <p>Mitä muualla säädetään Suomen Pankin vahvistamasta viitekorosta, koskee tämän lain voimaan tultua ministeriön vahvistamaa viitekorkoa.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/1998/176">HE 176/1998</ref>, TaVM 27/1998, 
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+200/1998">EV 200/1998</a>
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_20020340" name="entryIntoForce">
+                    <heading>3.5.2002/340:</heading>
+                    <content>
+                        <p>1. Tämä laki tulee voimaan 1 päivänä heinäkuuta 2002.</p>
+                        <p>2. Tätä lakia sovelletaan tämän lain voimaantulon jälkeen kertyvään viivästyskorkoon, vaikka velan oikeusperuste on syntynyt ennen tämän lain voimaantuloa.</p>
+                        <p>
+                            3. Tuomioistuimen on tämän lain voimaantullessa vireillä olevassa asiassa viran puolesta vahvistettava luonnolliselta henkilöltä perittävä viivästyskorko lain voimaantulopäivästä lukien enintään 4 §:n 1 momentin mukaiseksi, jollei velkoja ole esittänyt selvitystä siitä, että korkeampi viivästyskorko perustuu sitoumukseen, joka liittyy muuhun kuin 2 §:n 2 momentissa tarkoitettuun velkaan, tai että se perustuu 4 §:n 2 momenttiin. Kansliahenkilökuntaan kuuluva, jolla on käräjäoikeuslain 
+                            <ref href="/akn/fi/act/statute-consolidated/1993/581#sec_19">(581/1993) 19 §:n</ref>
+                             nojalla oikeus antaa yksipuolisia tuomioita, saa antaa myös tuomion, jolla velkojan kanne viivästyskoron osalta edellä säädetyn johdosta osaksi hylätään.
+                        </p>
+                        <p>4. Jos tuomio tai muu ulosottoperuste on annettu ennen tämän lain voimaantuloa, viivästyskorko määräytyy ulosottoperusteen mukaan. Luonnollinen henkilö on kuitenkin lain voimaantulopäivästä lukien velvollinen maksamaan enintään 4 §:n 1 momentissa tarkoitettua viivästyskorkoa, jollei velkoja ole vaatinut ulosottoperusteen mukaista viivästyskorkoa ja esittänyt selvitystä siitä, että korkeampi viivästyskorko perustuu sitoumukseen, joka liittyy muuhun kuin 2 §:n 2 momentissa tarkoitettuun velkaan, tai että se perustuu 4 §:n 2 momenttiin. Velkojan on esitettävä edellä tarkoitettu vaatimus ja selvitys ulosottomiehelle vuoden kuluessa tämän lain voimaantulosta. Vaatimus voidaan esittää ulosottohakemuksessa tai jo vireillä olevassa ulosottoasiassa. Ulosottomiehen on tehtävä ulosottoperusteeseen merkintä viivästyskorkoa koskevasta päätöksestä.</p>
+                        <p>5. Tämän lain 11 §:n nojalla voidaan sovitella luonnollisen henkilön maksettavia viivästyskorkoja, jotka perustuvat ennen tämän lain voimaantuloa syntyneeseen velkaan kyseisen velan perusteesta riippumatta. Velallisen suorittamat viivästyskorot voidaan sovittelussa ottaa huomioon, mutta suorituksia ei voida määrätä palautettaviksi.</p>
+                        <p>
+                            6. Jos muualla lainsäädännössä viitataan 
+                            <ref href="/akn/fi/act/statute-consolidated/1982/633#sec_4">korkolain 4 §:n</ref>
+                             3 momenttiin, on kyseisen säännöksen asemesta noudatettava 
+                            <ref href="/akn/fi/act/statute-consolidated/1982/633#sec_4">korkolain 4 §:n</ref>
+                             1 momenttia. Viivästyskorko tai muu korko, joka muun lainsäädännön, määräyksen tai sopimuksen mukaan määräytyy 
+                            <ref href="/akn/fi/act/statute-consolidated/1982/633#sec_3">korkolain 3 §:n</ref>
+                             2 momentissa tarkoitetun ministeriön vahvistaman viitekoron tai Suomen Pankin vahvistaman viitekoron perusteella, määräytyy tämän lain voimaantulon jälkeen 12 §:ssä tarkoitetun viitekoron perusteella.
+                        </p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/2001/232">HE 232/2001</ref>, TaVM 3/2002, 
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+36/2002">EV 36/2002</a>, Euroopan parlamentin ja neuvoston direktiivi 2000/35/EY (300L0035); EYVL N:o L 200, 8.8.2000, s. 35
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_20090846" name="entryIntoForce">
+                    <heading>6.11.2009/846:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 1 päivänä helmikuuta 2010.</p>
+                        <p>Velkaan, jonka oikeusperuste on syntynyt ennen tämän lain voimaantuloa, sovelletaan tämän lain voimaan tullessa voimassa olleita säännöksiä.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/2009/64">HE 64/2009</ref>, TaVM 13/2009, 
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+132/2009">EV 132/2009</a>
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_20130032" name="entryIntoForce">
+                    <heading>18.1.2013/32:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 16 päivänä maaliskuuta 2013.</p>
+                        <p>Ennen tämän lain voimaantuloa erääntyneeseen saatavaan sovelletaan tämän lain voimaan tullessa voimassa olleita säännöksiä.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/2012/57">HE 57/2012</ref>, LaVM 14/2012, 
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+126/2012">EV 126/2012</a>
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_20130209" name="entryIntoForce">
+                    <heading>15.3.2013/209:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 1 päivänä kesäkuuta 2013.</p>
+                        <p>Ennen tämän lain voimaantuloa tehtyihin sopimuksiin sovelletaan tämän lain voimaan tullessa voimassa olleita säännöksiä.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/2012/78">HE 78/2012</ref>, TaVM 15/2012, 
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+3/2013">EV 3/2013</a>
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_20140271" name="entryIntoForce">
+                    <heading>28.3.2014/271:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 1 päivänä syyskuuta 2014.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/2013/209">HE 209/2013</ref>, HaVM 1/2014, 
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+5/2014">EV 5/2014</a>
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_20190597" name="entryIntoForce">
+                    <heading>26.4.2019/597:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 1 päivänä syyskuuta 2019.</p>
+                        <p>Ennen tämän lain voimaantuloa erääntyneeseen saatavaan sovelletaan tämän lain voimaan tullessa voimassa olleita säännöksiä.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/2018/230">HE 230/2018</ref>, TaVM 39/2018, 
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+284/2018">EV 284/2018</a>
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_20200576" name="entryIntoForce">
+                    <heading>9.7.2020/576:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 15 päivänä heinäkuuta 2020.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/2019/54">HE 54/2019</ref>, 
+                            <ref href="/akn/fi/doc/government-proposal/2020/10">HE 10/2020</ref>, TaVM 13/2020, 
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+81/2020">EV 81/2020</a>
+                        </p>
+                    </content>
+                </hcontainer>
+            </hcontainer>
+        </body>
+    </act>
+</akomaNtoso>

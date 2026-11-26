@@ -6,9 +6,9 @@ const kr = money('no');
 export default (l: string): MiniSpec => ({
   title: T(l, 'Hva betaler du i en gjeldsordning?', 'What do you pay in a debt settlement?'),
   cta: '',
-  exemple: (v) => exemple(l, T(l, `, netto lønn ${kr(v.netto, l)}, gjeld ${kr(v.gjeld, l)}`, `, net pay ${kr(v.netto, l)}, debts ${kr(v.gjeld, l)}`)),
+  exemple: (v) => exemple(l, T(l, `, nettolønn ${kr(v.netto, l)}, gjeld ${kr(v.gjeld, l)}`, `, net pay ${kr(v.netto, l)}, debts ${kr(v.gjeld, l)}`)),
   inputs: [
-    { id: 'netto', label: T(l, 'Netto inntekt per måned', 'Net income per month'), def: EX.no.netPay, unit: unite('no'), max: 1000000, remember: 'ndc-no-netto' },
+    { id: 'netto', label: T(l, 'Nettoinntekt per måned', 'Net income per month'), def: EX.no.netPay, unit: unite('no'), max: 1000000, remember: 'ndc-no-netto' },
     { id: 'gjeld', label: T(l, 'Samlet gjeld', 'Total debts'), def: EX.no.debt * 20, unit: unite('no'), max: 100000000 },
     { id: 'bolig', label: T(l, 'Boutgifter per måned', 'Housing costs per month'), def: EX.no.housing, unit: unite('no'), max: 200000 },
     { id: 'barn', label: T(l, 'Barn du forsørger', 'Children you support'), def: EX.no.children, max: 10, avance: true },
@@ -22,9 +22,9 @@ export default (l: string): MiniSpec => ({
         [T(l, 'Til kreditorene per måned', 'To creditors per month'), kr(r.perManed, l)],
         [T(l, 'Du beholder til livsopphold og bolig', 'You keep for living costs and housing'), kr(r.livsopphold, l)],
         [T(l, 'Gjeld som slettes til slutt', 'Debt written off at the end'), `${kr(r.slettes, l)} (${pct(r.andelSlettet, l, 0)})`],
-        [T(l, 'Ferdig, om perioden åpnes nå', 'Finished, if the period opens now'), moisAnnee(plusAr(BUILD_TODAY, r.ar), l)],
+        [T(l, 'Ferdig, hvis perioden starter nå', 'Finished, if the period opens now'), moisAnnee(plusAr(BUILD_TODAY, r.ar), l)],
       ],
-      note: T(l, 'Veiledende: namsfogden og kreditorene fastsetter beløpet. Bøter og barnebidrag slettes ikke.', 'Indicative: the namsfogd and the creditors set the amount. Fines and child maintenance are not written off.'),
+      note: T(l, 'Veiledende: Namsfogden og kreditorene fastsetter beløpet. Bøter og barnebidrag slettes ikke.', 'Indicative: the namsfogd and the creditors set the amount. Fines and child maintenance are not written off.'),
       sources: T(l, 'Gjeldsordningsloven §§ 4-2, 4-3, 4-8 og 5-2; forskrift om livsoppholdssatser §§ 3–4.', 'Debt Settlement Act ss. 4-2, 4-3, 4-8 and 5-2; living-allowance regulation ss. 3–4.'),
     };
   },

@@ -16,12 +16,12 @@ export default (l: string): MiniSpec => ({
     const rows: Array<[string, string]> = v.type === 3
       ? [[T(l, 'Ved anmodningen', 'On the request'), kr(r.anmodning, l)], [T(l, 'Yderligere ved hammerslag', 'Added on the fall of the hammer'), kr(r.tillaeg, l)]]
       : v.type === 2
-        ? [[T(l, 'Arbejdsredskaber er fredet op til', 'Work tools are protected up to'), kr(u.redskaber, l)], [T(l, 'Løn kan tidligst tages', 'Wages can be taken no sooner than'), T(l, `${num(u.lonDage, l)} dage efter lønperioden`, `${num(u.lonDage, l)} days after the pay period`)], [T(l, 'Afdragsordning uden kreditors samtykke, højst', 'Instalment plan without the creditor’s consent, at most'), T(l, `${num(u.afdragManeder, l)} måneder`, `${num(u.afdragManeder, l)} months`)], [T(l, 'Udlæg i løsøre bortfalder efter', 'A levy on movables lapses after'), T(l, `${num(u.bortfaldAr, l)} år`, `${num(u.bortfaldAr, l)} year`)]]
-        : [[T(l, 'Gør du indsigelse', 'If you object'), T(l, 'sagen fortsætter som almindelig retssag', 'the case continues as an ordinary lawsuit')], [T(l, 'Gør du ingenting', 'If you do nothing'), T(l, 'påkravet kan danne grundlag for udlæg', 'the order can become the basis for a levy')]];
+        ? [[T(l, 'Arbejdsredskaber er beskyttet op til', 'Work tools are protected up to'), kr(u.redskaber, l)], [T(l, 'Løn kan tidligst tages', 'Wages can be taken no sooner than'), T(l, `${num(u.lonDage, l)} dage efter lønperioden`, `${num(u.lonDage, l)} days after the pay period`)], [T(l, 'Afdragsordning uden kreditors samtykke, højst', 'Instalment plan without the creditor’s consent, at most'), T(l, `${num(u.afdragManeder, l)} måneder`, `${num(u.afdragManeder, l)} months`)], [T(l, 'Udlæg i løsøre bortfalder efter', 'A levy on movables lapses after'), T(l, `${num(u.bortfaldAr, l)} år`, `${num(u.bortfaldAr, l)} year`)]]
+        : [[T(l, 'Gør du indsigelse', 'If you object'), T(l, 'fortsætter sagen som en almindelig retssag', 'the case continues as an ordinary lawsuit')], [T(l, 'Gør du ingenting', 'If you do nothing'), T(l, 'kan kreditor bede om udlæg', 'the order can become the basis for a levy')]];
     return {
       head: [T(l, 'Retsafgift, som lægges oven i gælden', 'Court fee, added to the debt'), kr(r.ialt, l)],
       rows,
-      note: T(l, 'Kreditor lægger afgiften ud og kan kræve den af dig sammen med gælden. Fogedretten kan desuden tilkende kreditor et beløb til sagsomkostninger.', 'The creditor advances the fee and can claim it from you together with the debt. The court may also award the creditor an amount for legal costs.'),
+      note: T(l, 'Kreditor lægger afgiften ud og kan kræve den af dig sammen med gælden. Fogedretten kan desuden bestemme, at du skal betale et beløb til kreditors sagsomkostninger.', 'The creditor advances the fee and can claim it from you together with the debt. The court may also award the creditor an amount for legal costs.'),
       sources: T(l, 'Retsafgiftsloven §§ 12, 13, 16 og 17; retsplejeloven §§ 509, 511, 525 og 526.', 'Retsafgiftsloven ss. 12, 13, 16 and 17; retsplejeloven ss. 509, 511, 525 and 526.'),
     };
   },

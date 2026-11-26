@@ -7,7 +7,7 @@ export default (l: string): MiniSpec => ({
   cta: '',
   exemple: exemple(l, T(l, ', anmerkning registrert i mars 2026', ', remark registered in March 2026')),
   inputs: [
-    { id: 'status', label: T(l, 'Hva har skjedd med kravet?', 'What has happened to the claim?'), choisir: T(l, 'Velg situasjon', 'Choose your situation'), def: 0, options: [{ value: '1', label: T(l, 'Ikke betalt', 'Not paid') }, { value: '2', label: T(l, 'Betalt i sin helhet', 'Paid in full') }, { value: '3', label: T(l, 'Ikke betalt, nye rettslige skritt', 'Not paid, new legal steps taken') }] },
+    { id: 'status', label: T(l, 'Hva har skjedd med kravet?', 'What has happened to the claim?'), choisir: T(l, 'Velg situasjon', 'Choose your situation'), def: 0, options: [{ value: '1', label: T(l, 'Ikke betalt', 'Not paid') }, { value: '2', label: T(l, 'Betalt fullt ut', 'Paid in full') }, { value: '3', label: T(l, 'Ikke betalt, nye rettslige skritt', 'Not paid, new legal steps taken') }] },
     { id: 'm', label: T(l, 'Måned anmerkningen ble registrert', 'Month the remark was registered'), def: 3, options: moisOpts(l) },
     { id: 'a', label: T(l, 'År', 'Year'), def: 2026, options: anneeOpts(2018, 2027) },
   ],

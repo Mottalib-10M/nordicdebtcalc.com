@@ -13,14 +13,14 @@ export default defineGuide({
   local: {
     slug: 'maksuhairiomerkinta',
     nav: 'Maksuhäiriömerkintä',
-    card: 'Milloin merkintä poistuu, ja miten velan maksu vaikuttaa.',
+    card: 'Milloin merkintä poistuu ja miten velan maksu vaikuttaa.',
     title: 'Maksuhäiriömerkintä 2026: milloin merkintä poistuu?',
     description: 'Maksuhäiriömerkintä 2026: katso, milloin merkintä viimeistään poistuu luottotiedoista. Kaksi tai kolme vuotta, tai kuukausi sen jälkeen, kun velka on maksettu.',
     h1: 'Maksuhäiriömerkintä: milloin se poistuu?',
     intro: 'Maksuhäiriömerkintä ei ole pysyvä. Valitse merkinnän laji ja ajankohta ja kerro, onko velka maksettu: laskuri näyttää, milloin merkintä poistuu.',
     resume: (H) => {
       const m = H.P.merkinta;
-      return `Maksuhäiriömerkintä on luottotietorekisteriin talletettu tieto siitä, että velka on jäänyt maksamatta. Luottotietolain 18 § määrää, kuinka kauan merkintä saa olla rekisterissä. Velkojan ilmoittama tai velallisen itse tunnustama maksuhäiriö poistetaan ${H.num(m.velkojaVuodet)} vuoden kuluessa siitä, kun tieto talletettiin. Viranomaisen toteama maksuhäiriö, esimerkiksi tuomio, ja ulosottotieto poistetaan viimeistään ${H.num(m.viranomainenVuodet)} vuoden kuluttua tallettamisesta. Maaliskuussa 2026 tehty tuomioon perustuva merkintä poistuu siis viimeistään ${H.date(H.M.merkintaPoistuu(2, ALKU).pvm)}. Tärkein sääntö on kuitenkin toinen: kun luottotietoyhtiö saa tiedon siitä, että saatava on maksettu, merkintä on poistettava ${H.num(m.maksunJalkeenKk)} kuukauden kuluessa. Velan maksaminen siis poistaa merkinnän nopeasti, eikä määräajan loppua tarvitse odottaa. Konkurssia koskeva tieto säilyy pidempään, enintään ${H.num(m.konkurssiVuodet)} vuotta konkurssin alkamisesta. Velkajärjestelytieto poistuu kuukauden kuluessa siitä, kun vastaava merkintä on poistettu velkajärjestelyrekisteristä. Pyydä siksi velkojaa ilmoittamaan maksusta heti, kun olet maksanut velan kokonaan.`;
+      return `Maksuhäiriömerkintä on luottotietorekisteriin talletettu tieto siitä, että velka on jäänyt maksamatta. Luottotietolain 18 §:ssä säädetään, kuinka kauan merkintä saa olla rekisterissä. Velkojan ilmoittama tai velallisen itse tunnustama maksuhäiriö poistetaan ${H.num(m.velkojaVuodet)} vuoden kuluessa siitä, kun tieto talletettiin. Viranomaisen toteama maksuhäiriö, esimerkiksi tuomio, ja ulosottotieto poistetaan viimeistään ${H.num(m.viranomainenVuodet)} vuoden kuluttua tallettamisesta. Maaliskuussa 2026 tehty tuomioon perustuva merkintä poistuu siis viimeistään ${H.date(H.M.merkintaPoistuu(2, ALKU).pvm)}. Tärkein sääntö on kuitenkin tämä: kun luottotietoyhtiö saa tiedon siitä, että saatava on maksettu, merkintä on poistettava ${H.num(m.maksunJalkeenKk)} kuukauden kuluessa. Velan maksaminen siis poistaa merkinnän nopeasti, eikä määräajan loppua tarvitse odottaa. Konkurssia koskeva tieto säilyy pidempään, enintään ${H.num(m.konkurssiVuodet)} vuotta konkurssin alkamisesta. Velkajärjestelytieto poistuu kuukauden kuluessa siitä, kun vastaava merkintä on poistettu velkajärjestelyrekisteristä. Pyydä siksi velkojaa ilmoittamaan maksusta heti, kun olet maksanut velan kokonaan.`;
     },
     faqs: (H) => {
       const m = H.P.merkinta;
@@ -29,7 +29,7 @@ export default defineGuide({
         { q: 'Miksi merkintäni säilyy kolme vuotta eikä kahta?', a: `Aika riippuu siitä, kuka maksuhäiriön on todennut. Velkojan ilmoittama tai sinun tunnustamasi häiriö säilyy ${H.num(m.velkojaVuodet)} vuotta. Jos häiriön on todennut viranomainen, esimerkiksi käräjäoikeus tuomiolla, tai kyse on ulosottotiedosta, aika on enintään ${H.num(m.viranomainenVuodet)} vuotta tallettamisesta. Aika lasketaan rekisteriin tallettamisesta, ei laskun eräpäivästä.` },
         { q: 'Kuinka kauan velkajärjestely näkyy luottotiedoissa?', a: 'Velkajärjestelytieto poistetaan kuukauden kuluessa siitä, kun vastaava merkintä on poistettu velkajärjestelyrekisteristä, eli käytännössä maksuohjelman päätyttyä. Jos maksuohjelma on määrätty raukeamaan velallisen omasta pyynnöstä, tieto poistetaan kolmen kuukauden kuluessa siitä, kun velallinen osoittaa luottotietoyhtiölle ohjelman rauenneen. Merkintä ei siis jää roikkumaan vuosiksi ohjelman jälkeen.' },
         { q: 'Miten näen omat luottotietoni?', a: 'Sinulla on oikeus tarkastaa, mitä tietoja sinusta on talletettu luottotietorekisteriin. Pyydä tiedot kirjallisesti suoraan siltä luottotietoyhtiöltä, joka rekisteriä ylläpitää. Jos merkintä on virheellinen, vanhentunut tai velka on maksettu, vaadi yhtiötä korjaamaan tai poistamaan tieto. Jos yhtiö ei suostu, voit viedä asian tietosuojavaltuutetun käsiteltäväksi.' },
-        { q: 'Tuleeko perintäkirjeestä maksuhäiriömerkintä?', a: 'Ei vielä. Maksumuistutus tai perintätoimiston maksuvaatimus ei yksinään aiheuta merkintää. Merkintä syntyy vasta, kun laissa säädetyt edellytykset täyttyvät, esimerkiksi kun velasta annetaan tuomio, velka on ulosotossa todettu perimättömäksi tai velkoja saa ilmoittaa pitkään viivästyneen kulutusluoton. Reagoi siksi kirjeisiin ennen kuin asia etenee käräjäoikeuteen.' },
+        { q: 'Tuleeko perintäkirjeestä maksuhäiriömerkintä?', a: 'Ei vielä. Maksumuistutus tai perintätoimiston maksuvaatimus ei yksinään aiheuta merkintää. Merkintä syntyy vasta, kun laissa säädetyt edellytykset täyttyvät, esimerkiksi kun velasta annetaan tuomio, velallinen on ulosotossa todettu varattomaksi tai velkoja saa ilmoittaa pitkään viivästyneen kulutusluoton. Reagoi siksi kirjeisiin ennen kuin asia etenee käräjäoikeuteen.' },
       ];
     },
     body: (H) => {
@@ -45,9 +45,9 @@ ${H.table(
           ['Velkajärjestely', 'kuukauden kuluessa siitä, kun merkintä on poistettu velkajärjestelyrekisteristä'],
         ],
       )}
-<p>Ajat ovat ${H.src('luottotietolaki', 'luottotietolain 18 §:ssä')} siinä muodossa, joka tuli voimaan joulukuussa 2022. Samalla tuli voimaan sääntö, jonka mukaan maksettu velka poistaa merkinnän kuukaudessa.</p>
+<p>Ajoista säädetään ${H.src('luottotietolaki', 'luottotietolain 18 §:ssä')}, sellaisena kuin se tuli voimaan joulukuussa 2022. Samalla tuli voimaan sääntö, jonka mukaan maksettu velka poistaa merkinnän kuukaudessa.</p>
 <h2>Ulosotto ja merkintä</h2>
-<p>Ulosottotieto poistetaan heti, jos ulosottomies peruuttaa ilmoituksen, joka koski pitkäkestoista tai aiheetonta ulosottoa, tai jos ulosottoperuste kumotaan. Muuten se säilyy enintään kolme vuotta tai siihen asti, kun velka on maksettu. Katso sivulta ${H.a('fi-ulosotto', 'ulosotto')}, kuinka nopeasti velka lyhenee palkasta.</p>
+<p>Ulosottotieto poistetaan heti, jos ulosottomies peruuttaa ilmoituksen, joka koski pitkäkestoista tai aiheetonta ulosottoa, tai jos ulosottoperuste kumotaan. Muuten se säilyy enintään kolme vuotta tai siihen asti, kun velka on maksettu. Katso sivulta ${H.a('fi-ulosotto', 'ulosotto')}, kuinka nopeasti velka lyhenee, kun palkkaa ulosmitataan.</p>
 <h2>Miten merkinnän voi välttää</h2>
 <p>Maksa lasku tai sovi maksuajasta ennen kuin velkoja vie asian käräjäoikeuteen. Tarkista samalla, että ${H.a('fi-perintatoimisto', 'perintäkulut')} ovat lain rajoissa. Jos velkoja on paljon, ${H.a('fi-velkaneuvonta', 'velkaneuvonta')} auttaa laatimaan suunnitelman, ja viime kädessä ${H.a('fi-velkajarjestely', 'velkajärjestely')} voi olla ratkaisu.</p>`;
     },

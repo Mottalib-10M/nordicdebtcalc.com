@@ -1,0 +1,571 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Dokument id="id81efa784-d38f-4ab3-b4f7-b3f888be1da8" SchemaLocation="http://www.retsinformation.dk/offentlig/xml/schemas/2022/05/17/BEKC.Retsinfo.LexDania_2.1.xsd">
+  <Meta id="id53c42cb6-ff5a-420b-a342-54f8932c0c89">
+    <DocumentType>BEK Æ#LOKDOK05</DocumentType>
+    <Rank>B</Rank>
+    <AccessionNumber>B20240071905</AccessionNumber>
+    <DocumentId>AA014196</DocumentId>
+    <UniqueDocumentId>243206</UniqueDocumentId>
+    <DocumentTitle>Bekendtgørelse om ændring af bekendtgørelse om udenretlige inddrivelsesomkostninger i anledning af forsinket betaling</DocumentTitle>
+    <Year>2024</Year>
+    <DiesSigni>2024-06-03</DiesSigni>
+    <DateOfSubmit id="submit_1" />
+    <StartDate REFid="submit_1">2024-06-13</StartDate>
+    <EndDate REFid="submit_1">2024-06-14</EndDate>
+    <Status>Valid</Status>
+    <Number>719</Number>
+    <AnnouncedIn>Lovtidende A</AnnouncedIn>
+    <DiesEdicti>2024-06-13</DiesEdicti>
+    <Republished>Nej</Republished>
+    <Sign id="sign" />
+    <Signature REFid="sign">Peter Hummelgaard</Signature>
+    <Sub-Sign id="subsign" />
+    <Signature REFid="subsign">Helene Bendtsen</Signature>
+    <PlaceOfSignature>Justitsministeriet</PlaceOfSignature>
+    <JournalNumber>Justitsmin., j.nr. 2022-01349</JournalNumber>
+    <Ministry>Justitsministeriet</Ministry>
+  </Meta>
+  <TitelGruppe id="id3dfff24d-c41e-4286-a9e5-28d214e8f77b">
+    <Titel id="idd9468ef8-cc6a-48c5-a0fe-4dd96ae9cbd0">
+      <Linea>
+        <Char>Bekendtgørelse om ændring af bekendtgørelse om udenretlige inddrivelsesomkostninger i anledning af forsinket betaling</Char>
+      </Linea>
+    </Titel>
+  </TitelGruppe>
+  <DokumentIndhold id="id430720f5-3d64-4801-afa2-2bf7b2d2b818">
+    <AendringCentreretParagraf id="idf1a29b69-1670-42d5-89ba-91f9338204b5" localId="1">
+      <Explicatus>§ 1</Explicatus>
+      <Exitus>
+        <Linea>
+          <Char>I bekendtgørelse nr. 601 af 12. juli 2002 om udenretlige inddrivelsesomkostninger i anledning af forsinket betaling, som ændret ved bekendtgørelse nr. 423 af 28. maj 2009, bekendtgørelse nr. 105 af 31. januar 2013 og bekendtgørelse nr. 476 af 24. maj 2016, foretages følgende ændringer:</Char>
+        </Linea>
+      </Exitus>
+      <AendringsNummer id="idb3831c37-d3aa-4509-ab85-bac83c7659f1">
+        <Explicatus>1.</Explicatus>
+        <Aendring id="id099b04ba-32e2-4770-ab4a-45f674032d51">
+          <AendringDefinition id="ida200efb5-0d1b-4831-8686-e7b825661711">
+            <Exitus>
+              <Linea>
+                <Char signiChar="AendringURN" formaChar="Italic">Bilag 1 </Char>
+                <Char>affattes som bilag 1 til denne bekendtgørelse.</Char>
+              </Linea>
+            </Exitus>
+          </AendringDefinition>
+          <AendringAktion id="id9d5b92df-14bf-4df4-be10-02375207d10e">
+            <AendringNyTekst />
+          </AendringAktion>
+        </Aendring>
+      </AendringsNummer>
+      <AendringsNummer id="ida23620c3-eb7c-4596-841e-7eb344b7a19f">
+        <Explicatus>2.</Explicatus>
+        <Aendring id="ide7380ab6-9e36-484f-99c9-22221e58a8f5">
+          <AendringDefinition id="id76c56a75-8b2a-4d43-aba8-41424fb169ec">
+            <Exitus>
+              <Linea>
+                <Char signiChar="AendringURN" formaChar="Italic">Bilag 2 </Char>
+                <Char>affattes som bilag 2 til denne bekendtgørelse.</Char>
+              </Linea>
+            </Exitus>
+          </AendringDefinition>
+          <AendringAktion id="ide7e39de8-f7c0-438a-814c-0813976bb912">
+            <AendringNyTekst />
+          </AendringAktion>
+        </Aendring>
+      </AendringsNummer>
+    </AendringCentreretParagraf>
+    <IkraftCentreretParagraf id="idee97b073-34f0-4b65-8f6b-02b329e9e59b" localId="2">
+      <Explicatus>§ 2</Explicatus>
+      <Stk id="id75bdc3d4-0cc9-4e08-b714-434b3c9ccfc2">
+        <Explicatus>Stk. 1.</Explicatus>
+        <Exitus>
+          <Linea>
+            <Char>Bekendtgørelsen træder i kraft den 1. juli 2024.</Char>
+          </Linea>
+        </Exitus>
+      </Stk>
+      <Stk id="idf7f683be-0f10-478d-b9db-cdc49babf774">
+        <Explicatus>Stk. 2.</Explicatus>
+        <Exitus>
+          <Linea>
+            <Char>Bekendtgørelsen gælder ikke for inddrivelsesomkostninger, hvor det pågældende betalingskrav opstod før bekendtgørelsens ikrafttræden.</Char>
+          </Linea>
+          <Linea>
+            <Char>For sådanne inddrivelsesomkostninger finder de hidtil gældende regler anvendelse.</Char>
+          </Linea>
+        </Exitus>
+      </Stk>
+    </IkraftCentreretParagraf>
+  </DokumentIndhold>
+  <UnderskriftGruppe id="id39d914ef-90d1-48c7-9f96-99d9fc253b1b">
+    <UnderskriftStedDato />
+    <Underskriver />
+  </UnderskriftGruppe>
+  <Bilag id="idc78f1bcf-12bf-4944-84a3-fbaa44bee716" localId="1">
+    <Explicatus>Bilag 1</Explicatus>
+    <BilagIndhold id="idf2f743db-f44e-4fa5-bacc-15d087d022dd">
+      <TekstGruppe id="id58f721e0-4e46-46b7-ab13-5ecb343edaa0">
+        <Exitus formaEx="Right">
+          <Linea>
+            <Char formaChar="Bold">»Bilag 1</Char>
+          </Linea>
+        </Exitus>
+        <Exitus />
+        <Exitus>
+          <Linea>
+            <Char formaChar="Bold">Udenretlig inddrivelse ved en anden (fremmedinkasso)</Char>
+          </Linea>
+        </Exitus>
+        <Exitus>
+          <Linea>
+            <Char>I det omfang udenretlig inddrivelse af en fordring sker ved en anden (f.eks. et inkassobureau eller en advokat), kan fordringshaveren kræve betaling af skyldneren for det hermed forbundne rimelige salærkrav i overensstemmelse med bekendtgørelsens § 3, stk. 1.</Char>
+          </Linea>
+        </Exitus>
+        <Exitus />
+        <Exitus>
+          <Linea>
+            <Char>Fordringshaveren kan dog </Char>
+            <Char formaChar="Italic">maksimalt</Char>
+            <Char> kræve, at skyldneren for den enkelte fordring skal betale følgende inkassobeløb:</Char>
+          </Linea>
+        </Exitus>
+        <Exitus />
+        <Exitus>
+          <Table width="436" cellspacing="0.933333333333333" style="column-width: 133pt 194pt;border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000; grid-H: 0pt none #000000; grid-V: 0pt none #000000;">
+            <Tr height="23">
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>Fordringer fra – til</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>Inkassobeløb (ex.</Char>
+                  </Linea>
+                  <Linea>
+                    <Char>moms, jf. nedenfor)</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+            </Tr>
+            <Tr>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>0 – 1.000 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>500 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+            </Tr>
+            <Tr>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>1.001 – 2.500 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>850 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+            </Tr>
+            <Tr>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>2.501 – 5.000 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>1.200 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+            </Tr>
+            <Tr>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>5.001 – 10.000 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>1.550 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+            </Tr>
+            <Tr>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>10.001 – 25.000 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>2.050 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+            </Tr>
+            <Tr>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>25.001 – 50.000 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>2.700 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+            </Tr>
+            <Tr>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>50.001 – 100.000 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>3.450 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+            </Tr>
+            <Tr>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>100.001 – 250.000 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>4.650 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+            </Tr>
+            <Tr>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>250.001 – 500.000 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>7.700 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+            </Tr>
+            <Tr>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>500.001 kr. -</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>7.700 kr. + 1 % af den del af fordringen, der overstiger 500.000 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+            </Tr>
+          </Table>
+        </Exitus>
+        <Exitus />
+        <Exitus>
+          <Linea>
+            <Char>Ved »fordring« skal forstås hovedkravet (inkl.</Char>
+          </Linea>
+          <Linea>
+            <Char>moms) med tillæg af renter påløbet før forfaldsdagen, men ikke renter efter forfaldsdagen (morarenter).</Char>
+          </Linea>
+          <Linea>
+            <Char>Endvidere skal medregnes administrationsgebyrer og andre gebyrer, som fordringshaveren i henhold til aftale er berettiget til at kræve betalt af skyldneren forud for forfaldsdagen, dvs. inden en eventuel betalingsmisligholdelse fra skyldnerens side.</Char>
+          </Linea>
+        </Exitus>
+        <Exitus />
+        <Exitus>
+          <Linea>
+            <Char>Der kan kun medregnes moms af inkassobeløbene, hvis fordringshaveren ikke er momsregistreret.«</Char>
+          </Linea>
+        </Exitus>
+        <Exitus />
+      </TekstGruppe>
+    </BilagIndhold>
+  </Bilag>
+  <Bilag id="idc3cd0401-2467-48a0-853d-034a678075b7" localId="2">
+    <Explicatus>Bilag 2</Explicatus>
+    <BilagIndhold id="ide663628d-cba8-4eba-a2c2-01e066680173">
+      <TekstGruppe id="id2b32186f-febf-4280-8b6c-5b0997fbb0f3">
+        <Exitus formaEx="Right">
+          <Linea>
+            <Char formaChar="Bold">»Bilag 2</Char>
+          </Linea>
+        </Exitus>
+        <Exitus />
+        <Exitus>
+          <Linea>
+            <Char formaChar="Bold">Udenretlig inddrivelse ved fordringshaveren selv (egeninkasso)</Char>
+          </Linea>
+        </Exitus>
+        <Exitus>
+          <Linea>
+            <Char>I det omfang udenretlig inddrivelse af en fordring forestås af fordringshaveren selv, kan fordringshaveren kræve betaling for rimelige udgifter til henholdsvis udarbejdelse og indgåelse af en betalingsaftale med skyldneren (frivilligt forlig) og til administration heraf i overensstemmelse med bekendtgørelsens § 4, stk. 1.</Char>
+          </Linea>
+        </Exitus>
+        <Exitus />
+        <Exitus>
+          <Linea>
+            <Char>Fordringshaveren kan dog </Char>
+            <Char formaChar="Italic">maksimalt</Char>
+            <Char> kræve, at skyldneren for den enkelte fordring skal betale følgende inkassobeløb:</Char>
+          </Linea>
+        </Exitus>
+        <Exitus />
+        <Exitus>
+          <Table width="436" cellspacing="0.933333333333333" style="column-width: 133pt 194pt;border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000; grid-H: 0pt none #000000; grid-V: 0pt none #000000;">
+            <Tr>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>Fordringer fra – til</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>Inkassobeløb (inkl.</Char>
+                  </Linea>
+                  <Linea>
+                    <Char>moms)</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+            </Tr>
+            <Tr>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>0 – 1.000 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>350 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+            </Tr>
+            <Tr>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>1.001 – 2.500 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>600 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+            </Tr>
+            <Tr>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>2.501 – 5.000 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>800 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+            </Tr>
+            <Tr>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>5.001 – 10.000 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>1.000 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+            </Tr>
+            <Tr>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>10.001 – 25.000 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>1.400 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+            </Tr>
+            <Tr>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>25.001 – 50.000 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>1.700 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+            </Tr>
+            <Tr>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>50.001 – 100.000 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>2.250 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+            </Tr>
+            <Tr>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>100.001 – 250.000 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>3.050 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+            </Tr>
+            <Tr>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>250.001 – 500.000 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>5.100 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+            </Tr>
+            <Tr>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>500.001 kr. -</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+              <Td valign="top" style="border-top: 1pt solid #000000; border-left: 1pt solid #000000; border-bottom: 1pt solid #000000; border-right: 1pt solid #000000;">
+                <Exitus>
+                  <Linea>
+                    <Char>5.100 kr. + 0,67 % af den del af fordringen, der overstiger 500.000 kr.</Char>
+                  </Linea>
+                </Exitus>
+              </Td>
+            </Tr>
+          </Table>
+        </Exitus>
+        <Exitus />
+        <Exitus>
+          <Linea>
+            <Char>Ved »fordring« skal forstås hovedkravet (inkl.</Char>
+          </Linea>
+          <Linea>
+            <Char>moms) med tillæg af renter påløbet før forfaldsdagen, men ikke renter efter forfaldsdagen (morarenter).</Char>
+          </Linea>
+          <Linea>
+            <Char>Endvidere skal medregnes administrationsgebyrer og andre gebyrer, som fordringshaveren i henhold til aftale er berettiget til at kræve betalt af skyldneren forud for forfaldsdagen, dvs. inden en eventuel betalingsmisligholdelse fra skyldnerens side.</Char>
+          </Linea>
+        </Exitus>
+        <Exitus />
+        <Exitus>
+          <Linea>
+            <Char>Inkassobeløbene omfatter eventuel moms.«</Char>
+          </Linea>
+        </Exitus>
+        <Exitus />
+      </TekstGruppe>
+    </BilagIndhold>
+  </Bilag>
+</Dokument>

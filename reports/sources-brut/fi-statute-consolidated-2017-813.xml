@@ -1,0 +1,393 @@
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:finlex="http://data.finlex.fi/schema/finlex" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <act contains="multipleVersions" name="main">
+        <meta>
+            <identification source="#organization_fi.finlex">
+                <FRBRWork>
+                    <FRBRthis value="/akn/fi/act/statute-consolidated/2017/813/!main"/>
+                    <FRBRuri value="/akn/fi/act/statute-consolidated/2017/813"/>
+                    <FRBRalias name="eli" value="http://data.finlex.fi/eli/sd/2017/813/ajantasa"/>
+                    <FRBRdate date="2017-12-01" name="dateIssued"/>
+                    <FRBRdate date="2017-12-05" name="datePublished"/>
+                    <FRBRauthor as="#role_author" href="#organization_fi.finlex"/>
+                    <FRBRcountry value="fi"/>
+                    <FRBRsubtype value="statute-consolidated"/>
+                    <FRBRnumber value="813"/>
+                    <FRBRprescriptive value="false"/>
+                    <FRBRauthoritative value="false"/>
+                </FRBRWork>
+                <FRBRExpression>
+                    <FRBRthis value="/akn/fi/act/statute-consolidated/2017/813/fin@/!main"/>
+                    <FRBRuri value="/akn/fi/act/statute-consolidated/2017/813/fin@"/>
+                    <FRBRalias name="eli" value="http://data.finlex.fi/eli/sd/2017/813/ajantasa/2017-12-01/fin"/>
+                    <FRBRdate date="2017-12-01" name="dateIssued"/>
+                    <FRBRdate date="2023-12-15" name="dateConsolidated"/>
+                    <FRBRauthor as="#role_author" href="#organization_fi.finlex"/>
+                    <FRBRversionNumber value="20170813"/>
+                    <FRBRlanguage language="fin"/>
+                </FRBRExpression>
+                <FRBRManifestation>
+                    <FRBRthis value="/akn/fi/act/statute-consolidated/2017/813/fin@/!main.xml"/>
+                    <FRBRuri value="/akn/fi/act/statute-consolidated/2017/813/fin@.akn"/>
+                    <FRBRalias name="eli" value="http://data.finlex.fi/eli/sd/2017/813/ajantasa/2017-12-01/fin/xml"/>
+                    <FRBRdate date="2026-10-17" name="dateProduced"/>
+                    <FRBRdate date="2017-12-05" name="datePublished"/>
+                    <FRBRauthor as="#role_editor" href="#organization_fi.finlex"/>
+                    <FRBRformat value="xml"/>
+                </FRBRManifestation>
+            </identification>
+            <classification source="#organization_fi.finlex">
+                <keyword dictionary="/akn/ontology/concept/statute-keyword" showAs="Talous- ja velkaneuvonta" value="/akn/ontology/concept/statute-keyword.3739"/>
+                <keyword dictionary="/akn/ontology/concept/statute-keyword" showAs="Velkaneuvonta" value="/akn/ontology/concept/statute-keyword.4362"/>
+            </classification>
+            <references source="#organization_fi.finlex">
+                <TLCOrganization eId="organization_fi.finlex" href="/akn/ontology/organization/fi.finlex" showAs="Finlex"/>
+                <TLCRole eId="role_author" href="/akn/ontology/role/author" showAs="Tekijä"/>
+                <TLCRole eId="role_editor" href="/akn/ontology/role/editor" showAs="Toimittaja"/>
+                <TLCOrganization eId="fi.ministry-of-justice" href="/akn/ontology/organization/fi.ministry-of-justice" showAs="Oikeusministeriö"/>
+                <TLCConcept eId="act" href="/akn/ontology/concept/statute/type-statute.act" showAs="Laki"/>
+            </references>
+            <proprietary source="#organization_fi.finlex">
+                <finlex:documentYear>2017</finlex:documentYear>
+                <finlex:administrativeBranch refersTo="#fi.ministry-of-justice"/>
+                <finlex:typeStatute refersTo="#act"/>
+                <finlex:isInForce value="true"/>
+                <finlex:inForce>
+                    <finlex:dateEntryIntoForce date="2019-01-01"/>
+                </finlex:inForce>
+                <finlex:commonName>Velkaneuvontalaki</finlex:commonName>
+                <finlex:amendedBy>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/2020/876">876/2020</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="2020-12-01">1.12.2020</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>muutt. 5 §:ää</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/2023/1134">1134/2023</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="2025-01-01">1.1.2025</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>kum. 2 ja 4–10 §; lis. 1 a §</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                </finlex:amendedBy>
+                <finlex:issuedUnderThisAct>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2019/267">267/2019</finlex:ref>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2023/640">640/2023</finlex:ref>
+                    </finlex:statuteReference>
+                </finlex:issuedUnderThisAct>
+                <finlex:repeals>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute-consolidated/2000/713">713/2000</finlex:ref>
+                    </finlex:statuteReference>
+                </finlex:repeals>
+            </proprietary>
+        </meta>
+        <preface>
+            <p>
+                <docNumber>813/2017</docNumber>
+                <docTitle>Laki talous- ja velkaneuvonnasta</docTitle>
+            </p>
+        </preface>
+        <preamble>
+            <formula eId="enactingClause" name="enactingClause">
+                <p>Eduskunnan päätöksen mukaisesti säädetään:</p>
+            </formula>
+        </preamble>
+        <body>
+            <hcontainer finlex:outline="Säädöksen teksti" name="statuteProvisionsWrapper">
+                <section eId="sec_1">
+                    <num>1 § </num>
+                    <heading eId="sec_1__heading">Talous- ja velkaneuvonnan sisältö</heading>
+                    <subsection eId="sec_1__subsec_1">
+                        <intro eId="sec_1__subsec_1__intro">
+                            <p>Talous- ja velkaneuvonnassa:</p>
+                        </intro>
+                        <paragraph eId="sec_1__subsec_1__para_1">
+                            <num>1)</num>
+                            <content>
+                                <p>annetaan yksityishenkilöille tietoja ja neuvontaa talouden ja velkojen hoidosta;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_1__subsec_1__para_2">
+                            <num>2)</num>
+                            <content>
+                                <p>avustetaan yksityishenkilöitä taloudenpidon suunnittelussa;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_1__subsec_1__para_3">
+                            <num>3)</num>
+                            <content>
+                                <p>selvitetään velallisen talouteen liittyvien ongelmien ratkaisumahdollisuudet ja avustetaan velallista tämän selvittäessä mahdollisuuksia tehdä velkojiensa kanssa sovinto;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_1__subsec_1__para_4">
+                            <num>4)</num>
+                            <content>
+                                <p>
+                                    avustetaan velallista velkajärjestelyyn liittyvien asioiden hoitamisessa, erityisesti velkajärjestelyhakemuksen ja muiden yksityishenkilön velkajärjestelystä annetussa laissa 
+                                    <ref href="/akn/fi/act/statute/1993/57">(57/1993)</ref>
+                                     edellytettyjen selvitysten ja asiakirjojen laatimisessa; 
+                                </p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_1__subsec_1__para_5">
+                            <num>5)</num>
+                            <content>
+                                <p>ohjataan velallinen tarvittaessa hakemaan oikeudellista apua.</p>
+                            </content>
+                        </paragraph>
+                    </subsection>
+                    <subsection eId="sec_1__subsec_2">
+                        <content>
+                            <p>Talous- ja velkaneuvonnassa avustetaan yksityistä elinkeinon- tai ammatinharjoittajaa 1 momentin 3–5 kohdassa tarkoitetuissa asioissa myös elinkeinotoimintaan liittyvien velkojen osalta. </p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_1__subsec_3">
+                        <content>
+                            <p>Talous- ja velkaneuvonta on asiakkaille maksutonta.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_2">
+                    <num>2 § </num>
+                    <heading eId="sec_2__heading">Talous- ja velkaneuvonnan järjestäminen ja tuottaminen</heading>
+                    <subsection eId="sec_2__subsec_1">
+                        <content>
+                            <p>Talous- ja velkaneuvonnan yleinen ohjaus ja valvonta kuuluvat oikeusministeriölle.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_2__subsec_2">
+                        <content>
+                            <p>
+                                Talous- ja velkaneuvontaa järjestävät valtion oikeusapu- ja edunvalvontapiireistä annetussa laissa 
+                                <ref href="/akn/fi/act/statute/2016/477">(477/2016)</ref>
+                                 tarkoitetut valtion oikeusapu- ja edunvalvontapiirit. Talous- ja velkaneuvonnan järjestämisellä tarkoitetaan huolehtimista siitä, että tässä laissa tarkoitettuja talous- ja velkaneuvonnan palveluja on tarjolla tasapuolisesti oikeusapu- ja edunvalvontapiirin alueella.
+                            </p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_2__subsec_3">
+                        <content>
+                            <p>Talous- ja velkaneuvonnan palveluja tuottavat oikeusapu- ja edunvalvontapiireissä oikeusaputoimistot ja Ahvenanmaalla oikeusapu- ja edunvalvontatoimisto, jolleivät oikeusapu- ja edunvalvontapiirit 5 §:n nojalla osta mainittuja palveluita. </p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_2__subsec_4">
+                        <content>
+                            <p>Oikeusapu- ja edunvalvontapiirien oikeusaputoimistoissa on palvelun tuottamista varten talous- ja velkaneuvojia ja muuta talous- ja velkaneuvonnan henkilökuntaa. Talous- ja velkaneuvonnan henkilökuntaan ja toiminnan järjestämiseen oikeusaputoimistossa sovelletaan, mitä valtion oikeusapu- ja edunvalvontapiireistä annetussa laissa säädetään, ellei tässä laissa toisin säädetä. </p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_3">
+                    <num>3 §</num>
+                    <heading eId="sec_3__heading">Neuvottelukunta</heading>
+                    <subsection eId="sec_3__subsec_1">
+                        <content>
+                            <p>Taloustietämyksen kehittämistä ja eri toimijoiden yhteistyön edistämistä varten oikeusministeriön yhteydessä voi toimia valtioneuvoston asettama neuvottelukunta.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_3__subsec_2">
+                        <content>
+                            <p>Tarkemmat säännökset neuvottelukunnan nimestä, tehtävistä, asettamisesta, jäsenistä ja toiminnan järjestämisestä annetaan valtioneuvoston asetuksella.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_4">
+                    <num>4 §</num>
+                    <heading eId="sec_4__heading">Talous- ja velkaneuvojan kelpoisuusvaatimukset</heading>
+                    <subsection eId="sec_4__subsec_1">
+                        <content>
+                            <p>Talous- ja velkaneuvojalla tulee olla alalle soveltuva korkeakoulututkinto sekä sellainen taito ja kokemus, jota tehtävän asianmukainen hoitaminen edellyttää.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_4__subsec_2">
+                        <content>
+                            <p>
+                                Talous- ja velkaneuvojan tehtäviä voi hoitaa myös oikeusaputoimiston julkinen oikeusavustaja sen estämättä, mitä oikeusapulaissa 
+                                <ref href="/akn/fi/act/statute/2002/257">(257/2002)</ref>
+                                 oikeusavun antamisen edellytyksistä säädetään. 
+                            </p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_5">
+                    <num>5 §</num>
+                    <heading eId="sec_5__heading">Sopimus talous- ja velkaneuvontapalveluiden tuottamisesta</heading>
+                    <subsection eId="sec_5__subsec_1">
+                        <content>
+                            <p>Oikeusapu- ja edunvalvontapiiri voi oikeusministeriön kanssa neuvoteltuaan ostaa talous- ja velkaneuvontapalveluita, jos se on palveluiden alueellisen saatavuuden tai muun syyn vuoksi tarpeen. Palveluita voidaan ostaa vain siltä, jolla on tehtävään riittävä taito ja voimavarat ja jonka muut tehtävät tai toiminnan luonne ja tarkoitus eivät vaaranna talous- ja velkaneuvonnan puolueettomuutta ja asianmukaista hoitamista.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_5__subsec_2">
+                        <content>
+                            <p>Oikeusapu- ja edunvalvontapiirin on tehtävä 1 momentissa tarkoitetun palvelun tuottajan kanssa sopimus palveluiden tuottamisesta. Sopimus voidaan tehdä määräajaksi tai toistaiseksi.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_5__subsec_3">
+                        <content>
+                            <p>
+                                Sopimusta koskeva riita käsitellään hallintoriita-asiana hallinto-oikeudessa. Hallintoriita-asian käsittelystä säädetään hallintolainkäyttölaissa 
+                                <ref href="/akn/fi/act/statute/1996/586">(586/1996)</ref>.
+                            </p>
+                        </content>
+                    </subsection>
+                </section>
+                <hcontainer eId="note_1" finlex:outline="huomautus" name="noteAuthorial">
+                    <content>
+                        <p>
+                            HallintolainkäyttöL 
+                            <ref href="/akn/fi/act/statute/1996/586">586/1996</ref>
+                             on kumottu L:lla oikeudenkäynnistä hallintoasioissa 
+                            <ref href="/akn/fi/act/statute/2019/808">808/2019</ref>.
+                        </p>
+                    </content>
+                </hcontainer>
+                <section eId="sec_6">
+                    <num>6 §</num>
+                    <heading eId="sec_6__heading">Palvelun tuottajan velvollisuudet</heading>
+                    <subsection eId="sec_6__subsec_1">
+                        <content>
+                            <p>Edellä 5 §:ssä tarkoitettu palvelun tuottaja on velvollinen antamaan oikeusapu- ja edunvalvontapiirille sopimuksen noudattamisen valvontaa varten tarpeelliset tiedot toiminnastaan.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_6__subsec_2">
+                        <content>
+                            <p>
+                                Palveluntuottajan on 1 §:n 1 momentissa tarkoitettuja tehtäviä hoitaessaan noudatettava, mitä viranomaisten toiminnan julkisuudesta annetussa laissa 
+                                <ref href="/akn/fi/act/statute/1999/621">(621/1999)</ref>, sähköisestä asioinnista viranomaistoiminnassa annetussa laissa 
+                                <ref href="/akn/fi/act/statute/2003/13">(13/2003)</ref>, hallintolaissa 
+                                <ref href="/akn/fi/act/statute/2003/434">(434/2003)</ref>, kielilaissa 
+                                <ref href="/akn/fi/act/statute/2003/423">(423/2003)</ref>, saamen kielilaissa 
+                                <ref href="/akn/fi/act/statute/2003/1086">(1086/2003)</ref>
+                                 ja henkilötietolaissa 
+                                <ref href="/akn/fi/act/statute/1999/523">(523/1999)</ref>
+                                 säädetään. 
+                            </p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_6__subsec_3">
+                        <content>
+                            <p>Palvelun tuottajan palveluksessa olevaan henkilöön sovelletaan rikosoikeudellista virkavastuuta koskevia säännöksiä hänen hoitaessaan tässä laissa tarkoitettuja talous- ja velkaneuvonnan tehtäviä.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <hcontainer eId="note_2" finlex:outline="huomautus" name="noteAuthorial">
+                    <content>
+                        <p>
+                            HenkilötietoL 
+                            <ref href="/akn/fi/act/statute/1999/523">523/1999</ref>
+                             on kumottu TietosuojaL:lla 
+                            <ref href="/akn/fi/act/statute/2018/1050">1050/2018</ref>. 
+                        </p>
+                    </content>
+                </hcontainer>
+                <section eId="sec_7">
+                    <num>7 §</num>
+                    <heading eId="sec_7__heading">Oikeudenkäyntiasiamiehenä toimiminen</heading>
+                    <subsection eId="sec_7__subsec_1">
+                        <content>
+                            <p>
+                                Oikeudenkäyntiasiamiehenä tai -avustajana velkajärjestelyyn liittyvässä asiassa saa toimia 4 §:n 1 momentin ja 
+                                <ref href="/akn/fi/act/statute/1734/4-000">oikeudenkäymiskaaren 15 luvun 2 §:n</ref>
+                                 4 momentin mukaiset kelpoisuusvaatimukset täyttävä talous- ja velkaneuvoja.
+                            </p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_7__subsec_2">
+                        <content>
+                            <p>Mitä valtion oikeusapu- ja edunvalvontapiireistä annetun lain 8 §:n 2 momentissa säädetään asianajajayhdistyksen valvonnasta, ei sovelleta oikeusaputoimistossa hoidettaviin talous- ja velkaneuvontatehtäviin, jos talous- ja velkaneuvontaa antaa muu kuin julkinen oikeusavustaja. </p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_8">
+                    <num>8 §</num>
+                    <heading eId="sec_8__heading">Tietojensaantioikeus</heading>
+                    <subsection eId="sec_8__subsec_1">
+                        <content>
+                            <p>Talous- ja velkaneuvojilla ja heitä avustavilla henkilöillä on salassapitosäännösten estämättä oikeus saada maksutta Kansaneläkelaitokselta ja Verohallinnolta tiedot, jotka ovat välttämättömiä 1 §:n 1 momentin 2–4 kohdassa säädettyjen tehtävien hoitamiseksi. Tiedot on oikeus saada myös teknisen käyttöyhteyden välityksellä. Tietojensaantioikeudesta tulee etukäteen kertoa asiakkaalle. </p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_8__subsec_2">
+                        <content>
+                            <p>Lisäksi talous- ja velkaneuvojilla ja heitä avustavilla henkilöillä on salassapitosäännösten estämättä oikeus saada teknisen käyttöyhteyden avulla maksutta muilta viranomaisilta, yrityksiltä ja yhteisöiltä 1 §:n 1 momentin 2–4 kohdassa säädettyjen tehtävien hoitamiseksi välttämättömät tiedot, jos asiakas on antanut siihen suostumuksensa.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_9">
+                    <num>9 §</num>
+                    <heading eId="sec_9__heading">Esteellisyys</heading>
+                    <subsection eId="sec_9__subsec_1">
+                        <content>
+                            <p>Oikeusaputoimiston talous- ja velkaneuvoja on esteellinen neuvomaan ja edustamaan asiakastaan, jos saman toimiston julkisella oikeusavustajalla on päämiehenä talous- ja velkaneuvonnan asiakkaan velkoja tai muuten vastapuoleksi katsottava henkilö.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_10">
+                    <num>10 §</num>
+                    <heading eId="sec_10__heading">Tarkemmat määräykset</heading>
+                    <subsection eId="sec_10__subsec_1">
+                        <content>
+                            <p>Talous- ja velkaneuvonnan työskentelyn järjestämisestä oikeusapu- ja edunvalvontapiirissä määrätään tarkemmin oikeusaputoimiston työjärjestyksessä.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_11" finlex:entryIntoForce="true" finlex:vsId="813/2017">
+                    <num>11 §</num>
+                    <heading eId="sec_11__heading">Voimaantulo</heading>
+                    <subsection eId="sec_11__subsec_1">
+                        <content>
+                            <p>Tämä laki tulee voimaan 1 päivänä tammikuuta 2019.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_11__subsec_2">
+                        <content>
+                            <p>
+                                Tällä lailla kumotaan talous- ja velkaneuvonnasta annettu laki 
+                                <ref href="/akn/fi/act/statute/2000/713">(713/2000)</ref>, jäljempänä 
+                                <i>kumottava laki</i>.
+                            </p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_12" finlex:entryIntoForce="true" finlex:vsId="813/2017">
+                    <num>12 §</num>
+                    <heading eId="sec_12__heading">Siirtymäsäännökset</heading>
+                    <subsection eId="sec_12__subsec_1">
+                        <content>
+                            <p>Talous- ja velkaneuvojalla vireillä olevat neuvontatehtävät siirtyvät tämän lain voimaan tullessa oikeusapu- ja edunvalvontapiirin osoittaman palveluntuottajan talous- ja velkaneuvojalle. Kumottavassa laissa tarkoitetun palvelun tuottajan oikeudet ja velvollisuudet talous- ja velkaneuvonnassa lakkaavat siirtohetkellä. Tehtävän siirtävä palvelun tuottaja vastaa kuitenkin myös siirron jälkeen kaikista velvoitteista, jotka aiheutuvat sen toiminnasta talous- ja velkaneuvonnan tuottajana. </p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_12__subsec_2">
+                        <content>
+                            <p>Palveluntuottajan on pyynnöstä korvauksetta luovutettava talous- ja velkaneuvontatehtävässä vireillä olevissa asioissa kertyneet, asiakasta tai hänen asioitaan koskevat talous- ja velkaneuvonnassa tarpeelliset asiakirjat vastaan ottavalle palveluntuottajalle.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_12__subsec_3">
+                        <content>
+                            <p>Henkilö, joka toimii talous- ja velkaneuvojana tämän lain voimaan tullessa tai on toiminut talous- ja velkaneuvojana ennen lain voimaantuloa, on kelpoinen toimimaan talous- ja velkaneuvojana sen estämättä, mitä 4 §:ssä säädetään.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_12__subsec_4">
+                        <content>
+                            <p>Tämän lain nojalla oikeusapu- ja edunvalvontapiiriin siirtyvien tehtävien ja tehtäviä hoitavan henkilöstön siirtymiseen sovelletaan liikkeenluovutusta koskevia säännöksiä. Talous- ja velkaneuvontaa tuottavan kunnan tai  muun  palveluntuottajan  palveluksessa  oleva  henkilö siirtyy oikeusapu- ja edunvalvontapiirin palvelukseen, jos henkilö toimii lain voimaan tullessa päätoimisesti talous- ja velkaneuvonnan tehtävissä ja hänet on otettu tehtävään ennen 1 päivää lokakuuta 2017. Päätoimiseksi katsotaan henkilö, jonka täydestä työajasta talous- ja velkaneuvonnan tehtävät  muodostavat 1 päivänä  lokakuuta  2017  vähintään  70 prosenttia.  Henkilö  siirtyy  siihen oikeusapu- ja edunvalvontapiiriin, jonka alueella kumottavassa laissa tarkoitettu kunta tai muu palveluntuottaja toimii. Hän voi suostumuksellaan siirtyä myös toisen oikeusapu- ja edunvalvontapiirin alueelle perustettavaan virkaan.</p>
+                        </content>
+                    </subsection>
+                </section>
+            </hcontainer>
+            <hcontainer finlex:outline="Esityöt ja allekirjoitukset" name="conclusions">
+                <hcontainer finlex:outline="Esityöt" name="preliminaryWork">
+                    <content>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/2017/102">HE 102/2017</ref>
+                        </p>
+                        <p>TaVL 45/2017</p>
+                        <p>LaVM 12/2017</p>
+                        <p>EV 116/2017</p>
+                    </content>
+                </hcontainer>
+            </hcontainer>
+        </body>
+    </act>
+</akomaNtoso>

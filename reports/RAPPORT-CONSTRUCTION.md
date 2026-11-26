@@ -13,16 +13,65 @@ compare les quatre pays.** Dernier contrôle complet : build **80 pages** (61 in
 - Pages de service dans les 5 langues (phrase « aucun cookie » dans chaque page de confidentialité), `/en/widget/`, `/embed/sweden-debt/`.
 - Par pays : `src/data/pays-<p>.json`, `src/lib/engine/<p>.ts` + tests, `src/lib/minis/<p>-*.ts`, `src/content/<p>/*.ts`, `src/content/home/<p>.ts`.
 
+## Relecture avant test (2026-11-26, nuit)
+
+Sources brutes rangées dans `reports/sources-brut/` (XML retsinformation, XML opendata.finlex, CSV Suomen Pankki, SFS riksdagen, HTML lovdata,
+ulosottolaitos, gaeldst). Plan de test : `reports/PLAN-TEST.md`.
+
+### Confirmé sur la source officielle (lu mot pour mot)
+
+| Point | Phrase lue | Source |
+|---|---|---|
+| DK « date de fin » des versions lues | Le champ `EndDate` du XML n'est pas une abrogation : retsplejeloven LBK 1298/2025 porte `EndDate 2026-11-26` (aujourd'hui), BEK 719/2024 `EndDate` = lendemain de sa publication. Les versions remplacées portent `Status: Historic` (LBK 743/2002, lov 502/2018, lov 522/2007) ; LBK 459/2014, LBK 289/2024, LBK 1238/2015, LBK 1298/2025, lov 425/2021 portent `Status: Valid`. Datatilsynet cite « Lovbekendtgørelse nr. 289 af 8. marts 2024 » comme loi en vigueur. | retsinformation.dk/eli/lta/…/xml ; datatilsynet.dk/regler-og-vejledning/lovgivning |
+| DK rykkergebyr | « højst 100 kr. for hver rykkerskrivelse, dog højst for 3 skrivelser … mindst 10 dages mellemrum » ; « inkassogebyr på højst 100 kr. » ; « tillæg på 8 pct. » ; 30 jours après la demande | renteloven §§ 3, 5, 9 b, eli/lta/2014/459 |
+| DK RKI | « mere end 1.000 kr. … skriftlige erkendelse … eller … retslige skridt » ; « endelig godkendt gældssanering må dog ikke videregives » ; « mere end 5 år gamle » ; « overstiger 7.500 kr. » ; « tidligst … 4 uger » | databeskyttelsesloven §§ 16, 17, 20, 21, eli/lta/2024/289 |
+| DK forældelse | « Forældelsesfristen er 3 år » ; « 10 år … anerkendt skriftligt eller fastslået ved forlig, dom, betalingspåkrav påtegnet af fogedretten » ; prêt bancaire 10 ans | forældelsesloven §§ 3, 5, 6, eli/lta/2015/1238 |
+| DK retsafgift | « For betalingspåkrav betales 750 kr. » (forfait, sans palier) ; udlæg 750 ; auktion 1.500 + 1.500 | lov 425/2021 §§ 12, 13, 16, 17 |
+| DK gældssanering | « Afdragsperioden udgør 3 år » ; dette d'études « højst … 6 år » | konkursloven § 216 stk. 4, eli/lta/2024/1162 |
+| DK betalingspåkrav (affirmations sans chiffre) | påtegning = « samme bindende virkning som en dom » (§ 477 e stk. 3) ; objection → procès sur la base du påkrav (§ 477 f) ; « Fogedretten træffer bestemmelse om betaling af omkostninger » (§ 503) | retsplejeloven, eli/lta/2025/1298 |
+| DK lønindeholdelse | « Har du gæld til det offentlige, kan vi trække i din løn … Det kalder vi lønindeholdelse. » | gaeldst.dk/borger/forstaa-gaeld/vi-kan-traekke-en-del-af-din-indkomst |
+| FI viitekorko | 2026, 1.1.–30.6 et 1.7.–31.12 : viitekorko 2,50 ; viivästyskorko 9,50 | Suomen Pankki, tableau « Korkolain mukainen viitekorko ja viivästyskorot » (CSV du rapport) ; korkolaki 4 § et 12 § (@20200576) |
+| FI velkaneuvonta | « Talous- ja velkaneuvonta on asiakkaille maksutonta. » | laki 813/2017 1 § (consolidé au 15.12.2023) |
+| FI perintäkulut | 5 € ; 14 / 24 / 50 € ; plan 20 / 30 / 50 € ; 60 / 120 / 210 € ; 51 € ; 14 jours ; contestation = arrêt du recouvrement (4 b §) | laki 513/1999, **dernière version @20220299** (consolidée au 29.4.2022), identique à la version 2018 lue à la construction |
+| FI maksuhäiriömerkintä | 2 ans, 3 ans, 1 mois après paiement, 5 ans (faillite), 3 mois (programme caduc) | luottotietolaki 18 §, **version @20260041** (consolidée au 16.1.2026) |
+| FI loi 41/2026 | Modifie 13 § 5 mom. et 19 § 6 mom. (information du débiteur à la première inscription ; avis en cas de refus de crédit) ; en vigueur le 20.11.2026. Ne change aucune durée affichée. | opendata.finlex.fi …/act/statute/2026/41 |
+| FI vanhentuminen | 3 ans (4 §) ; 5 ans après jugement (13 §) | laki 728/2003 @20160324 : c'est la dernière version de l'API |
+| FI affirmations sans chiffre | lisäsuoritukset (35 a §) ; obstacles du 10 § ; tietosuojavaltuutettu (luottotietolaki 35 §) | laki 57/1993 @20220389 ; luottotietolaki |
+| FI suojaosuus | « In 2026 … € 33.03 … and € 9.65 per day » ; 990,90 € / 1 280,40 € | ulosottolaitos.fi (relu) |
+| SE prisbasbelopp | « 59 200 kronor … för år 2026 » ; « 59 600 kronor … för år 2027 » | SFS 2025:872 et SFS 2026:1779, data.riksdagen.se (la source du JSON pointe maintenant sur l'ordonnance) |
+| NO affirmations sans chiffre | innbo insaisissable (dekningsloven § 2-3 a) ; contrôle par Datatilsynet (kredittopplysningsloven §§ 28, 29) ; nouvelle betalingsoppfordring après six mois (inkassoloven § 11) ; 4 ans de plus si nouveaux rettslige skritt (§ 22) ; un mois après stevning ; > 8 ans « helt særegne tilfeller » ; oppgjørsdag à trois mois de la présentation du bud (tvangsfullbyrdelsesloven § 11-27) | lovdata.no |
+
+### Corrigé
+
+- FI velkajärjestely, exemple d'obstacle : « ilmeisen kevytmielistä » (ancienne rédaction) → « piittaamatonta ja vastuutonta » (10 § 7 kohta en vigueur), fi et en.
+- NO tvangssalg : l'enchère est tenue par « namsmyndigheten » (mot de la loi, § 11-12), pas « namsfogden ».
+- NO pied de page : citait domstol.no, regjeringen.no et Finanstilsynet, qui ne sont la source d'aucun chiffre → « lover og forskrifter på lovdata.no ».
+- Accueil anglais : la phrase « Every figure … was read » précise maintenant la version (novembre 2026) et dit que, là où une règle n'a pas pu être lue, la page le dit et ne donne pas de chiffre. Elle est vraie après cette relecture : plus aucun chiffre affiché n'a le statut « extrait ».
+- `pays-fi.json` : trois statuts « extrait » → « lu » ; lien du viitekorko vers le tableau de Suomen Pankki.
+- Textes nb, da, fi relus comme par un natif (trois relecteurs séparés) : 106 corrections nb (dont « oversatt » pour « oversittet », « Start » → « Forside », « netto lønn » → « nettolønn »), 76 da (jargon de retsplejeloven : « tilsige », « fredet », « fordring » → « indkalde », « beskyttet », « krav »), 54 fi (génitifs manquants après un montant, « 1 vuotta »). Les pages de service de chaque langue parlent bien du bon pays et de la bonne monnaie.
+
+### Retiré
+
+- DK page RKI : le développé du sigle « Ribers Kredit Information », ajouté de mémoire par le relecteur, est retiré (non lu).
+
+### Reste à relire par un humain
+
+- DK : effacement RKI après paiement (vilkår de Datatilsynet, toujours non lu : la page le dit) ; påkravsskrivelse de 10 jours (inkassoloven, non lue).
+  Lu ce soir mais pas encore écrit dans la page : objection à un betalingspåkrav « inden 14 dage fra forkyndelsen » (§ 477 e), plafond de 100.000 kr. (§ 477 a) — la page dit « le délai indiqué dans le påkrav », ce qui reste exact.
+- DK : une loi modificative postérieure à une version consolidée « Valid » ne peut pas être listée sans le moteur de recherche de retsinformation (l'API interne a été refusée par le classifieur) ; renteloven est consolidée en 2014.
+- NO : « Stortinget vedtok en ny inkassolov i mai 2026 » — lu à la construction, pas relu ce soir.
+- Minis `dk-rki` : « fire uger » et « Fem år » écrits en lettres dans la note (conformes aux paramètres, mais ne suivraient pas un changement).
+- Un vrai locuteur natif reste souhaitable pour nb, da, fi (les trois relecteurs sont des agents) ; ton encore juridique en nb.
+- Le widget n'embarque que l'outil suédois (titré « Swedish debt calculator », cohérent).
+- Slugs renommés : `/sv/om-oss-metod/` (H1 « Metod och källor »), `/sv/integritetspolicy/`, `/da/kontakt-om-os/` (H1 « Om Nordic Debt Calc ») se lisent bien ; un Danois écrirait plutôt `om-os`. Les liens de pied de page mènent aux bonnes pages (vérifié dans le HTML).
+
 ## Ce qui reste
 
-- **À relire sur la source avant mise en ligne** (détail dans les sections par pays) : versions consolidées danoises plus récentes de la
-  renteloven et de la databeskyttelsesloven ; viitekorko finlandais 2,5 % (lu par l'agent de recherche du matin, la page de Suomen Pankki
-  ne se lit pas en automatique) ; gratuité de la velkaneuvonta (loi 813/2017, non relue) ; forældelse danoise (non relue) ;
-  modification 41/2026 de la luottotietolaki (contenu non lu).
+- **À relire sur la source** : fait le 2026-11-26 (nuit), voir « Relecture avant test » ci-dessus ; ce qui reste y est listé.
 - **2027** : rien de publié n'a été trouvé pour NO (rettsgebyr proposé seulement), DK (rådighedsbeløb), FI (suojaosuus, viitekorko), SE
   (normalbelopp). Aucune valeur 2027 n'est affichée hors prisbasbelopp SE. À guetter fin novembre – décembre.
 - Testeurs naïfs, `check:navigateur`, captures, vérification de l'icône à l'œil : reportés (brief). Le widget n'embarque que l'outil suédois.
-- Les textes nb, da et fi ont été écrits directement dans la langue, sans relecture par un locuteur natif.
+- Les textes nb, da et fi ont été relus par trois agents relecteurs (voir ci-dessus), pas par un humain.
 - Registre `_trame/icones-drapeau.txt` : ligne `nordicdebtcalc.com se ND` inchangée (le brief interdit de l'éditer).
 
 ### Finlande — paramètres (lus le 2026-11-26 soir, sauf mention)

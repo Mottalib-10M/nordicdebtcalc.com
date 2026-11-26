@@ -16,33 +16,33 @@ export default defineGuide({
     nav: 'Betalingsanmerkning',
     card: 'Når en betalingsanmerkning slettes, og hva som stanser den.',
     title: 'Betalingsanmerkning 2026: når slettes den, og hva gjelder?',
-    description: 'Betalingsanmerkning 2026: finn datoen den senest skal slettes. Fire år etter loven, straks når kravet er gjort opp, og reglene om varsel og omtvistede krav.',
-    h1: 'Betalingsanmerkning: når blir den slettet?',
-    intro: 'Betalingsanmerkning: velg hva som har skjedd med kravet, og når den ble registrert. Kalkulatoren viser hvor lenge den kan brukes mot deg.',
+    description: 'Betalingsanmerkning 2026: Finn datoen den senest skal slettes. Fire år etter loven, med en gang kravet er gjort opp, og reglene om varsel og omtvistede krav.',
+    h1: 'Betalingsanmerkning: Når blir den slettet?',
+    intro: 'Betalingsanmerkning: Velg hva som har skjedd med kravet, og når den ble registrert. Kalkulatoren viser hvor lenge den kan brukes mot deg.',
     resume: (H) => {
       const a = H.P.anmerkning; const b = bsp(H);
-      return `En betalingsanmerkning er en opplysning hos et kredittopplysningsforetak om at et krav mot deg ikke er betalt og har gått til rettslig inndriving. Kredittopplysningsloven setter to grenser. For det første skal en opplysning ikke behandles lenger enn ${H.num(a.ar)} år, regnet fra første lovlige registrering: en anmerkning fra ${H.date(START)} må altså være borte senest ${H.date(b.dato)}. For det andre skal registreringen ikke lenger brukes når kravet er gjort opp, uansett hvor kort tid som har gått. Betaler du, forsvinner anmerkningen derfor uten at du må vente i fire år. Et krav som ikke lar seg inndrive, kan stå i ytterligere ${H.num(a.nyeSkrittAr)} år dersom kreditor tar nye rettslige skritt. Opplysninger fra inkasso kan tidligst brukes en måned etter at det er sendt stevning eller begjæring, og et krav du har reelle innsigelser mot, skal ikke brukes i det hele tatt. Før registreringen har du krav på varsel med ${H.num(a.varselDager)} dagers frist til å be om retting.`;
+      return `En betalingsanmerkning er en opplysning hos et kredittopplysningsforetak om at et krav mot deg ikke er betalt og har gått til rettslig inndriving. Kredittopplysningsloven setter to grenser. For det første skal en opplysning ikke behandles lenger enn ${H.num(a.ar)} år, regnet fra første lovlige registrering: En anmerkning fra ${H.date(START)} må altså være borte senest ${H.date(b.dato)}. For det andre skal registreringen ikke lenger brukes når kravet er gjort opp, uansett hvor kort tid som har gått. Betaler du, forsvinner anmerkningen derfor uten at du må vente i fire år. Et krav som ikke lar seg drive inn, kan stå i ${H.num(a.nyeSkrittAr)} år til dersom kreditor tar nye rettslige skritt. Opplysninger fra inkasso kan tidligst brukes en måned etter at det er sendt stevning eller begjæring, og et krav du har reelle innsigelser mot, skal ikke brukes i det hele tatt. Før registreringen har du krav på varsel med ${H.num(a.varselDager)} dagers frist til å be om retting.`;
     },
     faqs: (H) => {
       const a = H.P.anmerkning;
       return [
-        { q: 'Slettes betalingsanmerkningen når jeg betaler?', a: 'Ja. Loven sier at når en fordring er gjort opp, skal registreringen av fordringen ikke lenger brukes i kredittopplysningsvirksomhet. Det gjelder også om du betaler dagen etter at anmerkningen kom. Be kreditor eller inkassoselskapet bekrefte oppgjøret skriftlig, og kontroller selv hos kredittopplysningsforetaket at opplysningen er fjernet etter noen dager.' },
-        { q: 'Kan en inkassosak gi anmerkning med en gang?', a: 'Nei. Opplysninger om inkassokrav mot en privatperson kan ikke brukes før en måned etter at inkassoforetaket har sendt stevning eller begjæring om rettslig inndriving. Inkassovarsel og betalingsoppfordring alene gir altså ingen anmerkning. Betaler du, eller kommer du med innsigelser, før saken går til forliksrådet eller namsfogden, unngår du registreringen.' },
+        { q: 'Slettes betalingsanmerkningen når jeg betaler?', a: 'Ja. Loven sier at når et krav er gjort opp, skal registreringen av kravet ikke lenger brukes i kredittopplysninger. Det gjelder også om du betaler dagen etter at anmerkningen kom. Be kreditor eller inkassoselskapet bekrefte oppgjøret skriftlig, og kontroller selv hos kredittopplysningsforetaket at opplysningen er fjernet etter noen dager.' },
+        { q: 'Kan en inkassosak gi anmerkning med en gang?', a: 'Nei. Opplysninger om inkassokrav mot en privatperson kan ikke brukes før en måned etter at inkassoselskapet har sendt stevning eller begjæring om rettslig inndriving. Inkassovarsel og betalingsoppfordring alene gir altså ingen anmerkning. Betaler du, eller kommer du med innsigelser, før saken går til forliksrådet eller namsfogden, unngår du registreringen.' },
         { q: 'Hva om jeg er uenig i kravet bak anmerkningen?', a: 'Inkassoopplysninger fra et omtvistet krav skal ikke brukes. Kravet regnes som omtvistet når du har innsigelser mot det, med mindre innsigelsene åpenbart er grunnløse. Skriv til både kreditor og kredittopplysningsforetaket, forklar hvorfor du er uenig, og be om at opplysningen sperres eller slettes mens tvisten pågår.' },
-        { q: 'Får jeg beskjed før en anmerkning registreres?', a: `Ja. Kredittopplysningsforetaket skal sende deg et forhåndsvarsel og oppfordre deg til å be om retting innen ${H.num(a.varselDager)} dager fra du mottok det. Opplysningen kan som hovedregel ikke brukes før fristen er ute. Les varselet nøye: det er her du kan stanse en feil registrering eller rekke å betale kravet før den får virkning.` },
-        { q: 'Hvorfor står anmerkningen lenger enn fire år?', a: `Det er to mulige grunner. Utlegg og andre tvangstiltak i bolig eller løsøre kan stå så lenge de er registrert i det offentlige registeret, for eksempel grunnboken. Og et krav som ikke har latt seg inndrive, kan brukes i ${H.num(a.nyeSkrittAr)} år til dersom kreditor har tatt nye rettslige skritt. Gjelder ingen av delene, kan du kreve sletting.` },
+        { q: 'Får jeg beskjed før en anmerkning registreres?', a: `Ja. Kredittopplysningsforetaket skal sende deg et forhåndsvarsel og oppfordre deg til å be om retting innen ${H.num(a.varselDager)} dager fra du mottok det. Opplysningen kan som hovedregel ikke brukes før fristen er ute. Les varselet nøye: Det er her du kan stanse en feil registrering eller rekke å betale kravet før den får virkning.` },
+        { q: 'Hvorfor står anmerkningen lenger enn fire år?', a: `Det er to mulige grunner. Utlegg og andre tvangstiltak i bolig eller løsøre kan stå så lenge de er registrert i det offentlige registeret, for eksempel grunnboken. Og et krav som ikke har latt seg drive inn, kan brukes i ${H.num(a.nyeSkrittAr)} år til dersom kreditor har tatt nye rettslige skritt. Gjelder ingen av delene, kan du kreve sletting.` },
       ];
     },
     body: (H) => {
       const a = H.P.anmerkning;
       return `<h2>Betalingsanmerkning: hva loven tillater</h2>
-<p>${H.src('kredittopplysningsloven', 'Kredittopplysningsloven')} bestemmer hvilke opplysninger et kredittopplysningsforetak kan bruke om deg, og hvor lenge. Hovedregelen i § 21 er ${H.num(a.ar)} år fra første lovlige registrering. § 24 gjør unntak til din fordel: et krav som er gjort opp, skal ut. § 22 gjør unntak den andre veien, for tvangstiltak som står i offentlige registre, og for krav der kreditor har tatt nye rettslige skritt.</p>
+<p>${H.src('kredittopplysningsloven', 'Kredittopplysningsloven')} bestemmer hvilke opplysninger et kredittopplysningsforetak kan bruke om deg, og hvor lenge. Hovedregelen i § 21 er ${H.num(a.ar)} år fra første lovlige registrering. § 24 gjør unntak til din fordel: Et krav som er gjort opp, skal ut. § 22 gjør unntak den andre veien, for tvangstiltak som står i offentlige registre, og for krav der kreditor har tatt nye rettslige skritt.</p>
 ${H.table(
         ['Situasjon', 'Hvor lenge opplysningen kan brukes'],
         [
           ['Kravet er ikke betalt', `${H.num(a.ar)} år fra registreringen`],
           ['Kravet er gjort opp', 'ikke lenger, fra oppgjøret'],
-          ['Ikke betalt, nye rettslige skritt', `ytterligere ${H.num(a.nyeSkrittAr)} år`],
+          ['Ikke betalt, nye rettslige skritt', `${H.num(a.nyeSkrittAr)} år til`],
           ['Utlegg tinglyst i bolig eller løsøre', 'så lenge det står i registeret'],
         ],
       )}

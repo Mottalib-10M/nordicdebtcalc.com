@@ -6,7 +6,7 @@ const kr = money('dk');
 export default (l: string): MiniSpec => ({
   title: T(l, 'Hvad må inkasso højst koste?', 'What is the most collection may cost?'),
   cta: '',
-  exemple: (v) => exemple(l, T(l, `, fordring på ${kr(v.fordring, l)}, ${v.dage} dage efter forfald`, `, claim of ${kr(v.fordring, l)}, ${v.dage} days overdue`)),
+  exemple: (v) => exemple(l, T(l, `, krav på ${kr(v.fordring, l)}, ${v.dage} dage efter forfald`, `, claim of ${kr(v.fordring, l)}, ${v.dage} days overdue`)),
   inputs: [
     { id: 'fordring', label: T(l, 'Ubetalt beløb', 'Unpaid amount'), def: EX.dk.debt, unit: unite('dk'), max: 100000000, remember: 'ndc-dk-fordring' },
     { id: 'dage', label: T(l, 'Dage siden forfaldsdagen', 'Days since the due date'), def: 60, max: 3650 },
@@ -17,15 +17,15 @@ export default (l: string): MiniSpec => ({
     if (!v.hvem) return { head: ['', ''], rows: [], vide: true };
     const r = inkassoKostnad({ fordring: v.fordring, dage: v.dage, egen: v.hvem === 2, rykkere: v.rykkere, dag: BUILD_TODAY });
     return {
-      head: [T(l, 'At betale i dag, højst', 'To pay today, at most'), kr(r.ialt, l)],
+      head: [T(l, 'Højst at betale i dag', 'To pay today, at most'), kr(r.ialt, l)],
       rows: [
-        [T(l, 'Fordring', 'Claim'), kr(v.fordring, l)],
+        [T(l, 'Krav', 'Claim'), kr(v.fordring, l)],
         [T(l, 'Rykkergebyrer', 'Reminder fees'), kr(r.rykker, l)],
         ...(r.inkassogebyr ? [[T(l, 'Inkassogebyr ved overdragelse', 'Fee for handing over to collection'), kr(r.inkassogebyr, l)] as [string, string]] : []),
         [T(l, 'Inkassoomkostninger, højst', 'Collection costs, at most'), kr(r.omkostninger, l, r.omkostninger % 1 ? 2 : 0)],
         [T(l, `Morarente ${pct(r.rentesats, l, 2)}`, `Late interest at ${pct(r.rentesats, l, 2)}`), kr(r.rente, l, 2)],
       ],
-      note: v.hvem === 2 ? T(l, 'Satserne for egeninkasso er inklusive moms og gælder krav opstået fra 1. juli 2024.', 'The amounts for in-house collection include VAT and apply to claims that arose on or after 1 July 2024.') : T(l, 'Satserne er uden moms; moms kan kun lægges til, hvis kreditor ikke er momsregistreret. De gælder krav opstået fra 1. juli 2024.', 'The amounts exclude VAT; VAT may only be added if the creditor is not VAT-registered. They apply to claims that arose on or after 1 July 2024.'),
+      note: v.hvem === 2 ? T(l, 'Satserne, når kreditor selv inddriver, er inklusive moms og gælder krav opstået fra 1. juli 2024.', 'The amounts for in-house collection include VAT and apply to claims that arose on or after 1 July 2024.') : T(l, 'Satserne er uden moms; moms kan kun lægges til, hvis kreditor ikke er momsregistreret. De gælder krav opstået fra 1. juli 2024.', 'The amounts exclude VAT; VAT may only be added if the creditor is not VAT-registered. They apply to claims that arose on or after 1 July 2024.'),
       sources: T(l, 'Renteloven §§ 3, 5 og 9 b; bekendtgørelse om udenretlige inddrivelsesomkostninger, bilag 1 og 2.', 'Renteloven ss. 3, 5 and 9 b; Executive Order on out-of-court collection costs, annexes 1 and 2.'),
     };
   },

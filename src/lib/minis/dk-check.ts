@@ -3,12 +3,12 @@ import { T, EX, money, unite, exemple, ages, num } from './_kit';
 import type { MiniSpec } from '../mini-types';
 const kr = money('dk');
 export default (l: string): MiniSpec => ({
-  title: T(l, 'Hvor længe tager det at blive gældfri?', 'How long until you are free of debt?'),
+  title: T(l, 'Hvor lang tid tager det at blive gældfri?', 'How long until you are free of debt?'),
   cta: '',
   exemple: (v) => exemple(l, T(l, `, nettoløn ${kr(v.netto, l)}, gæld ${kr(v.gaeld, l)}`, `, net pay ${kr(v.netto, l)}, debts ${kr(v.gaeld, l)}`)),
   inputs: [
     { id: 'netto', label: T(l, 'Nettoløn pr. måned', 'Net pay per month'), def: EX.dk.netPay, unit: unite('dk'), max: 1000000, remember: 'ndc-dk-netto' },
-    { id: 'gaeld', label: T(l, 'Al gæld tilsammen', 'All debts together'), def: EX.dk.debt * 10, unit: unite('dk'), max: 100000000 },
+    { id: 'gaeld', label: T(l, 'Samlet gæld', 'All debts together'), def: EX.dk.debt * 10, unit: unite('dk'), max: 100000000 },
     { id: 'bolig', label: T(l, 'Boligudgift pr. måned', 'Housing cost per month'), def: EX.dk.housing, unit: unite('dk'), max: 200000, avance: true },
     { id: 'barn', label: T(l, 'Hjemmeboende børn', 'Children living with you'), def: EX.dk.children, max: 10, avance: true },
   ],
@@ -18,10 +18,10 @@ export default (l: string): MiniSpec => ({
     const lang = maneder === 0 || maneder > DK.gaeldssanering.planAr * 12;
     return {
       verdict: true,
-      head: [T(l, 'Tid til alt er betalt med det, du har til overs', 'Time to repay everything from what you have left'), maneder ? T(l, `${num(Math.ceil(maneder / 12), l)} år`, `${num(Math.ceil(maneder / 12), l)} years`) : T(l, 'Kan ikke lade sig gøre: intet til overs', 'Not possible: nothing left over')],
+      head: [T(l, 'Så længe tager det at betale alt med det, du har til overs', 'Time to repay everything from what you have left'), maneder ? T(l, `${num(Math.ceil(maneder / 12), l)} år`, `${num(Math.ceil(maneder / 12), l)} years`) : T(l, 'Kan ikke lade sig gøre: intet til overs', 'Not possible: nothing left over')],
       rows: [
         [T(l, 'Til overs efter bolig og rådighedsbeløb', 'Left after housing and the disposable amount'), kr(r.perManed, l)],
-        [T(l, 'Kan gældssanering komme på tale?', 'Could debt relief apply?'), lang ? T(l, 'Måske: gælden rækker ud over tre år', 'Possibly: the debts outlast three years') : T(l, 'Næppe: du kan betale inden for tre år', 'Unlikely: you can pay within three years')],
+        [T(l, 'Kan gældssanering komme på tale?', 'Could debt relief apply?'), lang ? T(l, 'Måske: det tager mere end tre år at betale', 'Possibly: the debts outlast three years') : T(l, 'Næppe: du kan betale inden for tre år', 'Unlikely: you can pay within three years')],
       ],
       note: T(l, 'Renter er ikke regnet med. Skifteretten afgør, om du er insolvent, og om dine forhold taler for gældssanering.', 'Interest is not included. The bankruptcy court decides whether you are insolvent and whether your circumstances support debt relief.'),
       sources: T(l, 'Konkursloven §§ 197 og 216; bekendtgørelse om gældssanering §§ 3, 6 og 11.', 'Konkursloven ss. 197 and 216; Executive Order on debt relief ss. 3, 6 and 11.'),

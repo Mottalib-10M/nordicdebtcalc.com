@@ -1,0 +1,1425 @@
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:finlex="http://data.finlex.fi/schema/finlex" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <act contains="multipleVersions" name="main">
+        <meta>
+            <identification source="#organization_fi.finlex">
+                <FRBRWork>
+                    <FRBRthis value="/akn/fi/act/statute-consolidated/1999/513/!main"/>
+                    <FRBRuri value="/akn/fi/act/statute-consolidated/1999/513"/>
+                    <FRBRalias name="eli" value="http://data.finlex.fi/eli/sd/1999/513/ajantasa"/>
+                    <FRBRdate date="1999-04-22" name="dateIssued"/>
+                    <FRBRdate date="1999-04-28" name="datePublished"/>
+                    <FRBRauthor as="#role_author" href="#organization_fi.finlex"/>
+                    <FRBRcountry value="fi"/>
+                    <FRBRsubtype value="statute-consolidated"/>
+                    <FRBRnumber value="513"/>
+                    <FRBRprescriptive value="false"/>
+                    <FRBRauthoritative value="false"/>
+                </FRBRWork>
+                <FRBRExpression>
+                    <FRBRthis value="/akn/fi/act/statute-consolidated/1999/513/fin@20220299/!main"/>
+                    <FRBRuri value="/akn/fi/act/statute-consolidated/1999/513/fin@20220299"/>
+                    <FRBRalias name="eli" value="http://data.finlex.fi/eli/sd/1999/513/ajantasa/2022-04-29/fin"/>
+                    <FRBRdate date="1999-04-22" name="dateIssued"/>
+                    <FRBRdate date="2022-04-29" name="dateConsolidated"/>
+                    <FRBRauthor as="#role_author" href="#organization_fi.finlex"/>
+                    <FRBRversionNumber value="20220299"/>
+                    <FRBRlanguage language="fin"/>
+                </FRBRExpression>
+                <FRBRManifestation>
+                    <FRBRthis value="/akn/fi/act/statute-consolidated/1999/513/fin@20220299/!main.xml"/>
+                    <FRBRuri value="/akn/fi/act/statute-consolidated/1999/513/fin@20220299.akn"/>
+                    <FRBRalias name="eli" value="http://data.finlex.fi/eli/sd/1999/513/ajantasa/2022-04-29/fin/xml"/>
+                    <FRBRdate date="2026-10-16" name="dateProduced"/>
+                    <FRBRdate date="1999-04-28" name="datePublished"/>
+                    <FRBRauthor as="#role_editor" href="#organization_fi.finlex"/>
+                    <FRBRformat value="xml"/>
+                </FRBRManifestation>
+            </identification>
+            <classification source="#organization_fi.finlex">
+                <keyword dictionary="/akn/ontology/concept/statute-keyword" showAs="Perintä" value="/akn/ontology/concept/statute-keyword.3065"/>
+                <keyword dictionary="/akn/ontology/concept/statute-keyword" showAs="Saamisten periminen" value="/akn/ontology/concept/statute-keyword.3459"/>
+            </classification>
+            <references source="#organization_fi.finlex">
+                <TLCOrganization eId="organization_fi.finlex" href="/akn/ontology/organization/fi.finlex" showAs="Finlex"/>
+                <TLCRole eId="role_author" href="/akn/ontology/role/author" showAs="Tekijä"/>
+                <TLCRole eId="role_editor" href="/akn/ontology/role/editor" showAs="Toimittaja"/>
+                <TLCOrganization eId="fi.ministry-of-justice" href="/akn/ontology/organization/fi.ministry-of-justice" showAs="Oikeusministeriö"/>
+                <TLCConcept eId="act" href="/akn/ontology/concept/statute/type-statute.act" showAs="Laki"/>
+            </references>
+            <proprietary source="#organization_fi.finlex">
+                <finlex:documentYear>1999</finlex:documentYear>
+                <finlex:administrativeBranch refersTo="#fi.ministry-of-justice"/>
+                <finlex:typeStatute refersTo="#act"/>
+                <finlex:isInForce value="true"/>
+                <finlex:inForce>
+                    <finlex:dateEntryIntoForce date="1999-09-01"/>
+                </finlex:inForce>
+                <finlex:commonName>Perintälaki</finlex:commonName>
+                <finlex:amendedBy>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/2021/540">540/2021</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="2021-10-01">1.10.2021</finlex:dateEntryIntoForce>
+                            <finlex:dateInForceEnd date="2022-04-30">30.4.2022</finlex:dateInForceEnd>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>muutt. 7 §:ää</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/2019/598">598/2019</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="2019-09-01">1.9.2019</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>muutt. 3 §:ää</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/2012/681">681/2012</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="2013-01-01">1.1.2013</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>muutt. 14 §:ää</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/2021/539">539/2021</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="2021-07-01">1.7.2021</finlex:dateEntryIntoForce>
+                            <finlex:dateInForceEnd date="2022-04-30">30.4.2022</finlex:dateInForceEnd>
+                            <finlex:noteEditorial/>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>muutt. 7 §:ää; lis. 3 b-3 e §</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/2005/28">28/2005</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="2005-05-01">1.5.2005</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/2008/568">568/2008</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="2008-10-01">1.10.2008</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>muutt. 4 §</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/2022/299">299/2022</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="2022-05-01">1.5.2022</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>muutt. 5, 7, 10 e ja 10 f § sekä 5 a, 6, 10, 10 a ja 13 §:ää; lis. 5 b ja 10 g–10 j §</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/2001/964">964/2001</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="2002-01-01">1.1.2002</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>muutt. 10 §:ää</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/2013/31">31/2013</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="2013-03-16">16.3.2013</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/2001/1538">1538/2001</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="2002-03-01">1.3.2002</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>muutt. 14 §</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/2020/1069">1069/2020</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="2021-01-01">1.1.2021</finlex:dateEntryIntoForce>
+                            <finlex:dateInForceEnd date="2021-06-30">30.6.2021</finlex:dateInForceEnd>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>muutt. 3 b-3 e §:ää</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/2020/574">574/2020</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="2020-07-15">15.7.2020</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>lis. 17 a §</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                    <finlex:statuteReference>
+                        <finlex:ref href="/akn/fi/act/statute/2018/412">412/2018</finlex:ref>
+                        <finlex:inForce>
+                            <finlex:dateEntryIntoForce date="2019-01-01">1.1.2019</finlex:dateEntryIntoForce>
+                        </finlex:inForce>
+                        <finlex:noteEditorial>muutt. 10 §:ää</finlex:noteEditorial>
+                    </finlex:statuteReference>
+                </finlex:amendedBy>
+            </proprietary>
+        </meta>
+        <preface>
+            <p>
+                <docNumber>513/1999</docNumber>
+                <docTitle>Laki saatavien perinnästä</docTitle>
+            </p>
+        </preface>
+        <preamble>
+            <formula eId="enactingClause" name="enactingClause">
+                <p>Eduskunnan päätöksen mukaisesti säädetään:</p>
+            </formula>
+        </preamble>
+        <body>
+            <hcontainer finlex:outline="Säädöksen teksti" name="statuteProvisionsWrapper">
+                <section eId="sec_1">
+                    <num>1 §</num>
+                    <heading eId="sec_1__heading">Soveltamisala</heading>
+                    <subsection eId="sec_1__subsec_1v20050028" finlex:originalVersion="@20050028" finlex:originalVersionLabel="21.1.2005/28">
+                        <content>
+                            <p>Tässä laissa säädetään erääntyneen saatavan perinnästä sekä perintään liittyvistä, velkasuhteen osapuolten asemaan vaikuttavista muista seikoista. Perinnällä tarkoitetaan tässä laissa toimenpiteitä, joiden tarkoituksena on saada velallinen vapaaehtoisesti suorittamaan erääntynyt velkojan saatava.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_1__subsec_2">
+                        <content>
+                            <p>Tätä lakia ei sovelleta, jos muualla laissa säädetään toisin.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_1__subsec_3">
+                        <content>
+                            <p>Tämä laki ei koske ulosottoviranomaisen toimintaa.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_2">
+                    <num>2 §</num>
+                    <heading eId="sec_2__heading">Pakottavuus</heading>
+                    <subsection eId="sec_2__subsec_1">
+                        <content>
+                            <p>Tämän lain säännöksistä ei saa poiketa velallisen vahingoksi.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_3">
+                    <num>3 §</num>
+                    <heading eId="sec_3__heading">Kuluttajasaatava</heading>
+                    <subsection eId="sec_3__subsec_1">
+                        <content>
+                            <p>Kuluttajasaatavalla tarkoitetaan tässä laissa sellaista elinkeinonharjoittajan saatavaa, joka perustuu kulutushyödykkeen luovuttamiseen tai luoton myöntämiseen kuluttajalle.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_3__subsec_2v20190598" finlex:originalVersion="@20190598" finlex:originalVersionLabel="26.4.2019/598">
+                        <content>
+                            <p>Tämän lain säännöksiä sovellettaessa kuluttajasaatavaan rinnastetaan myös luotto, jonka joku muu kuin elinkeinonharjoittaja on myöntänyt kuluttajalle lainana, maksunlykkäyksenä tai muuna vastaavana taloudellisena järjestelynä, jos elinkeinonharjoittaja on välittänyt luoton kuluttajalle.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_3__subsec_3v20130031" finlex:originalVersion="@20130031" finlex:originalVersionLabel="18.1.2013/31">
+                        <content>
+                            <p>Kuluttajasaatavaa koskevia tämän lain säännöksiä noudatetaan myös perittäessä yksityishenkilöltä julkisoikeudellisen oikeushenkilön saatavaa tai julkisen tehtävän hoitamiseen liittyvää saatavaa.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_3av20130031" finlex:originalVersion="@20130031" finlex:originalVersionLabel="18.1.2013/31">
+                    <num>3 a §</num>
+                    <heading eId="sec_3av20130031__headingv20130031">Määritelmät</heading>
+                    <subsection eId="sec_3av20130031__subsec_1v20130031">
+                        <intro eId="sec_3av20130031__subsec_1v20130031__introv20130031">
+                            <p>Tässä laissa tarkoitetaan:</p>
+                        </intro>
+                        <paragraph eId="sec_3av20130031__subsec_1v20130031__para_1v20130031">
+                            <num>1)</num>
+                            <content>
+                                <p>
+                                    <i>suoraan ulosottokelpoisella saatavalla</i>
+                                     sellaista saatavaa, joka saadaan periä ulosotossa ilman ulosottokaaren 
+                                    <ref href="/akn/fi/act/statute-consolidated/2007/705#chp_2__sec_2">(705/2007) 2 luvun 2 §:ssä</ref>
+                                     tarkoitettua ulosottoperustetta siten kuin verojen ja maksujen täytäntöönpanosta annetussa laissa 
+                                    <ref href="/akn/fi/act/statute-consolidated/2007/706">(706/2007)</ref>
+                                     säädetään;
+                                </p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_3av20130031__subsec_1v20130031__para_2v20130031">
+                            <num>2)</num>
+                            <content>
+                                <p>
+                                    <i>pysyvällä tavalla</i>
+                                     tiedonannon toimittamista vastaanottajalle henkilökohtaisesti kirjallisesti tai sähköisesti siten, että vastaanottaja voi tallentaa ja toisintaa sen muuttumattomana.
+                                </p>
+                            </content>
+                        </paragraph>
+                    </subsection>
+                </section>
+                <section eId="sec_4v20130031" finlex:originalVersion="@20130031" finlex:originalVersionLabel="18.1.2013/31">
+                    <num>4 §</num>
+                    <heading eId="sec_4v20130031__headingv20130031">Hyvä perintätapa</heading>
+                    <subsection eId="sec_4v20130031__subsec_1v20130031">
+                        <content>
+                            <p>
+                                Perinnässä ei saa käyttää hyvän perintätavan vastaista tai muutoin velallisen kannalta sopimatonta menettelyä. Perinnässä on suhtauduttava vastuullisesti maksujärjestelyihin. Kuluttajan kannalta sopimattomasta tai hyvän tavan vastaisesta menettelystä säädetään lisäksi kuluttajansuojalain 
+                                <ref href="/akn/fi/act/statute-consolidated/1978/38#chp_2">(38/1978) 2 luvussa</ref>
+                                 ja luotonantajan velvollisuuksista kuluttajaa kohtaan maksuviivästystilanteissa 
+                                <ref href="/akn/fi/act/statute-consolidated/1978/38#chp_7__sec_13">kuluttajansuojalain 7 luvun 13 §:ssä</ref>.
+                            </p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_4v20130031__subsec_2v20130031">
+                        <intro eId="sec_4v20130031__subsec_2v20130031__introv20130031">
+                            <p>Perinnässä ei saa:</p>
+                        </intro>
+                        <paragraph eId="sec_4v20130031__subsec_2v20130031__para_1v20130031">
+                            <num>1)</num>
+                            <content>
+                                <p>antaa totuudenvastaisia tai harhaanjohtavia tietoja maksun laiminlyönnin seuraamuksista tai muista velallisen kannalta merkityksellisistä seikoista;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_4v20130031__subsec_2v20130031__para_2v20130031">
+                            <num>2)</num>
+                            <content>
+                                <p>aiheuttaa velalliselle kohtuuttomia tai tarpeettomia kuluja taikka tarpeetonta haittaa;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_4v20130031__subsec_2v20130031__para_3v20130031">
+                            <num>3)</num>
+                            <content>
+                                <p>vaarantaa velallisen yksityisyyden suojaa.</p>
+                            </content>
+                        </paragraph>
+                    </subsection>
+                    <subsection eId="sec_4v20130031__subsec_3v20130031">
+                        <content>
+                            <p>Vanhentunutta tai muusta syystä lakannutta saatavaa ei saa periä.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_4av20050028" finlex:originalVersion="@20050028" finlex:originalVersionLabel="21.1.2005/28">
+                    <num>4 a §</num>
+                    <heading eId="sec_4av20050028__headingv20050028">Velallisen oikeus saada tietoja</heading>
+                    <subsection eId="sec_4av20050028__subsec_1v20050028">
+                        <content>
+                            <p>Velallisella on pyynnöstä oikeus saada velkojalta maksutta ajantasainen tieto velkojensa kokonaismäärästä ja perusteista, erittely maksamattomista veloista ja niiden lyhennyksistä sekä selvitys velkapääomalle kertyneiden korkojen ja kulujen määräytymisestä. Jos velallinen pyytää erittelyn tai selvityksen useammin kuin kerran vuodessa, velkojalla on oikeus saada velalliselta kohtuullinen korvaus erittelyn tai selvityksen laatimisesta aiheutuvista kustannuksista.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_4bv20130031" finlex:originalVersion="@20130031" finlex:originalVersionLabel="18.1.2013/31">
+                    <num>4 b §</num>
+                    <heading eId="sec_4bv20130031__headingv20130031">Maksuvelvollisuuden kiistäminen</heading>
+                    <subsection eId="sec_4bv20130031__subsec_1v20130031">
+                        <content>
+                            <p>Tämän lain mukaista perintää ei saa jatkaa, jos velallinen kiistää maksuvelvollisuutensa.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_4bv20130031__subsec_2v20130031">
+                        <content>
+                            <p>Perintää saa kiistämisestä huolimatta jatkaa, jos velallinen ei esitä kiistämiselle perustetta tai vetoaa ainoastaan sellaiseen perusteeseen, jolla selvästi ei ole vaikutusta velallisen maksuvelvollisuuteen.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_4bv20130031__subsec_3v20130031">
+                        <content>
+                            <p>Suoraan ulosottokelpoisen saatavan perintää saa kiistämisestä huolimatta jatkaa, jollei velallinen ole tehnyt verojen ja maksujen täytäntöönpanosta annetun lain 9 §:ssä tarkoitettua perustevalitusta tai käyttänyt muuta siihen rinnastettavaa oikeussuojakeinoa.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_4cv20130031" finlex:originalVersion="@20130031" finlex:originalVersionLabel="18.1.2013/31">
+                    <num>4 c §</num>
+                    <heading eId="sec_4cv20130031__headingv20130031">Velallisen oikeus pyytää kuluttajasaatavan perinnän keskeyttämistä</heading>
+                    <subsection eId="sec_4cv20130031__subsec_1v20130031">
+                        <content>
+                            <p>Kuluttajasaatavaa perittäessä velallisella on oikeus pyytää perinnän keskeyttämistä ja asian siirtämistä oikeudelliseen perintään. Jos perintä koskee useassa erässä erääntyvää saatavaa, keskeytyspyynnön voi kuitenkin tehdä vain, jos saatava on kokonaisuudessaan erääntynyt. Velallisen on tehtävä keskeytyspyyntö kirjallisesti tai muulla pysyvällä tavalla.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_4cv20130031__subsec_2v20130031">
+                        <content>
+                            <p>Keskeytyspyynnön estämättä tämän lain mukaista perintää saa jatkaa, jos siitä aiheutuvista kuluista ei vaadita korvausta velalliselta. Jos perintää jatketaan, velalliselle on samalla ilmoitettava, että häneltä ei vaadita kuluja keskeytyspyynnön jälkeen suoritettavista perintätoimista.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_4cv20130031__subsec_3v20130031">
+                        <content>
+                            <p>Keskeytyspyynnön estämättä velalliselle saa toimittaa sellaisia kehotuksia ja ilmoituksia, joita velkojalta lain mukaan edellytetään maksuhäiriötiedon ilmoittamiseksi, vanhentumisen katkaisemiseksi tai muuten velkojan oikeuksien säilyttämiseksi.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_5v20220299" finlex:originalVersion="@20220299" finlex:originalVersionLabel="29.4.2022/299">
+                    <num>5 §</num>
+                    <heading eId="sec_5v20220299__headingv20220299">Maksuvaatimus kuluttajasaatavan perinnässä</heading>
+                    <subsection eId="sec_5v20220299__subsec_1v20220299">
+                        <content>
+                            <p>Perintätoimintaa ammattimaisesti harjoittavan on periessään kuluttajasaatavaa toisen lukuun tai sille yksinomaan perintätarkoituksessa siirrettyä kuluttajasaatavaa annettava tai lähetettävä velalliselle maksuvaatimus. Maksuvaatimusta ei saa antaa tai lähettää ennen kuin velallista on saatavan erääntymisen jälkeen muistutettu saatavasta ja maksumuistutuksen esittämisestä tai lähettämisestä on kulunut vähintään 14 päivää.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_5v20220299__subsec_2v20220299">
+                        <intro eId="sec_5v20220299__subsec_2v20220299__introv20220299">
+                            <p>Maksuvaatimuksen on oltava kirjallinen. Sen saa kuitenkin toimittaa velalliselle myös muulla pysyvällä tavalla, jos velallinen on erikseen kirjallisesti tai sähköisesti antanut suostumuksensa siihen, että maksuvaatimuksia saadaan toimittaa kyseisellä tavalla. Suostumus voidaan antaa joko perintätoimintaa ammattimaisesti harjoittavalle tai velkojalle. Suostumus saa olla voimassa enintään 12 kuukautta, ja velallisella on oikeus milloin tahansa peruuttaa antamansa suostumus. Suostumuksesta on käytävä ilmi vähintään seuraavat tiedot:</p>
+                        </intro>
+                        <paragraph eId="sec_5v20220299__subsec_2v20220299__para_1v20220299">
+                            <num>1)</num>
+                            <content>
+                                <p>käytettävä pysyvä tapa maksuvaatimusten toimittamiseen;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_5v20220299__subsec_2v20220299__para_2v20220299">
+                            <num>2)</num>
+                            <content>
+                                <p>se perintätoimintaa ammattimaisesti harjoittava, jolla on oikeus käyttää 1 kohdassa tarkoitettua pysyvää tapaa maksuvaatimusten toimittamiseen;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_5v20220299__subsec_2v20220299__para_3v20220299">
+                            <num>3)</num>
+                            <content>
+                                <p>mitä saatavaa tai saatavia suostumus koskee;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_5v20220299__subsec_2v20220299__para_4v20220299">
+                            <num>4)</num>
+                            <content>
+                                <p>suostumuksen antopäivämäärä ja voimassaoloaika.</p>
+                            </content>
+                        </paragraph>
+                    </subsection>
+                    <subsection eId="sec_5v20220299__subsec_3v20220299">
+                        <content>
+                            <p>Sen lisäksi, mitä 2 momentissa säädetään, maksuvaatimuksen saa toimittaa velalliselle muulla pysyvällä tavalla myös, jos velallinen on saatavan erääntymisen jälkeen nimenomaisesti hyväksynyt saatavaa koskevien tiedonantojen toimittamisen tällä tavalla.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_5v20220299__subsec_4v20220299">
+                        <content>
+                            <p>Toimitettaessa maksuvaatimus velalliselle muulla pysyvällä tavalla perintätoimintaa ammattimaisesti harjoittavan on riittävällä huolellisuudella varmistettava, että maksuvaatimus on tosiasiassa saavuttanut velallisen.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_5v20220299__subsec_5v20220299">
+                        <content>
+                            <p>
+                                Jos täysi-ikäiselle velalliselle on määrätty edunvalvoja huolehtimaan hänen omaisuudestaan ja taloudellisista asioistaan siten kuin holhoustoimesta annetussa laissa 
+                                <ref href="/akn/fi/act/statute-consolidated/1999/442">(442/1999)</ref>
+                                 säädetään, myös edunvalvojalla on pyynnöstä oikeus saada velallista koskevat maksuvaatimukset kirjallisesti tai muulla pysyvällä tavalla. Sama oikeus on edunvalvontavaltuutuksesta annetussa laissa 
+                                <ref href="/akn/fi/act/statute-consolidated/2007/648">(648/2007)</ref>
+                                 tarkoitetulla valtuutetulla, joka edustaa täysi-ikäistä velallista tämän taloudellisissa asioissa. Maksuvaatimuksen toimittamisesta edunvalvojalle tai valtuutetulle ei saa periä erillistä korvausta.
+                            </p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_5av20130031" finlex:originalVersion="@20130031" finlex:originalVersionLabel="18.1.2013/31">
+                    <num>5 a §</num>
+                    <heading eId="sec_5av20130031__headingv20220299" finlex:originalVersion="@20220299" finlex:originalVersionLabel="29.4.2022/299">
+                        Maksuvaatimuksen sisältö kuluttajasaatavan perinnässä 
+                        <ref href="#entryIntoForce_20220299">(29.4.2022/299)</ref>
+                    </heading>
+                    <subsection eId="sec_5av20130031__subsec_1v20130031">
+                        <intro eId="sec_5av20130031__subsec_1v20130031__introv20130031">
+                            <p>Edellä 5 §:ssä tarkoitetussa maksuvaatimuksessa on mainittava ainakin:</p>
+                        </intro>
+                        <paragraph eId="sec_5av20130031__subsec_1v20130031__para_1v20130031">
+                            <num>1)</num>
+                            <content>
+                                <p>velkojan nimi ja osoite;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_5av20130031__subsec_1v20130031__para_2v20130031">
+                            <num>2)</num>
+                            <content>
+                                <p>saatavan peruste;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_5av20130031__subsec_1v20130031__para_3v20130031">
+                            <num>3)</num>
+                            <content>
+                                <p>eriteltyinä saatavan pääoma, korko, viivästyskorko ja perintäkulut;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_5av20130031__subsec_1v20130031__para_4v20130031">
+                            <num>4)</num>
+                            <content>
+                                <p>vaadittu kokonaissumma;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_5av20130031__subsec_1v20130031__para_5v20130031">
+                            <num>5)</num>
+                            <content>
+                                <p>kenelle, miten ja milloin saatava on maksettava;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_5av20130031__subsec_1v20130031__para_6v20130031">
+                            <num>6)</num>
+                            <content>
+                                <p>velallisen mahdollisuus esittää huomautuksia saatavan määrästä ja perusteesta sekä missä ajassa huomautukset on esitettävä; jos perittävänä on suoraan ulosottokelpoinen saatava, maksuvaatimuksessa on ilmoitettava velalliselle sellaisen saatavan perinnässä käytettävissä olevat oikeussuojakeinot sekä mahdollisuus hakea maksulykkäystä;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_5av20130031__subsec_1v20130031__para_7v20130031">
+                            <num>7)</num>
+                            <content>
+                                <p>kenelle huomautukset on esitettävä; jos perittävänä on julkisyhteisön saatava, maksuvaatimuksessa on erikseen selvästi ilmoitettava myös sen julkisyhteisön perintää hoitavan yksikön tai henkilön yhteystiedot, jolle velallinen voi tehdä saatavaa ja perintää koskevat huomautuksensa.</p>
+                            </content>
+                        </paragraph>
+                    </subsection>
+                    <subsection eId="sec_5av20130031__subsec_2v20130031">
+                        <content>
+                            <p>Jos velallisella on 4 c §:n mukaan oikeus pyytää perinnän keskeyttämistä ja asian siirtämistä oikeudelliseen perintään, maksuvaatimuksessa on ilmoitettava tästä oikeudesta sekä selostettava, miten keskeytystä on pyydettävä ja mitkä ovat pyynnön oikeusvaikutukset.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_5av20130031__subsec_3v20130031">
+                        <content>
+                            <p>Jos velkojasta käytetään eri nimeä kuin saatavan perusteena olevassa sopimuksessa tai muussa toimessa, maksuvaatimuksessa on ilmoitettava myös velkojasta alun perin käytetty nimi. Siirrettyä saatavaa perittäessä maksuvaatimuksessa on ilmoitettava myös alkuperäisen velkojan nimi.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_5av20130031__subsec_4v20130031">
+                        <content>
+                            <p>Jos maksuvaatimuksessa ei ole mainittu korkojen laskentaperusteita, velalliselle on ilmoitettava, että hänellä on oikeus pyynnöstä saada selvitys korkojen määräytymisestä.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_5bv20220299" finlex:originalVersion="@20220299" finlex:originalVersionLabel="29.4.2022/299">
+                    <num>5 b §</num>
+                    <heading eId="sec_5bv20220299__headingv20220299">Maksuvaatimus ja sen sisältö muun kuin kuluttajasaatavan perinnässä</heading>
+                    <subsection eId="sec_5bv20220299__subsec_1v20220299">
+                        <content>
+                            <p>Perintätoimintaa ammattimaisesti harjoittavan on periessään muuta kuin kuluttajasaatavaa toisen lukuun tai sille yksinomaan perintätarkoituksessa siirrettyä muuta kuin kuluttajasaatavaa annettava tai lähetettävä velalliselle maksuvaatimus.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_5bv20220299__subsec_2v20220299">
+                        <content>
+                            <p>Maksuvaatimuksen on oltava kirjallinen. Sen saa kuitenkin toimittaa velalliselle myös muulla pysyvällä tavalla, jos velallinen on antanut nimenomaisen suostumuksensa siihen, että maksuvaatimuksia saadaan toimittaa kyseisellä tavalla. Suostumus voidaan antaa joko perintätoimintaa ammattimaisesti harjoittavalle tai velkojalle. Jos suostumus koskee useampaa saatavaa, velallisen on suostumusta antaessaan ilmoitettava käytettävän pysyvän tavan lisäksi se, mitä saatavia suostumus koskee, sekä suostumuksen voimassaoloaika. Velallisella on oikeus milloin tahansa peruuttaa antamansa suostumus. Jos velallinen ei ole antanut suostumusta tai on peruuttanut sen, maksuvaatimus saadaan toimittaa velalliselle kuitenkin muulla pysyvällä tavalla, jos tällaista tapaa on velkasuhteen aikana vakiintuneesti käytetty tiedonantojen toimittamiseen velkojan ja velallisen välillä, eikä velallinen ole ilmoittanut haluavansa, että maksuvaatimukset toimitetaan kirjallisesti.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_5bv20220299__subsec_3v20220299">
+                        <content>
+                            <p>Toimitettaessa maksuvaatimus velalliselle muulla pysyvällä tavalla perintätoimintaa ammattimaisesti harjoittavan on riittävällä huolellisuudella varmistettava, että maksuvaatimus on tosiasiassa saavuttanut velallisen.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_5bv20220299__subsec_4v20220299">
+                        <content>
+                            <p>Maksuvaatimuksessa on oltava ainakin 5 a §:n 1, 3 ja 4 momentissa tarkoitetut tiedot.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_6v20130031" finlex:originalVersion="@20130031" finlex:originalVersionLabel="18.1.2013/31">
+                    <num>6 §</num>
+                    <heading eId="sec_6v20130031__headingv20130031">Kuluttajasaatavan velkominen tuomioistuimessa</heading>
+                    <subsection eId="sec_6v20130031__subsec_1v20220299" finlex:originalVersion="@20220299" finlex:originalVersionLabel="29.4.2022/299">
+                        <content>
+                            <p>Perintätoimintaa ammattimaisesti harjoittava, joka perii kuluttajasaatavaa toisen lukuun tai sille yksinomaan perintätarkoituksessa siirrettyä kuluttajasaatavaa, ei saa vaatia saatavasta maksua tuomioistuimessa ennen kuin 5 §:ssä tarkoitettu maksuvaatimus on annettu tai lähetetty ja siinä mainitut saatavan maksamiselle ja huomautusten esittämiselle asetetut määräajat ovat päättyneet. Jos maksuvaatimus on toimitettu velalliselle muulla pysyvällä tavalla, saatavasta ei saa vaatia maksua tuomioistuimessa ennen kuin perintätoimintaa ammattimaisesti harjoittava on riittävällä huolellisuudella varmistanut, että maksuvaatimus on tosiasiassa saavuttanut velallisen.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_6v20130031__subsec_2v20130031">
+                        <intro eId="sec_6v20130031__subsec_2v20130031__introv20130031">
+                            <p>Maksua saa 1 momentin estämättä vaatia, jos:</p>
+                        </intro>
+                        <paragraph eId="sec_6v20130031__subsec_2v20130031__para_1v20130031">
+                            <num>1)</num>
+                            <content>
+                                <p>tuomioistuinkäsittelyn siirtyminen saattaa aiheuttaa velkojalle oikeudenmenetyksen tai käsittelyn aloittamiseen viivytyksettä on muu painava syy; taikka</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_6v20130031__subsec_2v20130031__para_2v20130031">
+                            <num>2)</num>
+                            <content>
+                                <p>velallinen on kiistänyt maksuvelvollisuutensa tai 4 c §:n mukaisesti pyytänyt perinnän keskeyttämistä ja asian siirtämistä oikeudelliseen perintään.</p>
+                            </content>
+                        </paragraph>
+                    </subsection>
+                </section>
+                <section eId="sec_7v20220299" finlex:originalVersion="@20220299" finlex:originalVersionLabel="29.4.2022/299">
+                    <num>7 §</num>
+                    <heading eId="sec_7v20220299__headingv20220299">Tratan käyttö</heading>
+                    <subsection eId="sec_7v20220299__subsec_1v20220299">
+                        <content>
+                            <p>
+                                Maksukehotusta, jossa vaaditaan maksua määräajassa uhalla että kehotuksen noudattamatta jättäminen julkaistaan tai merkitään luottotietorekisteriin, (<i>tratta</i>) saa käyttää vain erääntyneen, selvän ja riidattoman saatavan perimiseksi. Suoraan ulosottokelpoista saatavaa pidetään tätä pykälää sovellettaessa riidattomana, jollei velallinen ole tehnyt perustevalitusta tai käyttänyt muuta siihen rinnastettavaa oikeussuojakeinoa.
+                            </p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_7v20220299__subsec_2v20220299">
+                        <content>
+                            <p>Kuluttajasaatavan perimiseksi ei saa käyttää trattaa.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_7v20220299__subsec_3v20220299">
+                        <content>
+                            <p>Trattaa ei saa lähettää ennen kuin velalliselle on annettu tai lähetetty maksumuistutus, jossa on asetettu vähintään 10 päivän määräaika saatavan maksamiselle tai saatavaa koskevien huomautusten esittämiselle, ja määräaika on päättynyt.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_7v20220299__subsec_4v20220299">
+                        <content>
+                            <p>Tratan ja 3 momentissa tarkoitetun maksumuistutuksen on oltava kirjallisia. Tratan ja maksumuistutuksen saa kuitenkin toimittaa velalliselle myös muulla pysyvällä tavalla, jos velallinen on antanut nimenomaisen suostumuksensa siihen, että ne saadaan toimittaa kyseisellä tavalla. Suostumus voidaan antaa joko perintätoimintaa ammattimaisesti harjoittavalle tai velkojalle. Jos suostumus koskee useampaa saatavaa, velallisen on suostumusta antaessaan ilmoitettava käytettävän pysyvän tavan lisäksi se, mitä saatavia suostumus koskee sekä suostumuksen voimassaoloaika. Velallisella on oikeus milloin tahansa peruuttaa antamansa suostumus. Jos velallinen ei ole antanut suostumusta tai on peruuttanut sen, maksumuistutuksen saa toimittaa velalliselle kuitenkin muulla pysyvällä tavalla, jos tällaista tapaa on velkasuhteen aikana vakiintuneesti käytetty tiedonantojen toimittamiseen velkojan ja velallisen välillä, eikä velallinen ole ilmoittanut haluavansa, että mainitut maksumuistutukset toimitetaan kirjallisesti.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_7v20220299__subsec_5v20220299">
+                        <content>
+                            <p>Toimitettaessa tratta tai 3 momentissa tarkoitettu maksumuistutus muulla pysyvällä tavalla lähettäjän on riittävällä huolellisuudella varmistettava, että tratta tai maksumuistutus on tosiasiassa saavuttanut velallisen.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_7v20220299__subsec_6v20220299">
+                        <content>
+                            <p>Tratan saa julkaista tai ilmoittaa merkittäväksi luottotietorekisteriin aikaisintaan 14 päivän kuluttua sen lähettämisestä. Trattaa ei saa julkaista tai ilmoittaa merkittäväksi luottotietorekisteriin myöhemmin kuin 60 päivän kuluttua sen lähettämisestä, ellei kirjallisesti tai sähköisesti toisin ole sovittu velkojan tai sen toimeksiannosta toimivan ja velallisen välillä.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_7v20220299__subsec_7v20220299">
+                        <content>
+                            <p>Tratan maksamisesta kieltäytymistä ei saa selvittää julkisella viranomaistoimituksella. </p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_8">
+                    <num>8 §</num>
+                    <heading eId="sec_8__heading">Velallisen maksusuoja</heading>
+                    <subsection eId="sec_8__subsec_1">
+                        <content>
+                            <p>
+                                Jos velkoja on antanut perinnän jonkun muun tehtäväksi (<i>toimeksisaaja</i>), velallisen toimeksisaajalle suorittama maksu on pätevä velkojaa kohtaan. Velallisen ja toimeksisaajan välinen sopimus maksuajasta, maksutavasta tai muusta saatavan maksamiseen liittyvästä järjestelystä sitoo myös velkojaa.
+                            </p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_8__subsec_2">
+                        <content>
+                            <p>Mitä 1 momentissa säädetään, ei sovelleta, jos velallinen tiesi tai hänen olisi pitänyt tietää, ettei toimeksisaaja ollut oikeutettu vastaanottamaan maksua tai että toimeksisaaja ylitti toimivaltansa.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_9">
+                    <num>9 §</num>
+                    <heading eId="sec_9__heading">Perintätoimeksiantoja koskevat rajoitukset</heading>
+                    <subsection eId="sec_9__subsec_1">
+                        <content>
+                            <p>Toimeksisaajan perittäväksi ei saa antaa sellaisia valtion saatavia tai lainvastaisen menettelyn vuoksi määrättyjä julkisoikeudellisia maksuseuraamuksia, jotka voidaan periä ulosottotoimin ilman tuomiota tai päätöstä siten kuin verojen ja maksujen perimisestä ulosottotoimin annetussa laissa säädetään.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <hcontainer eId="note_1" finlex:outline="huomautus" name="noteAuthorial">
+                    <content>
+                        <p>
+                            L verojen ja maksujen perimisestä ulosottotoimin 
+                            <ref href="/akn/fi/act/statute-consolidated/1961/367">367/1961</ref>
+                             on kumottu L:lla 
+                            <ref href="/akn/fi/act/statute-consolidated/2007/706">706/2007</ref>, ks. L verojen ja maksujen täytäntöönpanosta 
+                            <ref href="/akn/fi/act/statute-consolidated/2007/706#sec_3">706/2007 3 §</ref>.
+                        </p>
+                    </content>
+                </hcontainer>
+                <section eId="sec_10v20130031" finlex:originalVersion="@20130031" finlex:originalVersionLabel="18.1.2013/31">
+                    <num>10 §</num>
+                    <heading eId="sec_10v20130031__headingv20130031">Perintäkulujen korvaaminen</heading>
+                    <subsection eId="sec_10v20130031__subsec_1v20130031">
+                        <content>
+                            <p>Velallisen on korvattava perinnästä velkojalle aiheutuvat kohtuulliset kulut. Korvausvelvollisuus voi perustua sekä velkojan omista perintätoimista aiheutuviin kuluihin että kuluihin, joita velkojalle aiheutuu sen johdosta, että velkojan on suoritettava toimeksisaajalle korvausta perinnän suorittamisesta.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_10v20130031__subsec_2v20130031">
+                        <content>
+                            <p>Korvattavien   kulujen   kohtuullisuutta  arvioitaessa on otettava huomioon saatavan suuruus, suoritettu työmäärä, perintätehtävän tarkoituksenmukainen suoritustapa ja muut seikat.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_10v20130031__subsec_3v20220299" finlex:originalVersion="@20220299" finlex:originalVersionLabel="29.4.2022/299">
+                        <content>
+                            <p>Velallinen ei kuitenkaan ole velvollinen korvaamaan perintäkuluja, jos velkoja tai toimeksisaaja on menetellyt 4, 4 b, 4 c tai 7 §:n vastaisesti tai jos perintätoimintaa ammattimaisesti harjoittava ei ole täyttänyt 5 ja 5 a tai 5 b §:n mukaisia velvoitteita, paitsi jos menettelyn moitittavuutta tai laiminlyöntiä voidaan pitää vähäisenä.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_10av20130031" finlex:originalVersion="@20130031" finlex:originalVersionLabel="18.1.2013/31">
+                    <num>10 a §</num>
+                    <heading eId="sec_10av20130031__headingv20130031">Kuluttajasaatavan perintäkulujen enimmäismäärät</heading>
+                    <subsection eId="sec_10av20130031__subsec_1v20130031">
+                        <intro eId="sec_10av20130031__subsec_1v20130031__introv20130031">
+                            <p>Kuluttajasaatavaa perittäessä velalliselta saa tässä momentissa mainituista perintätoimista vaatia seuraavat määrät:</p>
+                        </intro>
+                        <paragraph eId="sec_10av20130031__subsec_1v20130031__para_1v20220299" finlex:originalVersion="@20220299" finlex:originalVersionLabel="29.4.2022/299">
+                            <num>1)</num>
+                            <content>
+                                <p>kirjallisesti tai muulla pysyvällä tavalla toimitetusta maksumuistutuksesta enintään 5 euroa;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_10av20130031__subsec_1v20130031__para_2v20130031">
+                            <num>2)</num>
+                            <intro eId="sec_10av20130031__subsec_1v20130031__para_2v20130031__introv20130031">
+                                <p>5 §:ssä tarkoitetusta maksuvaatimuksesta enintään:</p>
+                            </intro>
+                            <subparagraph eId="sec_10av20130031__subsec_1v20130031__para_2v20130031__subpara_av20130031">
+                                <num>a)</num>
+                                <content>
+                                    <p>14 euroa, jos saatavan pääoma on enintään 100 euroa;</p>
+                                </content>
+                            </subparagraph>
+                            <subparagraph eId="sec_10av20130031__subsec_1v20130031__para_2v20130031__subpara_bv20130031">
+                                <num>b)</num>
+                                <content>
+                                    <p>24 euroa, jos saatavan pääoma on yli 100 euroa, mutta enintään 1 000 euroa;</p>
+                                </content>
+                            </subparagraph>
+                            <subparagraph eId="sec_10av20130031__subsec_1v20130031__para_2v20130031__subpara_cv20130031">
+                                <num>c)</num>
+                                <content>
+                                    <p>50 euroa, jos saatavan pääoma on yli 1 000 euroa;</p>
+                                </content>
+                            </subparagraph>
+                        </paragraph>
+                        <paragraph eId="sec_10av20130031__subsec_1v20130031__para_3v20130031">
+                            <num>3)</num>
+                            <content>
+                                <p>suoraan ulosottokelpoista saatavaa koskevasta 5 §:n mukaisesta maksuvaatimuksesta enintään 14 euroa;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_10av20130031__subsec_1v20130031__para_4v20130031">
+                            <num>4)</num>
+                            <content>
+                                <p>puolet 2 tai 3 kohdassa mainitusta määrästä, jos kyse on samaa saatavaa koskevasta uudesta maksuvaatimuksesta;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_10av20130031__subsec_1v20130031__para_5v20180412" finlex:originalVersion="@20180412" finlex:originalVersionLabel="1.6.2018/412">
+                            <num>5)</num>
+                            <content>
+                                <p>
+                                    5 §:ssä tarkoitetusta maksuvaatimuksesta enintään 5 euroa, jos saatavaa perii perintätoiminnan harjoittajien rekisteröinnistä annetun lain 
+                                    <ref href="/akn/fi/act/statute-consolidated/2018/411#sec_2">(411/2018) 2 §:n</ref>
+                                     1 momentin 2 tai 3 kohdassa tarkoitettu perintätoiminnan harjoittaja;
+                                </p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_10av20130031__subsec_1v20130031__para_6v20130031">
+                            <num>6)</num>
+                            <content>
+                                <p>velallisen pyynnöstä tehdystä maksuajan pidennyksestä enintään 5 euroa;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_10av20130031__subsec_1v20130031__para_7v20130031">
+                            <num>7)</num>
+                            <intro eId="sec_10av20130031__subsec_1v20130031__para_7v20130031__introv20130031">
+                                <p>yhdessä velallisen kanssa laaditusta koko jäännössaatavan kattavasta maksusuunnitelmasta, joka on tehty kirjallisesti tai muulla pysyvällä tavalla, enintään:</p>
+                            </intro>
+                            <subparagraph eId="sec_10av20130031__subsec_1v20130031__para_7v20130031__subpara_av20130031">
+                                <num>a)</num>
+                                <content>
+                                    <p>20 euroa, jos saatavan pääoma on enintään 100 euroa tai maksusuunnitelma käsittää enintään neljä maksuerää;</p>
+                                </content>
+                            </subparagraph>
+                            <subparagraph eId="sec_10av20130031__subsec_1v20130031__para_7v20130031__subpara_bv20130031">
+                                <num>b)</num>
+                                <content>
+                                    <p>30 euroa, jos saatavan pääoma on yli 100 euroa, mutta enintään 1 000 euroa ja maksusuunnitelma käsittää enemmän kuin neljä maksuerää;</p>
+                                </content>
+                            </subparagraph>
+                            <subparagraph eId="sec_10av20130031__subsec_1v20130031__para_7v20130031__subpara_cv20130031">
+                                <num>c)</num>
+                                <content>
+                                    <p>50 euroa, jos saatavan pääoma on yli 1 000 euroa ja maksusuunnitelma käsittää enemmän kuin neljä maksuerää;</p>
+                                </content>
+                            </subparagraph>
+                            <subparagraph eId="sec_10av20130031__subsec_1v20130031__para_7v20130031__subpara_dv20130031">
+                                <num>d)</num>
+                                <content>
+                                    <p>20 euroa, jos saatava on suoraan ulosottokelpoinen.</p>
+                                </content>
+                            </subparagraph>
+                        </paragraph>
+                    </subsection>
+                    <subsection eId="sec_10av20130031__subsec_2v20130031">
+                        <content>
+                            <p>Muusta kuin 1 momentin 1 kohdassa tarkoitetusta maksumuistutuksesta saa vaatia sen esittämisestä aiheutuvat todelliset kulut. Kulut voidaan periä käytetystä muistuttamistavasta keskimäärin aiheutuvien todellisten kustannusten mukaisina.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_10av20130031__subsec_3v20130031">
+                        <content>
+                            <p>Velalliselta saa vaatia todelliset perintäkulut, jos perinnästä on sen edellyttämän tavanomaista suuremman työmäärän vuoksi aiheutunut muita kuin 1 momentissa mainittuja tai siinä säädetyt enimmäismäärät ylittäviä kuluja. Velalliselle on tällöin esitettävä erittely vaadituista perintäkuluista ja niiden perusteista sekä ilmoitettava kulujen määrän olevan muutoin sovellettavia enimmäismääriä suurempi. Enimmäismääriä ei kuitenkaan saa ylittää, jos perittävänä on suoraan ulosottokelpoinen saatava.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_10bv20130031" finlex:originalVersion="@20130031" finlex:originalVersionLabel="18.1.2013/31">
+                    <num>10 b §</num>
+                    <heading eId="sec_10bv20130031__headingv20130031">Perintätoimien aikarajat kuluttajasaatavan perinnässä</heading>
+                    <subsection eId="sec_10bv20130031__subsec_1v20130031">
+                        <content>
+                            <p>Edellä 10 a §:n 1 momentin 1 kohdassa tarkoitetusta maksumuistutuksesta velalliselta saa vaatia perintäkuluja vain, jos saatavasta on vähintään 14 päivää ennen sen erääntymistä lähetetty velalliselle lasku tai muu erääntymisilmoitus ja erääntymisestä on ennen maksumuistutuksen lähettämistä kulunut vähintään 14 päivää. Jos saatava on sopimuksen mukaan maksettava tiettynä eräpäivänä ilman erillistä ilmoitusta, velalliselta saa vaatia perintäkuluja vain, jos eräpäivästä on ennen maksumuistutuksen lähettämistä kulunut vähintään 14 päivää.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_10bv20130031__subsec_2v20130031">
+                        <content>
+                            <p>Uudesta maksumuistutuksesta tai uudesta 10 a §:n 1 momentin 2–5 kohdassa tarkoitetusta maksuvaatimuksesta saa vaatia perintäkuluja velalliselta vain, jos edellisen maksumuistutuksen tai maksuvaatimuksen lähettämisestä on kulunut vähintään 14 päivää.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_10bv20130031__subsec_3v20130031">
+                        <content>
+                            <p>Edellä 10 a §:n 1 momentin 6 kohdassa tarkoitetusta maksuajan pidennyksestä saa vaatia perintäkuluja velalliselta vain, jos maksuaikaa pidennetään vähintään 14 päivällä.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_10cv20130031" finlex:originalVersion="@20130031" finlex:originalVersionLabel="18.1.2013/31">
+                    <num>10 c §</num>
+                    <heading eId="sec_10cv20130031__headingv20130031">Kulukorvaukseen oikeuttavien maksuvaatimusten ja maksusuunnitelmien enimmäismäärät kuluttajasaatavan perinnässä</heading>
+                    <subsection eId="sec_10cv20130031__subsec_1v20130031">
+                        <content>
+                            <p>Saman kuluttajasaatavan perinnässä velalliselta saa vaatia perintäkuluja enintään kahdesta 5 §:ssä tarkoitetusta maksuvaatimuksesta ja enintään yhdestä 10 a §:n 1 momentin 7 kohdassa tarkoitetusta maksusuunnitelmasta. Velalliselta saa kuitenkin vaatia perintäkuluja enintään kahdesta maksusuunnitelmasta, jos perittävä saatava ei ole suoraan ulosottokelpoinen ja sen pääoma on yli 100 euroa.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_10cv20130031__subsec_2v20130031">
+                        <content>
+                            <p>Velalliselta saa vaatia perintäkuluja useammista maksuvaatimuksista ja maksusuunnitelmista kuin 1 momentissa säädetään, jos useampiin perintätoimiin on ollut erityistä aihetta eikä toteutettuja perintätoimia voida pitää suhteettomina ottaen huomioon erityisesti saatavan pääoma. Velalliselle on tällöin esitettävä erittely toteutetuista perintätoimista ja samalla ilmoitettava ne syyt, joiden vuoksi toteutettuihin perintätoimiin on ollut erityinen aihe.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_10dv20130031" finlex:originalVersion="@20130031" finlex:originalVersionLabel="18.1.2013/31">
+                    <num>10 d §</num>
+                    <heading eId="sec_10dv20130031__headingv20130031">Velallisen kokonaiskuluvastuu kuluttajasaatavan perinnässä</heading>
+                    <subsection eId="sec_10dv20130031__subsec_1v20130031">
+                        <intro eId="sec_10dv20130031__subsec_1v20130031__introv20130031">
+                            <p>Saman kuluttajasaatavan perinnästä velalliselta saa vaatia perintäkuluina yhteensä enintään seuraavat määrät:</p>
+                        </intro>
+                        <paragraph eId="sec_10dv20130031__subsec_1v20130031__para_1v20130031">
+                            <num>1)</num>
+                            <content>
+                                <p>60 euroa, jos saatavan pääoma on enintään 100 euroa;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_10dv20130031__subsec_1v20130031__para_2v20130031">
+                            <num>2)</num>
+                            <content>
+                                <p>120 euroa, jos saatavan pääoma on yli 100 euroa, mutta enintään 1 000 euroa;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_10dv20130031__subsec_1v20130031__para_3v20130031">
+                            <num>3)</num>
+                            <content>
+                                <p>210 euroa, jos saatavan pääoma on yli 1 000 euroa.</p>
+                            </content>
+                        </paragraph>
+                    </subsection>
+                    <subsection eId="sec_10dv20130031__subsec_2v20130031">
+                        <content>
+                            <p>Velalliselta saa vaatia 1 momentissa säädetyt määrät ylittävät todelliset perintäkulut, jos perinnän suorittaminen on ollut poikkeuksellisen vaikeaa eikä toteutettuja perintätoimia voida pitää suhteettomina ottaen huomioon erityisesti saatavan pääoma. Velalliselle on tällöin esitettävä erittely vaadituista perintäkuluista ja niiden perusteista sekä samalla ilmoitettava ne syyt, joiden vuoksi kulut ylittävät muutoin sovellettavan kokonaiskuluvastuun enimmäismäärän.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_10dv20130031__subsec_3v20130031">
+                        <content>
+                            <p>Suoraan ulosottokelpoisen kuluttajasaatavan perinnästä velalliselta saa vaatia perintäkuluina yhteensä enintään 51 euroa.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_10ev20220299" finlex:originalVersion="@20220299" finlex:originalVersionLabel="29.4.2022/299">
+                    <num>10 e §</num>
+                    <heading eId="sec_10ev20220299__headingv20220299">Muiden kuin kuluttajasaatavien perintäkulujen enimmäismäärät</heading>
+                    <subsection eId="sec_10ev20220299__subsec_1v20220299">
+                        <intro eId="sec_10ev20220299__subsec_1v20220299__introv20220299">
+                            <p>Muuta kuin kuluttajasaatavaa perittäessä velalliselta saa vaatia tässä momentissa tarkoitetuista perintätoimista seuraavat määrät:</p>
+                        </intro>
+                        <paragraph eId="sec_10ev20220299__subsec_1v20220299__para_1v20220299">
+                            <num>1)</num>
+                            <content>
+                                <p>kirjallisesti tai muulla pysyvällä tavalla toimitetusta maksumuistutuksesta enintään 12 euroa;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_10ev20220299__subsec_1v20220299__para_2v20220299">
+                            <num>2)</num>
+                            <intro eId="sec_10ev20220299__subsec_1v20220299__para_2v20220299__introv20220299">
+                                <p>5 b §:ssä tarkoitetusta maksuvaatimuksesta enintään:</p>
+                            </intro>
+                            <subparagraph eId="sec_10ev20220299__subsec_1v20220299__para_2v20220299__subpara_av20220299">
+                                <num>a)</num>
+                                <content>
+                                    <p>50 euroa, jos saatavan pääoma on enintään 500 euroa;</p>
+                                </content>
+                            </subparagraph>
+                            <subparagraph eId="sec_10ev20220299__subsec_1v20220299__para_2v20220299__subpara_bv20220299">
+                                <num>b)</num>
+                                <content>
+                                    <p>70 euroa, jos saatavan pääoma on yli 500 euroa, mutta enintään 2 500 euroa; </p>
+                                </content>
+                            </subparagraph>
+                            <subparagraph eId="sec_10ev20220299__subsec_1v20220299__para_2v20220299__subpara_cv20220299">
+                                <num>c)</num>
+                                <content>
+                                    <p>90 euroa, jos saatavan pääoma on yli 2 500 euroa, mutta enintään 10 000 euroa;</p>
+                                </content>
+                            </subparagraph>
+                            <subparagraph eId="sec_10ev20220299__subsec_1v20220299__para_2v20220299__subpara_dv20220299">
+                                <num>d)</num>
+                                <content>
+                                    <p>110 euroa, jos saatavan pääoma on yli 10 000 euroa;</p>
+                                </content>
+                            </subparagraph>
+                            <subparagraph eId="sec_10ev20220299__subsec_1v20220299__para_2v20220299__subpara_ev20220299">
+                                <num>e)</num>
+                                <content>
+                                    <p>50 euroa, jos saatava on suoraan ulosottokelpoinen;</p>
+                                </content>
+                            </subparagraph>
+                        </paragraph>
+                        <paragraph eId="sec_10ev20220299__subsec_1v20220299__para_3v20220299">
+                            <num>3)</num>
+                            <content>
+                                <p>puolet 2 kohdassa mainitusta määrästä, jos kyse on samaa saatavaa koskevasta uudesta maksuvaatimuksesta;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_10ev20220299__subsec_1v20220299__para_4v20220299">
+                            <num>4)</num>
+                            <content>
+                                <p>5 b §:ssä tarkoitetusta maksuvaatimuksesta enintään 12 euroa, jos saatavaa perii perintätoiminnan harjoittajien rekisteröinnistä annetun lain 2 §:n 1 momentin 2 tai 3 kohdassa tarkoitettu perintätoiminnan harjoittaja; </p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_10ev20220299__subsec_1v20220299__para_5v20220299">
+                            <num>5)</num>
+                            <content>
+                                <p>velallisen pyynnöstä tehdystä maksuajan pidennyksestä enintään 10 euroa;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_10ev20220299__subsec_1v20220299__para_6v20220299">
+                            <num>6)</num>
+                            <intro eId="sec_10ev20220299__subsec_1v20220299__para_6v20220299__introv20220299">
+                                <p>yhdessä velallisen kanssa laaditusta koko jäännössaatavan kattavasta maksusuunnitelmasta, joka on tehty kirjallisesti tai muulla pysyvällä tavalla, enintään:</p>
+                            </intro>
+                            <subparagraph eId="sec_10ev20220299__subsec_1v20220299__para_6v20220299__subpara_av20220299">
+                                <num>a)</num>
+                                <content>
+                                    <p>30 euroa, jos saatavan pääoma on enintään 500 euroa tai maksusuunnitelma käsittää enintään neljä maksuerää;</p>
+                                </content>
+                            </subparagraph>
+                            <subparagraph eId="sec_10ev20220299__subsec_1v20220299__para_6v20220299__subpara_bv20220299">
+                                <num>b)</num>
+                                <content>
+                                    <p>45 euroa, jos saatavan pääoma on yli 500 euroa mutta enintään 2 500 euroa ja maksusuunnitelma käsittää enemmän kuin neljä maksuerää;</p>
+                                </content>
+                            </subparagraph>
+                            <subparagraph eId="sec_10ev20220299__subsec_1v20220299__para_6v20220299__subpara_cv20220299">
+                                <num>c)</num>
+                                <content>
+                                    <p>60 euroa, jos saatavan pääoma on yli 2 500 euroa mutta enintään 10 000 euroa ja maksusuunnitelma käsittää enemmän kuin neljä maksuerää;</p>
+                                </content>
+                            </subparagraph>
+                            <subparagraph eId="sec_10ev20220299__subsec_1v20220299__para_6v20220299__subpara_dv20220299">
+                                <num>d)</num>
+                                <content>
+                                    <p>75 euroa, jos saatavan pääoma on yli 10 000 euroa ja maksusuunnitelma käsittää enemmän kuin neljä maksuerää;</p>
+                                </content>
+                            </subparagraph>
+                            <subparagraph eId="sec_10ev20220299__subsec_1v20220299__para_6v20220299__subpara_ev20220299">
+                                <num>e)</num>
+                                <content>
+                                    <p>a–d alakohdassa säädetyn määrän lisäksi 5 euroa kustakin maksuerästä seitsemännestä maksuerästä lukien, jos maksusuunnitelman on sovittu käsittävän enemmän kuin kuusi maksuerää;</p>
+                                </content>
+                            </subparagraph>
+                            <subparagraph eId="sec_10ev20220299__subsec_1v20220299__para_6v20220299__subpara_fv20220299">
+                                <num>f)</num>
+                                <content>
+                                    <p>30 euroa, jos saatava on suoraan ulosottokelpoinen; </p>
+                                </content>
+                            </subparagraph>
+                        </paragraph>
+                        <paragraph eId="sec_10ev20220299__subsec_1v20220299__para_7v20220299">
+                            <num>7)</num>
+                            <intro eId="sec_10ev20220299__subsec_1v20220299__para_7v20220299__introv20220299">
+                                <p>tratan käyttämisestä aiheutuvina kuluina enintään:</p>
+                            </intro>
+                            <subparagraph eId="sec_10ev20220299__subsec_1v20220299__para_7v20220299__subpara_av20220299">
+                                <num>a)</num>
+                                <content>
+                                    <p>110 euroa, jos saatavan pääoma on enintään 500 euroa;</p>
+                                </content>
+                            </subparagraph>
+                            <subparagraph eId="sec_10ev20220299__subsec_1v20220299__para_7v20220299__subpara_bv20220299">
+                                <num>b)</num>
+                                <content>
+                                    <p>125 euroa, jos saatavan pääoma on yli 500 euroa, mutta enintään 2 500 euroa;</p>
+                                </content>
+                            </subparagraph>
+                            <subparagraph eId="sec_10ev20220299__subsec_1v20220299__para_7v20220299__subpara_cv20220299">
+                                <num>c)</num>
+                                <content>
+                                    <p>140 euroa, jos saatavan pääoma on yli 2 500 euroa, mutta enintään 10 000 euroa;</p>
+                                </content>
+                            </subparagraph>
+                            <subparagraph eId="sec_10ev20220299__subsec_1v20220299__para_7v20220299__subpara_dv20220299">
+                                <num>d)</num>
+                                <content>
+                                    <p>155 euroa, jos saatavan pääoma on yli 10 000 euroa;</p>
+                                </content>
+                            </subparagraph>
+                            <subparagraph eId="sec_10ev20220299__subsec_1v20220299__para_7v20220299__subpara_ev20220299">
+                                <num>e)</num>
+                                <content>
+                                    <p>110 euroa, jos saatava on suoraan ulosottokelpoinen; </p>
+                                </content>
+                            </subparagraph>
+                        </paragraph>
+                        <paragraph eId="sec_10ev20220299__subsec_1v20220299__para_8v20220299">
+                            <num>8)</num>
+                            <content>
+                                <p>
+                                    konkurssilain 
+                                    <ref href="/akn/fi/act/statute-consolidated/2004/120#chp_2__sec_3">(120/2004) 2 luvun 3 §:n</ref>
+                                     2 momentin 3 kohdassa tarkoitetun oletuksen luomiseksi annetusta maksukehotuksesta enintään 100 euroa sekä mainitun maksukehotuksen todisteellisesta tiedoksiantamisesta aiheutuvat todelliset kulut.
+                                </p>
+                            </content>
+                        </paragraph>
+                    </subsection>
+                    <subsection eId="sec_10ev20220299__subsec_2v20220299">
+                        <content>
+                            <p>Muusta kuin 1 momentin 1 kohdassa tarkoitetusta maksumuistutuksesta saa vaatia sen esittämisestä aiheutuvat todelliset kulut. Kulut saadaan periä käytetystä muistuttamistavasta keskimäärin aiheutuvien todellisten kustannusten mukaisina.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_10ev20220299__subsec_3v20220299">
+                        <content>
+                            <p>Velalliselta saa vaatia todelliset perintäkulut, jos perinnästä on sen edellyttämän tavanomaista suuremman työmäärän vuoksi aiheutunut muita kuin 1 momentissa mainittuja tai siinä säädetyt enimmäismäärät ylittäviä kuluja. Velalliselle on tällöin esitettävä erittely vaadituista perintäkuluista ja niiden perusteista sekä ilmoitettava kulujen määrän olevan muutoin sovellettavia enimmäismääriä suurempi. Enimmäismääriä ei kuitenkaan saa ylittää, jos perittävänä on suoraan ulosottokelpoinen saatava.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_10ev20220299__subsec_4v20220299">
+                        <content>
+                            <p>Jos velkoja ei voi vähentää arvonlisäveroa verotuksessaan, saadaan enimmäismäärien lisäksi velalliselta vaatia arvonlisäveroa vastaava määrä.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_10fv20220299" finlex:originalVersion="@20220299" finlex:originalVersionLabel="29.4.2022/299">
+                    <num>10 f §</num>
+                    <heading eId="sec_10fv20220299__headingv20220299">Perintätoimien aikarajat muiden kuin kuluttajasaatavien perinnässä</heading>
+                    <subsection eId="sec_10fv20220299__subsec_1v20220299">
+                        <content>
+                            <p>Uudesta 10 e §:n 1 momentin 1 kohdassa tarkoitetusta maksumuistutuksesta tai uudesta mainitun momentin 2–4 kohdassa tarkoitetusta maksuvaatimuksesta saa vaatia perintäkuluja velalliselta vain, jos edellisen maksumuistutuksen tai maksuvaatimuksen lähettämisestä on kulunut vähintään 10 päivää.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_10fv20220299__subsec_2v20220299">
+                        <content>
+                            <p>Edellä 10 e §:n 1 momentin 5 kohdassa tarkoitetusta maksuajan pidennyksestä saa vaatia perintäkuluja velalliselta vain, jos maksuaikaa pidennetään vähintään 14 päivällä.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_10gv20220299" finlex:originalVersion="@20220299" finlex:originalVersionLabel="29.4.2022/299">
+                    <num>10 g §</num>
+                    <heading eId="sec_10gv20220299__headingv20220299">Kulukorvaukseen oikeuttavien perintätoimien enimmäismäärät muiden kuin kuluttajasaatavien perinnässä</heading>
+                    <subsection eId="sec_10gv20220299__subsec_1v20220299">
+                        <content>
+                            <p>Perittäessä muuta kuin kuluttajasaatavaa saman saatavan perinnässä velalliselta saa vaatia perintäkuluja enintään kahdesta 5 b §:ssä tarkoitetusta maksuvaatimuksesta, enintään yhdestä tratasta ja enintään yhdestä 10 e §:n 1 momentin 8 kohdassa tarkoitetusta maksukehotuksesta. Velalliselta saa kuitenkin vaatia perintäkuluja vain yhdestä edellä tässä momentissa mainitusta maksuvaatimuksesta, jos velan perinnässä käytetään trattaa.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_10gv20220299__subsec_2v20220299">
+                        <content>
+                            <p>Perittäessä muuta kuin kuluttajasaatavaa saman saatavan perinnässä velalliselta saa vaatia perintäkuluja enintään yhdestä 10 e §:n 1 momentin 6 kohdassa tarkoitetusta maksusuunnitelmasta. Velalliselta saa kuitenkin vaatia perintäkuluja enintään kahdesta maksusuunnitelmasta, jos perittävän saatavan pääoma on yli 500 euroa.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_10gv20220299__subsec_3v20220299">
+                        <content>
+                            <p>Velalliselta saa vaatia perintäkuluja useammista maksuvaatimuksista, maksusuunnitelmista, tratoista ja 10 e §:n 1 momentin 8 kohdassa tarkoitetuista maksukehotuksista kuin 1 ja 2 momentissa säädetään, jos useampiin perintätoimiin on ollut erityistä aihetta eikä toteutettuja perintätoimia voida pitää suhteettomina ottaen huomioon erityisesti saatavan pääoma. Velalliselle on tällöin esitettävä erittely toteutetuista perintätoimista ja samalla ilmoitettava ne syyt, joiden vuoksi toteutettuihin perintätoimiin on ollut erityinen aihe.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_10hv20220299" finlex:originalVersion="@20220299" finlex:originalVersionLabel="29.4.2022/299">
+                    <num>10 h §</num>
+                    <heading eId="sec_10hv20220299__headingv20220299">Velallisen kokonaiskuluvastuu muiden kuin kuluttajasaatavien perinnässä</heading>
+                    <subsection eId="sec_10hv20220299__subsec_1v20220299">
+                        <intro eId="sec_10hv20220299__subsec_1v20220299__introv20220299">
+                            <p>Perittäessä muuta kuin kuluttajasaatavaa saman saatavan perinnästä velalliselta saa vaatia perintäkuluina yhteensä enintään seuraavat määrät:</p>
+                        </intro>
+                        <paragraph eId="sec_10hv20220299__subsec_1v20220299__para_1v20220299">
+                            <num>1)</num>
+                            <content>
+                                <p>250 euroa, jos saatavan pääoma on enintään 500 euroa;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_10hv20220299__subsec_1v20220299__para_2v20220299">
+                            <num>2)</num>
+                            <content>
+                                <p>470 euroa, jos saatavan pääoma on yli 500 euroa, mutta enintään 2 500 euroa;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_10hv20220299__subsec_1v20220299__para_3v20220299">
+                            <num>3)</num>
+                            <content>
+                                <p>550 euroa, jos saatavan pääoma on yli 2 500 euroa, mutta enintään 10 000 euroa;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_10hv20220299__subsec_1v20220299__para_4v20220299">
+                            <num>4)</num>
+                            <content>
+                                <p>620 euroa, jos saatavan pääoma on yli 10 000 euroa.</p>
+                            </content>
+                        </paragraph>
+                    </subsection>
+                    <subsection eId="sec_10hv20220299__subsec_2v20220299">
+                        <content>
+                            <p>Velalliselta saa muuta kuin suoraan ulosottokelpoista saatavaa perittäessä vaatia 1 momentissa säädetyt määrät ylittävät todelliset perintäkulut, jos perinnän suorittaminen on ollut poikkeuksellisen vaikeaa eikä toteutettuja perintätoimia voida pitää suhteettomina ottaen huomioon erityisesti saatavan pääoma. Velalliselle on tällöin esitettävä erittely vaadituista perintäkuluista ja niiden perusteista sekä samalla ilmoitettava ne syyt, joiden vuoksi kulut ylittävät muutoin sovellettavan kokonaiskuluvastuun enimmäismäärän.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_10hv20220299__subsec_3v20220299">
+                        <content>
+                            <p>Mitä 1 momentissa säädetään enimmäiskuluista, ei rajoita velkojan oikeutta periä 10 i §:n mukaista vakiokorvausta.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_10hv20220299__subsec_4v20220299">
+                        <content>
+                            <p>Suoraan ulosottokelpoisen muun kuin kuluttajasaatavan perinnästä velalliselta saa vaatia perintäkuluina yhteensä enintään 214 euroa tai, jos on käytetty 10 e §:n 1 momentin 8 kohdassa tarkoitettua maksukehotusta, perintäkuluja saa vaatia yhteensä enintään 314 euroa. Perintäkulut ovat suoraan ulosottokelpoisia siltä osin kuin 10 j §:n 2–4 momentissa säädetään. </p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_10hv20220299__subsec_5v20220299">
+                        <content>
+                            <p>Jos velkoja ei voi vähentää arvonlisäveroa verotuksessaan, saadaan 1, 2 ja 4 momentissa säädetyn lisäksi velalliselta vaatia arvonlisäveroa vastaava määrä.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_10iv20220299" finlex:originalVersion="@20220299" finlex:originalVersionLabel="29.4.2022/299">
+                    <num>10 i §</num>
+                    <heading eId="sec_10iv20220299__headingv20220299">Vakiokorvaus perintäkuluista</heading>
+                    <subsection eId="sec_10iv20220299__subsec_1v20220299">
+                        <content>
+                            <p>
+                                Jos kaupallisten sopimusten maksuehdoista annetun lain 
+                                <ref href="/akn/fi/act/statute-consolidated/2013/30#sec_1">(30/2013) 1 §:ssä</ref>
+                                 tarkoitettu maksu on viivästynyt siten, että velkojalla on oikeus viivästyskorkoon, velkojalla on oikeus saada velalliselta 40 euroa vakiokorvauksena perintäkuluista. Velkojalla on tällöin oikeus saada korvausta 10 §:ssä tarkoitetuista perintäkuluista vain siltä osin kuin niiden määrä ylittää vakiokorvauksen määrän.
+                            </p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_10jv20220299" finlex:originalVersion="@20220299" finlex:originalVersionLabel="29.4.2022/299">
+                    <num>10 j §</num>
+                    <heading eId="sec_10jv20220299__headingv20220299">Perintäkulujen suora ulosottokelpoisuus</heading>
+                    <subsection eId="sec_10jv20220299__subsec_1v20220299">
+                        <content>
+                            <p>Jos perittävänä on suoraan ulosottokelpoinen kuluttajasaatava, myös saatavan perinnästä velkojalle aiheutuvat kulut ovat suoraan ulosottokelpoisia. </p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_10jv20220299__subsec_2v20220299">
+                        <intro eId="sec_10jv20220299__subsec_2v20220299__introv20220299">
+                            <p>Jos perittävänä on muu suoraan ulosottokelpoinen saatava kuin kuluttajasaatava, sen perinnästä velkojalle aiheutuvat kulut ovat suoraan ulosottokelpoisia siltä osin kuin niiden määrä ei ylitä:</p>
+                        </intro>
+                        <paragraph eId="sec_10jv20220299__subsec_2v20220299__para_1v20220299">
+                            <num>1)</num>
+                            <content>
+                                <p>40 euroa kutakin viivästynyttä maksuerää kohti, jos saatava koostuu 10 i §:ssä tarkoitetuista maksuista;</p>
+                            </content>
+                        </paragraph>
+                        <paragraph eId="sec_10jv20220299__subsec_2v20220299__para_2v20220299">
+                            <num>2)</num>
+                            <content>
+                                <p>suoraan ulosottokelpoisen kuluttajasaatavan perintäkuluille 10 a §:n 1 momentissa säädettyjä enimmäismääriä pois lukien mainitun momentin 1 ja 5 kohta, joiden sijasta sovelletaan 10 e §:n 1 momentin 1 ja 4 kohtaa, jos kyse on muusta kuin 1 kohdassa tarkoitetusta saatavasta. </p>
+                            </content>
+                        </paragraph>
+                    </subsection>
+                    <subsection eId="sec_10jv20220299__subsec_3v20220299">
+                        <content>
+                            <p>Perintäkulut ovat kuitenkin 2 momentin 2 kohdan nojalla suoraan ulosottokelpoisia yhteensä enintään 65 euroon saakka. </p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_10jv20220299__subsec_4v20220299">
+                        <content>
+                            <p>Jos velkoja ei voi vähentää arvonlisäveroa verotuksessaan, saadaan 2 momentissa tarkoitettujen enimmäismäärien sekä 3 momentissa tarkoitetun enimmäismäärän lisäksi velalliselta vaatia arvonlisäveroa vastaava määrä. Myös arvonlisäveroa vastaava määrä on suoraan ulosottokelpoinen, jos itse perintäkulu on suoraan ulosottokelpoinen.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_11">
+                    <num>11 §</num>
+                    <heading eId="sec_11__heading">Asiakasvarat</heading>
+                    <subsection eId="sec_11__subsec_1">
+                        <content>
+                            <p>Varat, jotka toimeksisaaja on perinyt velkojan lukuun, on pidettävä erillään toimeksisaajan omista varoista ja talletettava pankkitilille tai säilytettävä muulla luotettavalla tavalla.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_11av20130031" finlex:originalVersion="@20130031" finlex:originalVersionLabel="18.1.2013/31">
+                    <num>11 a §</num>
+                    <heading eId="sec_11av20130031__headingv20130031">Varojen kohdentaminen saatavan osille</heading>
+                    <subsection eId="sec_11av20130031__subsec_1v20130031">
+                        <content>
+                            <p>Perinnässä kertyneet varat saa kohdentaa ensin korolle ja vasta sen jälkeen pääomalle.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_11av20130031__subsec_2v20130031">
+                        <content>
+                            <p>Kuluttajasaatavaa perittäessä kertyneitä varoja saa kohdentaa perintäkuluille ja niiden korolle vasta saatavan ja sen koron tultua suoritetuiksi.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_12">
+                    <num>12 §</num>
+                    <heading eId="sec_12__heading">Valvonta</heading>
+                    <subsection eId="sec_12__subsec_1">
+                        <content>
+                            <p>Tämän lain säännösten noudattamista valvoo kuluttaja-asiamies silloin, kun perintä koskee kuluttajasaatavaa.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_13v20130031" finlex:originalVersion="@20130031" finlex:originalVersionLabel="18.1.2013/31">
+                    <num>13 §</num>
+                    <heading eId="sec_13v20130031__headingv20130031">Pakkokeinot</heading>
+                    <subsection eId="sec_13v20130031__subsec_1v20130031">
+                        <content>
+                            <p>Elinkeinonharjoittajaa, joka periessään kuluttajasaatavaa rikkoo 4, 4 a–4 c, 5, 5 a tai 6 §:n taikka 11 a §:n 2 momentin säännöksiä, voidaan kieltää jatkamasta tällaista menettelyä tai uudistamasta sitä tai siihen rinnastettavaa menettelyä. Kieltoa on tehostettava uhkasakolla, jollei se erityisestä syystä ole tarpeetonta.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_13v20130031__subsec_2v20220299" finlex:originalVersion="@20220299" finlex:originalVersionLabel="29.4.2022/299">
+                        <content>
+                            <p>Elinkeinonharjoittajaa, joka periessään elinkeinotoiminnassa syntynyttä saatavaa toiselta elinkeinonharjoittajalta rikkoo 4, 4 a, 4 b, 5 b tai 7 §:n säännöksiä, voidaan kieltää jatkamasta tai uudistamasta tällaista menettelyä. Kieltoa on tehostettava uhkasakolla, jollei se erityisestä syystä ole tarpeetonta.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_13v20130031__subsec_3v20130031">
+                        <content>
+                            <p>Kielto voidaan, jos siihen on erityistä syytä, kohdistaa myös 1 tai 2 momentissa tarkoitetun elinkeinonharjoittajan palveluksessa olevaan tai muuhun, joka toimii elinkeinonharjoittajan lukuun.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_14v20130031" finlex:originalVersion="@20130031" finlex:originalVersionLabel="18.1.2013/31">
+                    <num>14 §</num>
+                    <heading eId="sec_14v20130031__headingv20130031">Kiellon määrääminen</heading>
+                    <subsection eId="sec_14v20130031__subsec_1v20130031">
+                        <content>
+                            <p>Markkinaoikeus määrää 13 §:ssä tarkoitetun kiellon. Markkinaoikeus voi antaa kiellon myös väliaikaisena, jolloin kielto on voimassa, kunnes asia on lopullisesti ratkaistu.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_14v20130031__subsec_2v20130031">
+                        <content>
+                            <p>Kuluttaja-asiamies voi määrätä 13 §:n 1 momentissa tarkoitetun kiellon ja asettaa sen tehosteeksi uhkasakon asiassa, joka ei ole lain soveltamisen kannalta tai muuten merkitykseltään huomattava. Kuluttaja-asiamiehen päätökseen ei saa hakea muutosta valittamalla. Se, johon kielto kohdistuu, voi saattaa päätöksen markkinaoikeuden käsiteltäväksi 30 päivän kuluessa siitä tiedon saatuaan. Muutoin päätös jää pysyväksi. Kiellon tehosteeksi asetetun uhkasakon tuomitsee maksettavaksi markkinaoikeus.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_14v20130031__subsec_3v20130031">
+                        <content>
+                            <p>
+                                Kuluttaja-asiamies voi antaa 13 §:n 1 momentissa tarkoitetun kiellon väliaikaisena ja asettaa sen tehosteeksi uhkasakon siten kuin Kilpailu- ja kuluttajavirastosta annetun lain 
+                                <ref href="/akn/fi/act/statute-consolidated/2012/661#sec_10">(661/2012) 10 §:n</ref>
+                                 3 ja 4 momentissa säädetään.
+                            </p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_14v20130031__subsec_4v20130031">
+                        <content>
+                            <p>Markkinaoikeudesta ja asian käsittelystä siinä säädetään lisäksi erikseen.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_15v20130031" finlex:originalVersion="@20130031" finlex:originalVersionLabel="18.1.2013/31">
+                    <num>15 §</num>
+                    <heading eId="sec_15v20130031__headingv20130031">Korvausvastuu</heading>
+                    <subsection eId="sec_15v20130031__subsec_1v20130031">
+                        <content>
+                            <p>Velkoja on velvollinen korvaamaan vahingon, joka velkojan tai perintää velkojan toimeksiannosta suorittaneen toimeksisaajan tämän lain vastaisesta tai muutoin virheellisestä menettelystä on aiheutunut sille, johon perintä on kohdistettu.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_15v20130031__subsec_2v20130031">
+                        <content>
+                            <p>Jos vahinko on aiheutunut toimeksisaajan virheellisestä menettelystä, myös toimeksisaaja on vastuussa sen korvaamisesta vahinkoa kärsineelle.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_15v20130031__subsec_3v20130031">
+                        <content>
+                            <p>Velkojalla, joka on joutunut maksamaan vahingonkorvausta toimeksisaajan virheellisen menettelyn vuoksi, on oikeus saada maksamansa korvaus takaisin toimeksisaajalta.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_16">
+                    <num>16 §</num>
+                    <heading eId="sec_16__heading">Velkojan oikeus salassa pidettävien tietojen antamiseen</heading>
+                    <subsection eId="sec_16__subsec_1">
+                        <content>
+                            <p>Sen estämättä, mitä laissa säädetään tietojen salassapidosta, velkojalla on oikeus antaa perintätoimeksiannon hoitamista varten välttämättömät tiedot. Toimeksiannon hoitamista varten saatujen henkilötietojen suojasta on voimassa, mitä siitä yleisesti säädetään.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_17">
+                    <num>17 §</num>
+                    <heading eId="sec_17__heading">Rangaistussäännökset</heading>
+                    <subsection eId="sec_17__subsec_1">
+                        <content>
+                            <p>
+                                Joka tahallaan tai törkeästä huolimattomuudesta rikkoo 4 §:n 2 momentin 1 kohdan tai 11 §:n säännöksiä, on tuomittava, jollei teosta muualla laissa säädetä ankarampaa rangaistusta, 
+                                <i>perintärikkomuksesta</i>
+                                 sakkoon.
+                            </p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_17__subsec_2">
+                        <content>
+                            <p>
+                                Rangaistus 7 §:n 2 momentin rikkomisesta säädetään 
+                                <ref href="/akn/fi/act/statute-consolidated/1889/39-001#chp_30__sec_3">rikoslain 30 luvun 3 §:ssä</ref>.
+                            </p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_17__subsec_3">
+                        <content>
+                            <p>Sitä, joka rikkoo 13 §:n nojalla määrättyä uhkasakolla tehostettua kieltoa, ei voida tuomita rangaistukseen samasta teosta.</p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_17av20200574" finlex:originalVersion="@20200574" finlex:originalVersionLabel="9.7.2020/574">
+                    <num>17 a §</num>
+                    <heading eId="sec_17av20200574__headingv20200574">Seuraamusmaksu</heading>
+                    <subsection eId="sec_17av20200574__subsec_1v20200574">
+                        <content>
+                            <p>
+                                Tämän lain 4 §:n 3 momentin, 4 a–4 c, 5, 5 a ja 6 §:n, 7 §:n 2 momentin, 10 a–10 d §:n sekä 11 a §:n 2 momentin rikkomisen johdosta määrättävästä seuraamusmaksusta säädetään kuluttajansuojaviranomaisten eräistä toimivaltuuksista annetussa laissa 
+                                <ref href="/akn/fi/act/statute-consolidated/2020/566">(566/2020)</ref>.
+                            </p>
+                        </content>
+                    </subsection>
+                </section>
+                <section eId="sec_18" finlex:entryIntoForce="true" finlex:vsId="513/1999">
+                    <num>18 §</num>
+                    <heading eId="sec_18__heading">Voimaantulo</heading>
+                    <subsection eId="sec_18__subsec_1">
+                        <content>
+                            <p>Tämä laki tulee voimaan 1 päivänä syyskuuta 1999.</p>
+                        </content>
+                    </subsection>
+                    <subsection eId="sec_18__subsec_2">
+                        <content>
+                            <p>Tämän lain 5 ja 9 §:ää ei sovelleta, jos saatava on annettu toimeksisaajan perittäväksi ennen tämän lain voimaantuloa. Lain 15 §:ää ei sovelleta vahinkoihin, jotka aiheutuvat menettelystä ennen tämän lain voimaantuloa.</p>
+                        </content>
+                    </subsection>
+                </section>
+            </hcontainer>
+            <hcontainer finlex:outline="Esityöt ja allekirjoitukset" name="conclusions">
+                <hcontainer finlex:outline="Esityöt" name="preliminaryWork">
+                    <content>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/1996/199">HE 199/1996</ref>
+                        </p>
+                        <p>LaVM 30/1998</p>
+                        <p>
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+302/1998">EV 302/1998</a>
+                        </p>
+                    </content>
+                </hcontainer>
+            </hcontainer>
+            <hcontainer name="amendmentEntryIntoForceAndApplianceProvisions">
+                <heading>Muutossäädösten voimaantulo ja soveltaminen</heading>
+                <hcontainer eId="entryIntoForce_20010964" name="entryIntoForce">
+                    <heading>9.11.2001/964:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 1 päivänä tammikuuta 2002.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/2001/103">HE 103/2001</ref>, LaVM 19/2001, 
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+119/2001">EV 119/2001</a>
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_20011538" name="entryIntoForce">
+                    <heading>28.12.2001/1538:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 1 päivänä maaliskuuta 2002.</p>
+                        <p>Ennen lain voimaantuloa voidaan ryhtyä lain täytäntöönpanon edellyttämiin toimenpiteisiin.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/2001/105">HE 105/2001</ref>, LaVM 23/2001, 
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+191/2001">EV 191/2001</a>
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_20050028" name="entryIntoForce">
+                    <heading>21.1.2005/28:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 1 päivänä toukokuuta 2005.</p>
+                        <p>Lakia sovelletaan lain voimaantulon jälkeen velalliselta perittäviin perintäkuluihin, vaikka velallisen vastuu perintäkuluista on ennen lain voimaantuloa tehdyn sopimuksen mukaan tässä laissa säädettyä ankarampi.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/2004/21">HE 21/2004</ref>, LaVM 14/2004, 
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+247/2004">EV 247/2004</a>
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_20080568" name="entryIntoForce">
+                    <heading>29.8.2008/568:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 1 päivänä lokakuuta 2008.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/2008/32">HE 32/2008</ref>, TaVM 11/2008, 
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+67/2008">EV 67/2008</a>, Euroopan parlamentin ja neuvoston direktiivi  2005/29/EY (305L0029); EYVL N:o L 149, 11.6.2005, s. 22
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_20120681" name="entryIntoForce">
+                    <heading>30.11.2012/681:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 1 päivänä tammikuuta 2013.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/2012/108">HE 108/2012</ref>, TaVM 9/2012, 
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+98/2012">EV 98/2012</a>
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_20130031" name="entryIntoForce">
+                    <heading>18.1.2013/31:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 16 päivänä maaliskuuta 2013.</p>
+                        <p>Tämän lain 10 c ja 10 d §:ää sovelletaan tämän lain voimaantulon jälkeen suoritettaviin perintätoimiin. Jos perintä on aloitettu ennen tämän lain voimaantuloa, velallisen kokonaiskuluvastuuseen sovelletaan lisäksi tämän lain voimaan tullessa voimassa ollutta 10 c §:ää.</p>
+                        <p>Tämän lain 10 e §:ää ja 10 f §:n 2 momenttia sovelletaan saataviin, jotka erääntyvät tämän lain voimaantulon jälkeen.</p>
+                        <p>Tämän lain 11 a §:ää sovelletaan varoihin, jotka perinnässä kertyvät sen jälkeen, kun on kulunut yhdeksän kuukautta tämän lain voimaantulosta.</p>
+                        <p>Tämän lain 15 §:ää ei sovelleta vahinkoihin, jotka aiheutuvat menettelystä ennen tämän lain voimaantuloa.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/2012/57">HE 57/2012</ref>, LaVM 14/2012, 
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+126/2012">EV 126/2012</a>
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_20180412" name="entryIntoForce">
+                    <heading>1.6.2018/412:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 1 päivänä tammikuuta 2019.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/2017/206">HE 206/2017</ref>, TaVM 3/2018, 
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+26/2018">EV 26/2018</a>
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_20190598" name="entryIntoForce">
+                    <heading>26.4.2019/598:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 1 päivänä syyskuuta 2019.</p>
+                        <p>Tässä laissa tarkoitettujen kuluttajasaatavien perintään sovelletaan 10 c ja 10 d §:ää vain siltä osin kuin perintätoimet suoritetaan tämän lain voimaantulon jälkeen.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/2018/230">HE 230/2018</ref>, TaVM 39/2018, 
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+284/2018">EV 284/2018</a>
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_20200574" name="entryIntoForce">
+                    <heading>9.7.2020/574:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 15 päivänä heinäkuuta 2020.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/2019/54">HE 54/2019</ref>, 
+                            <ref href="/akn/fi/doc/government-proposal/2020/10">HE 10/2020</ref>, TaVM 13/2020, 
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+81/2020">EV 81/2020</a>
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_20201069" name="entryIntoForce">
+                    <heading>17.12.2020/1069:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 1 päivänä tammikuuta 2021 ja on voimassa 30 päivään kesäkuuta 2021.</p>
+                        <p>Tämän lain 3 b §:n 1 momentin 3 kohtaa sovellettaessa otetaan huomioon myös velalliselle saman saatavan perimiseksi ennen tämän lain voimaantuloa toimitettu maksuvaatimus.</p>
+                        <p>Tämän lain 3 d §:ssä tarkoitettuja kulukorvaukseen oikeuttavien perintätoimien enimmäismäärää laskettaessa ei oteta huomioon ennen tämän lain voimaantuloa tehtyjen kulukorvaukseen oikeuttavien perintätoimien määrää.</p>
+                        <p>Tämän lain 3 e §:ssä tarkoitettua enimmäiskulujen määrää laskettaessa ei oteta huomioon ennen tämän lain voimaantuloa tehtyjen perintätoimien kuluja.</p>
+                        <p>Jos tämän lain voimaantullessa voimassa olleessa 7 §:ssä tarkoitettu tratta on lähetetty velalliselle ennen tämän lain voimaantuloa, sovelletaan tämän lain voimaan tullessa voimassa olleita säännöksiä.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/2020/191">HE 191/2020</ref>, LaVM 12/2020, 
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+168/2020">EV 168/2020</a>
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_20210539" name="entryIntoForce">
+                    <heading>18.6.2021/539:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 1 päivänä heinäkuuta 2021 ja on voimassa 30 päivään huhtikuuta 2022. Lain 7 § on kuitenkin voimassa 30 päivään syyskuuta 2021.</p>
+                        <p>Tämän lain 3 b §:n 1 momentin 3 kohtaa sovellettaessa otetaan huomioon myös velalliselle saman saatavan perimiseksi ennen tämän lain voimaantuloa toimitettu maksuvaatimus.</p>
+                        <p>Tämän lain 3 d §:ssä tarkoitettuja kulukorvaukseen oikeuttavien perintätoimien enimmäismäärää laskettaessa ei oteta huomioon ennen 1 päivää tammikuuta 2021 tehtyjen kulukorvaukseen oikeuttavien perintätoimien määrää.</p>
+                        <p>Tämän lain 3 e §:ssä tarkoitettua enimmäiskulujen määrää laskettaessa ei oteta huomioon ennen 1 päivää tammikuuta 2021 tehtyjen perintätoimien kuluja.</p>
+                        <p>Jos tämän lain voimaantullessa voimassa olleessa 7 §:ssä tarkoitettu tratta on lähetetty velalliselle ennen tämän lain voimaantuloa, sovelletaan tämän lain voimaan tullessa voimassa olleita säännöksiä.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/2021/59">HE 59/2021</ref>, LaVM 8/2021, 
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+79/2021">EV 79/2021</a>
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_20210540" name="entryIntoForce">
+                    <heading>18.6.2021/540:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 1 päivänä lokakuuta 2021 ja on voimassa 30 päivään huhtikuuta 2022.</p>
+                        <p>Jos tämän lain voimaantullessa voimassa olleessa 7 §:ssä tarkoitettu tratta on lähetetty velalliselle ennen tämän lain voimaantuloa, sovelletaan tämän lain voimaan tullessa voimassa olleita säännöksiä.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/2021/59">HE 59/2021</ref>, LaVM 8/2021, 
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+79/2021">EV 79/2021</a>
+                        </p>
+                    </content>
+                </hcontainer>
+                <hcontainer eId="entryIntoForce_20220299" name="entryIntoForce">
+                    <heading>29.4.2022/299:</heading>
+                    <content>
+                        <p>Tämä laki tulee voimaan 1 päivänä toukokuuta 2022.</p>
+                        <p>Jos tämän lain voimaan tullessa voimassa olleessa 7 §:n 3 momentissa tarkoitettu maksumuistutus on annettu tai lähetetty velalliselle ennen tämän lain voimaantuloa, sovelletaan tämän lain voimaan tullessa voimassa olleita säännöksiä.</p>
+                        <p>Jos tämän lain voimaan tullessa voimassa olleessa 7 §:ssä tarkoitettu tratta on lähetetty velalliselle ennen tämän lain voimaantuloa, sovelletaan tämän lain voimaan tullessa voimassa olleita säännöksiä. Ennen tämän lain voimaantuloa lähetetyn tratan saa kuitenkin julkaista tai ilmoittaa merkittäväksi luottotietorekisteriin vasta 21 päivän kuluttua tratan lähettämisestä.</p>
+                        <p>Tämän lain 10 e §:n 1 momentin 3 kohtaa sovellettaessa otetaan huomioon myös velalliselle saman saatavan perimiseksi ennen tämän lain voimaantuloa toimitettu maksuvaatimus. </p>
+                        <p>Jos tämän lain 10 f §:n 1 momentissa tarkoitettu uusi maksumuistutus tai maksuvaatimus on lähetetty velalliselle ennen tämän lain voimaantuloa, saa maksumuistutuksesta tai maksuvaatimuksesta vaatia perintäkuluja velalliselta vain, jos edellisen maksumuistutuksen tai maksuvaatimuksen lähettämisestä on kulunut vähintään seitsemän päivää.</p>
+                        <p>Tämän lain 10 g §:ssä tarkoitettuja kulukorvaukseen oikeuttavien perintätoimien enimmäismäärää laskettaessa ei oteta huomioon ennen 1 päivää tammikuuta 2021 tehtyjen kulukorvaukseen oikeuttavien perintätoimien määrää. </p>
+                        <p>Tämän lain 10 h §:ssä tarkoitettua enimmäiskulujen määrää laskettaessa ei oteta huomioon ennen 1 päivää tammikuuta 2021 tehtyjen perintätoimien kuluja. </p>
+                        <p>Jos suoraan ulosottokelpoista saatavaa on peritty ennen tämän lain voimaantuloa, syntyneet perintäkulut ovat suoraan ulosottokelpoisia tämän lain voimaan tullessa voimassa olleiden säännösten mukaisesti.</p>
+                        <p>
+                            <ref href="/akn/fi/doc/government-proposal/2021/241">HE 241/2021</ref>, LaVM 2/2022, 
+                            <a href="https://www.eduskunta.fi/valtiopaivaasiakirjat/EV+32/2022">EV 32/2022</a>
+                        </p>
+                    </content>
+                </hcontainer>
+            </hcontainer>
+        </body>
+    </act>
+</akomaNtoso>

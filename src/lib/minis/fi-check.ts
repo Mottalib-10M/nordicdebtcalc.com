@@ -3,7 +3,7 @@ import { T, EX, money, unite, exemple, num } from './_kit';
 import type { MiniSpec } from '../mini-types';
 const eur = money('fi');
 export default (l: string): MiniSpec => ({
-  title: T(l, 'Kuinka kauan veloista irti pääseminen kestää?', 'How long until the debts are cleared?'),
+  title: T(l, 'Kuinka kauan velkojen maksaminen kestää?', 'How long until the debts are cleared?'),
   cta: '',
   exemple: (v) => exemple(l, T(l, `, nettopalkka ${eur(v.netto, l)}, velat ${eur(v.velat, l)}`, `, net pay ${eur(v.netto, l)}, debts ${eur(v.velat, l)}`)),
   inputs: [
@@ -16,10 +16,10 @@ export default (l: string): MiniSpec => ({
     const pitka = r.kuukaudet === 0 || r.kuukaudet > FI.velkajarjestely.vuodet * 12;
     return {
       verdict: true,
-      head: [T(l, 'Aika, jos velat perittäisiin palkasta ulosotossa', 'Time if the debts were collected from pay by enforcement'), r.kuukaudet ? T(l, `${num(Math.ceil(r.kuukaudet / 12), l)} vuotta`, `${num(Math.ceil(r.kuukaudet / 12), l)} years`) : T(l, 'Ei onnistu: palkka jää suojaosuuden alle', 'Not possible: pay is under the protected portion')],
+      head: [T(l, 'Aika, jos velat perittäisiin palkasta ulosotossa', 'Time if the debts were collected from pay by enforcement'), r.kuukaudet ? T(l, `${num(Math.ceil(r.kuukaudet / 12), l)} ${Math.ceil(r.kuukaudet / 12) === 1 ? 'vuosi' : 'vuotta'}`, `${num(Math.ceil(r.kuukaudet / 12), l)} years`) : T(l, 'Ei onnistu: palkka jää suojaosuuden alle', 'Not possible: pay is under the protected portion')],
       rows: [
         [T(l, 'Palkasta ulosmitattaisiin kuukaudessa', 'Garnished from pay each month'), eur(r.maara, l, 2)],
-        [T(l, 'Voisiko velkajärjestely tulla kyseeseen?', 'Could debt adjustment apply?'), pitka ? T(l, 'Mahdollisesti: velat kestävät yli kolme vuotta', 'Possibly: the debts outlast three years') : T(l, 'Tuskin: velat hoituvat kolmessa vuodessa', 'Unlikely: the debts clear within three years')],
+        [T(l, 'Voisiko velkajärjestely tulla kyseeseen?', 'Could debt adjustment apply?'), pitka ? T(l, 'Mahdollisesti: maksu kestäisi yli kolme vuotta', 'Possibly: the debts outlast three years') : T(l, 'Tuskin: velat hoituvat kolmessa vuodessa', 'Unlikely: the debts clear within three years')],
       ],
       note: T(l, 'Korkoja ja vapaakuukausia ei ole laskettu mukaan. Käräjäoikeus ratkaisee, oletko maksukyvytön.', 'Interest and payment-free months are not included. The district court decides whether you are insolvent.'),
       sources: T(l, 'Ulosottokaari 4 luku 48–49 §; laki yksityishenkilön velkajärjestelystä 9 ja 30 §.', 'Enforcement Code ch. 4 ss. 48–49; Act on the Adjustment of the Debts of a Private Individual ss. 9 and 30.'),
