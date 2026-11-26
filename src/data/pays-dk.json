@@ -1,1 +1,53 @@
-{ "_lisezmoi": "Paramètres légaux du pays (à remplir par la page du pays).", "retrieved_at": "2026-11-26", "sources": {} }
+{
+ "_lisezmoi": "Danmark : paramètres légaux 2026 (RECETTE §4, §17.4). Chaque valeur porte sa source (clé de « sources ») et a été lue sur retsinformation.dk (XML), nationalbanken.dk ou borger.dk à « retrieved_at ». 2027 : bekendtgørelse des rådighedsbeløb 2027 non trouvée, rien d'affiché.",
+ "retrieved_at": "2026-11-26",
+ "raadighed": {
+  "ar": 2026,
+  "enlig": 7900,
+  "aegtefaelleTillaeg": 5500,
+  "barn": [
+   { "til": 1, "belob": 2160 },
+   { "til": 6, "belob": 2770 },
+   { "til": 17, "belob": 3970 }
+  ],
+  "transportGraense": 970,
+  "src": "gaeldssaneringsbek2026"
+ },
+ "gaeldssanering": { "planAr": 3, "maksStudieAr": 6, "afgift": 0, "src": "konkursloven" },
+ "rki": { "ar": 5, "privatGraense": 1000, "offentligGraense": 7500, "offentligVarselUger": 4, "src": "databeskyttelsesloven" },
+ "rykker": { "gebyr": 100, "maksAntal": 3, "mellemrumDage": 10, "inkassogebyr": 100, "src": "renteloven" },
+ "inkasso": {
+  "fraDato": "2024-07-01",
+  "trin": [
+   { "til": 1000, "fremmed": 500, "egen": 350 },
+   { "til": 2500, "fremmed": 850, "egen": 600 },
+   { "til": 5000, "fremmed": 1200, "egen": 800 },
+   { "til": 10000, "fremmed": 1550, "egen": 1000 },
+   { "til": 25000, "fremmed": 2050, "egen": 1400 },
+   { "til": 50000, "fremmed": 2700, "egen": 1700 },
+   { "til": 100000, "fremmed": 3450, "egen": 2250 },
+   { "til": 250000, "fremmed": 4650, "egen": 3050 },
+   { "til": 500000, "fremmed": 7700, "egen": 5100 }
+  ],
+  "overFremmed": 0.01,
+  "overEgen": 0.0067,
+  "src": "inkassobek"
+ },
+ "morarente": { "tillaeg": 0.08, "udlaansrente": [{ "fra": "2026-01-01", "rente": 0.0175 }, { "fra": "2026-07-01", "rente": 0.02 }], "pakravDage": 30, "src": "renteloven" },
+ "retsafgift": { "betalingspaakrav": 750, "udlaeg": 750, "auktion": 1500, "hammerslag": 1500, "src": "retsafgiftsloven" },
+ "udlaeg": { "redskaber": 3000, "lonDage": 7, "afdragManeder": 10, "bortfaldAr": 1, "src": "retsplejeloven" },
+ "foraeldelse": { "almindeligAr": 3, "erkendtAr": 10, "src": "foraeldelsesloven" },
+ "sources": {
+  "konkursloven": { "url": "https://www.retsinformation.dk/eli/lta/2024/1162", "label": { "da": "Konkursloven, §§ 197, 199, 216 og 229 (retsinformation.dk)", "en": "Danish Bankruptcy Act (konkursloven), ss. 197, 199, 216 and 229 (retsinformation.dk)" }, "statut": "lu" },
+  "gaeldssaneringsbek": { "url": "https://www.retsinformation.dk/eli/lta/2022/1133", "label": { "da": "Bekendtgørelse nr. 1133 af 6. juli 2022 om gældssanering, §§ 3–6 og 11 (retsinformation.dk)", "en": "Danish Executive Order 1133/2022 on debt relief, ss. 3–6 and 11 (retsinformation.dk)" }, "statut": "lu" },
+  "gaeldssaneringsbek2026": { "url": "https://www.retsinformation.dk/eli/lta/2025/1431", "label": { "da": "Bekendtgørelse nr. 1431 af 2025: rådighedsbeløb fra 1. januar 2026 (retsinformation.dk)", "en": "Danish Executive Order 1431/2025: disposable amounts from 1 January 2026 (retsinformation.dk)" }, "statut": "lu" },
+  "borgerGaeldssanering": { "url": "https://www.borger.dk/oekonomi-skat-su/gaeld/gaeldssanering", "label": { "da": "borger.dk – Gældssanering", "en": "borger.dk – debt relief (official Danish citizen portal)" }, "statut": "lu" },
+  "databeskyttelsesloven": { "url": "https://www.retsinformation.dk/eli/lta/2024/289", "label": { "da": "Databeskyttelsesloven, §§ 16, 17, 20 og 21 (retsinformation.dk)", "en": "Danish Data Protection Act, ss. 16, 17, 20 and 21 (retsinformation.dk)" }, "statut": "lu" },
+  "renteloven": { "url": "https://www.retsinformation.dk/eli/lta/2014/459", "label": { "da": "Renteloven, §§ 3, 5, 9 a og 9 b (retsinformation.dk)", "en": "Danish Interest Act (renteloven), ss. 3, 5, 9 a and 9 b (retsinformation.dk)" }, "statut": "lu" },
+  "inkassobek": { "url": "https://www.retsinformation.dk/eli/lta/2024/719", "label": { "da": "Bekendtgørelse nr. 719 af 2024 om udenretlige inddrivelsesomkostninger, bilag 1 og 2 (retsinformation.dk)", "en": "Danish Executive Order 719/2024 on out-of-court collection costs, annexes 1 and 2 (retsinformation.dk)" }, "statut": "lu" },
+  "nationalbanken": { "url": "https://www.nationalbanken.dk/da/vores-arbejde/stabile-priser-pengepolitik-og-dansk-oekonomi/officielle-rentesatser", "label": { "da": "Danmarks Nationalbank – officielle rentesatser (udlånsrenten)", "en": "Danmarks Nationalbank – official interest rates (lending rate)" }, "statut": "lu" },
+  "retsafgiftsloven": { "url": "https://www.retsinformation.dk/eli/lta/2021/425", "label": { "da": "Retsafgiftsloven, §§ 12, 13, 16 og 17 (retsinformation.dk)", "en": "Danish Court Fees Act (retsafgiftsloven), ss. 12, 13, 16 and 17 (retsinformation.dk)" }, "statut": "lu" },
+  "retsplejeloven": { "url": "https://www.retsinformation.dk/eli/lta/2025/1298", "label": { "da": "Retsplejeloven, §§ 493, 494, 507, 509, 511, 525 og 526 (retsinformation.dk)", "en": "Danish Administration of Justice Act (retsplejeloven), ss. 493, 494, 507, 509, 511, 525 and 526 (retsinformation.dk)" }, "statut": "lu" },
+  "foraeldelsesloven": { "url": "https://www.retsinformation.dk/eli/lta/2015/1238", "label": { "da": "Forældelsesloven, §§ 3, 5 og 6 (retsinformation.dk)", "en": "Danish Limitation Act (forældelsesloven), ss. 3, 5 and 6 (retsinformation.dk)" }, "statut": "lu" }
+ }
+}

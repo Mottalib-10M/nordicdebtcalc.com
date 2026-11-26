@@ -15,7 +15,7 @@ export const LANGUES_ACTIVES: Locale[] = LOCALES.filter((l) => l === 'en' || PAG
 const actives = (paths: RouteDef<Locale>['paths']) => Object.fromEntries(Object.entries(paths).filter(([l]) => LANGUES_ACTIVES.includes(l as Locale))) as RouteDef<Locale>['paths'];
 const R = (id: string, en: string, sv: string, nb: string, da: string, fi: string, noindex = false): RouteDef<Locale> => ({ id, paths: actives({ en: `/en/${en}/`, sv: `/sv/${sv}/`, nb: `/nb/${nb}/`, da: `/da/${da}/`, fi: `/fi/${fi}/` }), ...(noindex ? { noindex } : {}) });
 export const SERVICE: RouteDef<Locale>[] = [
-  R('about', 'about', 'om-oss', 'om-oss', 'om-os', 'tietoa'),
+  R('about', 'about', 'om-oss', 'om-oss', 'kontakt-om-os', 'tietoa'),
   R('method', 'method', 'om-oss-metod', 'metode', 'metode', 'laskentatapa'),
   R('terms', 'legal-notice', 'villkor', 'vilkar', 'vilkaar', 'kayttoehdot', true),
   R('privacy', 'privacy', 'integritetspolicy', 'personvern', 'privatliv', 'tietosuoja', true),

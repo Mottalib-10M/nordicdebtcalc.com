@@ -21,7 +21,7 @@
 - **Résultats après la Norvège** : build 50 pages ; vitest 135/135 ; `npm run check:statique` code 0.
 - `scripts/sources-primaires.txt` créé : `lovdata.no` déclaré source primaire (check-seo ne le connaissait pas ; c'est le mécanisme
   prévu par `sources_officielles.py`, le contrôle n'est pas modifié).
-- **Reste** : Danemark (da + en), Finlande (fi + en), puis comparaison des 4 pays sur `/en/` (l'accueil anglais dit encore que la
+- **Reste (à ce stade)** : Danemark (da + en), Finlande (fi + en), puis comparaison des 4 pays sur `/en/` (l'accueil anglais dit encore que la
   Norvège n'est pas couverte tant que cette étape n'est pas faite). Un agent neuf reprend avec `reports/BRIEF-PAYS.md` et imite `src/content/no/`.
 
 ### Norvège — paramètres (tous lus sur lovdata.no le 2026-11-26)
@@ -47,6 +47,42 @@ Non lu, donc non affiché (Norvège) : taux de TVA (le salær « majoré de la T
 2026 (l'outil n'applique que le taux du jour) ; durée maximale d'un utleggstrekk ; gratuité de la demande de gjeldsordning ; rettsgebyr 2027
 (proposé, pas adopté) ; date d'entrée en vigueur de la nouvelle inkassolov (« Kongen bestemmer » : dit tel quel). Affirmé sans relecture
 ce soir (connaissance générale, à relire) : Datatilsynet autorité de contrôle de la kredittopplysningsloven ; insaisissabilité de l'innbo ordinaire.
+
+## Reprise du 2026-11-26 (soir) — Danemark construit
+
+- **Danemark, da + en** : 4 pages × 2 langues (gældssanering, RKI, inkasso, fogedretten), accueil `/da/` (mini `dk-check`), pages de
+  service da activées. Moteur `src/lib/engine/dk.ts` + `dk.test.ts` (7 tests), `src/data/pays-dk.json`, 5 minis `dk-*.ts`.
+- **Résultats après le Danemark** : build 64 pages ; vitest 150/150 ; `npm run check:statique` code 0.
+- Changements hors pays : `ServicePage.astro` liste, sur une page méthode locale, les sources du pays de la langue seulement (les 4 pays
+  restent sur `/en/method/`) — sinon check-unique jugeait `/da/metode/` trop proche de `/en/method/` ; slug da de « about » =
+  `kontakt-om-os` (check-simulateurs ne connaît pas `om-os`) ; `retsinformation.dk` et `nationalbanken.dk` ajoutés à `scripts/sources-primaires.txt`.
+- **Reste** : Finlande (fi + en), puis comparaison des 4 pays sur `/en/`.
+
+### Danemark — paramètres (lus le 2026-11-26)
+
+| Paramètre | Valeur | Source |
+|---|---|---|
+| Rådighedsbeløb gældssanering 2026 | 7 900 kr ; + 5 500 (ægtefælle/samlever) ; enfants 2 160 / 2 770 / 3 970 ; transport au-delà de 970 kr | BEK 1431/2025 (montants) lue avec BEK 1133/2022 §§ 3–6, 11 (à quoi ils s'appliquent) — retsinformation XML |
+| Gældssanering | insolvable + amélioration durable ; 3 ans ; plus long pour garder le logement ; ≤ 6 ans si dette d'études ; gages exclus ; révocation § 229 ; demande gratuite | konkursloven §§ 197, 199, 205, 216 stk. 4, 229 ; borger.dk |
+| RKI | privé : > 1 000 kr au même créancier + reconnaissance écrite ou action ; public : > 7 500 kr, préavis 4 semaines ; 5 ans ; gældssanering jamais transmise | databeskyttelsesloven §§ 16, 17, 20 stk. 3, 21 stk. 3 (LBK 289/2024) |
+| Rykkergebyr / inkassogebyr | 100 kr × 3 au plus, 10 jours d'écart ; 100 kr | renteloven § 9 b (LBK 459/2014) |
+| Inkassoomkostninger | bilag 1 (hors moms) 500 … 7 700 + 1 % ; bilag 2 (moms comprise) 350 … 5 100 + 0,67 % ; créances nées depuis le 1.7.2024 | BEK 719/2024 |
+| Morarente | udlånsrente + 8 points : 9,75 % au 1.1.2026 (1,75 %), **10,00 %** au 1.7.2026 (2,00 %) ; intérêt dès l'échéance ou 30 jours après la demande | renteloven §§ 3, 5 ; flux XML officiel de la Nationalbank (udlånsrente : 1,75 % depuis le 6.6.2025, 2,00 % le 12.6.2026, 2,25 % le 11.9.2026) |
+| Retsafgift | betalingspåkrav 750 ; udlæg 750 ; auktion 1 500 + 1 500 | retsafgiftsloven (lov 425/2021) §§ 12, 13, 16, 17 ; la loi 1793/2023 n'a modifié que le § 8 (lu) |
+| Udlæg | foyer modeste protégé ; outils ≤ 3 000 kr ; salaire après 7 jours ; plan ≤ 10 mois ; udlæg sur meubles caduc après 1 an ; comparution, police | retsplejeloven (LBK 1298/2025) §§ 493, 494, 507, 509, 511, 525, 526 |
+| Forældelse | 3 ans ; 10 ans si reconnaissance écrite / jugement ; prêt 10 ans | forældelsesloven §§ 3, 5, 6 — **lu par l'agent de recherche du matin, pas relu ce soir** |
+
+À relire (Danemark) : les métadonnées de retsinformation donnent une date de fin à deux versions consolidées que j'ai lues — renteloven
+LBK 459/2014 (fin 18.11.2025) et databeskyttelsesloven LBK 289/2024 (fin 22.3.2025). Une version consolidée plus récente existe donc ;
+je n'ai pas pu la trouver sans moteur de recherche. Les montants affichés (100 kr, 1 000 kr, 7 500 kr, 5 ans, 8 points) viennent de ces
+versions : à confirmer sur la version en vigueur. Les pages lient les versions lues.
+
+Non lu, donc non affiché (Danemark) : vilkår de Datatilsynet (effacement RKI après paiement : la page dit qu'on n'a pas pu le lire) ;
+barème de lønindeholdelse (dettes publiques) ; inkassoloven (påkravsskrivelse de 10 jours) ; délai et plafond du betalingspåkrav
+(la page dit « le délai indiqué dans le påkrav ») ; kompensationsbeløb B2B ; rådighedsbeløb 2027 (bekendtgørelse non trouvée) ; morarente
+au 1.1.2027 (dépendra de l'udlånsrente du 1.1 ; 2,25 % aujourd'hui, non projeté). Affirmé sans relecture (connaissance générale) : le
+créancier avance la retsafgift et la réclame au débiteur ; le fogedret peut allouer des dépens ; betalingspåkrav non contesté = titre
+pour udlæg, contestation = procès ordinaire ; recouvrement public par lønindeholdelse.
 
 ## Non construit (état du premier passage, voir la reprise ci-dessus)
 

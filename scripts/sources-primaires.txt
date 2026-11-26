@@ -1,3 +1,9 @@
 
 # Lovdata : base officielle des lois et forskrifter norvégiens (fondation créée par le ministère de la Justice et la faculté de droit d'Oslo), texte consolidé qui fait foi pour les satser et gebyrer.
 lovdata.no
+
+# Retsinformation : base officielle de l'État danois (ministère de la Justice) pour les lois et bekendtgørelser en vigueur.
+retsinformation.dk
+
+# Danmarks Nationalbank : fixe l'udlånsrente qui sert de taux de référence à la morarente (renteloven § 5).
+nationalbanken.dk
