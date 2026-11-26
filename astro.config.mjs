@@ -14,7 +14,7 @@ export default defineConfig({
          pages d'iframe, hors sitemap pour la meme raison. */
       return p !== '/' && !NOINDEX_PATHS.includes(p) && !p.startsWith('/embed/'); },
     serialize(item) {
-      item.lastmod = new Date(LAST_UPDATED);
+      item.lastmod = new Date(LAST_UPDATED).toISOString();
       const p = new URL(item.url).pathname;
       const pair = ROUTES.find((r) => LOCALES.some((l) => r.paths[l] === p));
       // Site multi-pays : seulement les langues où la page existe (contournement local, la trame suppose des pages miroirs).

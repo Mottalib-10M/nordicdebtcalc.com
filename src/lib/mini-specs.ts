@@ -14,3 +14,4 @@ export function getSpec(kind: string, lang: string): MiniSpec {
   if (!f) throw new Error(`Mini-outil inconnu : ${kind} (créer src/lib/minis/${kind}.ts)`);
   return f(lang);
 }
+export const KINDS = () => Object.keys(MINIS);
