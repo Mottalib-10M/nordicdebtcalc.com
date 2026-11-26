@@ -18,7 +18,9 @@ const H = helpers(lang, home.pays);
 const path = route('home', lang);
 const resume = x.resume(H).replace(/<[^>]+>/g, '');
 const faqs = x.faqs(H).map((f) => ({ ...f, q: f.q.replace(/<[^>]+>/g, ''), a: f.a.replace(/<[^>]+>/g, '') }));
-const sources = home.sources.map((k) => ({ name: PP[home.pays].sources[k].label[lang] ?? PP[home.pays].sources[k].label.en, url: PP[home.pays].sources[k].url }));
+// Clé « pays:clé » : source d'un autre pays (accueil anglais, quatre pays).
+const source = (k: string) => { const [a, c] = k.includes(':') ? k.split(':') : [home.pays, k]; return PP[a as keyof typeof PP].sources[c]; };
+const sources = home.sources.map((k) => ({ name: source(k).label[lang] ?? source(k).label.en, url: source(k).url }));
 const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];
 const cats = [...navCategories(lang), ...navDirect(lang).map((l) => ({ label: l.label, sub: '', links: [l] }))];
 const intro = (typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[^>]+>/g, '');
