@@ -121,7 +121,7 @@ au 1.1.2027 (dépendra de l'udlånsrente du 1.1 ; 2,25 % aujourd'hui, non projet
 créancier avance la retsafgift et la réclame au débiteur ; le fogedret peut allouer des dépens ; betalingspåkrav non contesté = titre
 pour udlæg, contestation = procès ordinaire ; recouvrement public par lønindeholdelse.
 
-## Non construit (état du premier passage, voir la reprise ci-dessus)
+## Historique — « non construit » après la Suède (périmé : tout ce bloc est fait depuis, voir le haut du rapport)
 
 - **Norvège (nb), Danemark (da), Finlande (fi)** : aucune page. Ces langues sont désactivées automatiquement par
   `LANGUES_ACTIVES` dans `src/i18n/routes.ts` : ni accueil, ni pages de service, ni hreflang, ni sélecteur de
@@ -138,7 +138,7 @@ pour udlæg, contestation = procès ordinaire ; recouvrement public par løninde
 - La ligne du registre `_trame/icones-drapeau.txt` reste `nordicdebtcalc.com se ND`, telle que new-site.py l'a
   écrite. Elle devrait passer à `propre`, mais le brief n'autorise pas cette écriture.
 
-## Paramètres sourcés (lus sur la source officielle)
+## Suède — paramètres sourcés (lus sur la source officielle)
 
 | Paramètre | Valeur | Source |
 |---|---|---|
