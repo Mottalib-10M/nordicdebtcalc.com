@@ -13,7 +13,42 @@
   `_trame/icones-propres/nordicdebtcalc.com.svg`. Les anciens fichiers sont gardés dans `reports/icone-avant/`.
 - **Résultats** : build 32 pages, sans erreur ; vitest 115/115 ; `npm run check:statique` sort en code 0.
 
-## Non construit
+## Reprise du 2026-11-26 (soir) — Norvège construite
+
+- **Norvège, nb + en** : 6 pages × 2 langues (namsmannen, gjeldsordning, inkasso, inkassoselskap, betalingsanmerkning, tvangssalg),
+  accueil `/nb/` (mini `no-check`), pages de service nb activées (phrase « aucun cookie » ajoutée dans privacy nb, da, fi).
+  Moteur `src/lib/engine/no.ts` + `no.test.ts` (8 tests), paramètres `src/data/pays-no.json`, 7 minis `src/lib/minis/no-*.ts`.
+- **Résultats après la Norvège** : build 50 pages ; vitest 135/135 ; `npm run check:statique` code 0.
+- `scripts/sources-primaires.txt` créé : `lovdata.no` déclaré source primaire (check-seo ne le connaissait pas ; c'est le mécanisme
+  prévu par `sources_officielles.py`, le contrôle n'est pas modifié).
+- **Reste** : Danemark (da + en), Finlande (fi + en), puis comparaison des 4 pays sur `/en/` (l'accueil anglais dit encore que la
+  Norvège n'est pas couverte tant que cette étape n'est pas faite). Un agent neuf reprend avec `reports/BRIEF-PAYS.md` et imite `src/content/no/`.
+
+### Norvège — paramètres (tous lus sur lovdata.no le 2026-11-26)
+
+| Paramètre | Valeur | Source |
+|---|---|---|
+| Livsopphold (depuis le 1.7.2026) | enslig 11 388 ; gift/samboende 9 644 ; forsørger ektefelle 19 288 ; enfants 3 645 / 4 835 / 6 102 / 7 020 kr ; logement en plus ; satser fravikelige | forskrift 2014-06-13-724 §§ 2–4 (mod. FOR-2026-06-24-1259) |
+| Utleggstrekk | part au-delà du nécessaire ; ordre des créances ; délai de réponse ≥ 3 semaines ; namsfogden du domicile | dekningsloven §§ 2-7, 2-8 ; tvangsfullbyrdelsesloven §§ 7-3, 7-6 |
+| Rettsgebyr 2026 | R = 1 345 kr ; utlegg 0,69 R ; tvangssalg løsøre 1,25 + 2,2 R ; bien immobilier (ch. 11) **1,1 + 6,3 R** | rettsgebyrloven §§ 1 (note), 14 |
+| Gjeldsordning | 5 ans ; tvungen ≤ 10 ans (> 8 exceptionnel) ; standstill 4 mois ; nouvelle demande : 5 ans ; amendes et pensions payées en entier | gjeldsordningsloven §§ 1-3, 1-4, 3-4, 3-5, 4-2, 4-3, 4-8, 4-12, 5-2 |
+| Inkasso | sats 750 kr ; purring/inkassovarsel 1/20 (38 kr arrondi) ; betalingsoppfordring 3/20 (113 kr) ; salær lett 0,25–7,2, tungt double après 28 jours ; + 1,5 sats si plan > 4 échéances ; ×1,5 hors consommateur | inkassoforskriften §§ 1-1 à 1-3, 2-1 à 2-4 |
+| Délais d'inkasso | inkassovarsel et betalingsoppfordring ≥ 14 jours ; pas de frais si objections raisonnables | inkassoloven §§ 8–11, 17 |
+| Forsinkelsesrente | 12,25 % depuis le 1.7.2026 ; standardkompensasjon 430 kr (B2B) | forsinkelsesrenteloven §§ 3, 3 a (notes de lovdata : forskrift 25.6.2026 nr. 1372) |
+| Betalingsanmerkning | 4 ans ; plus utilisée dès le règlement ; + 4 ans si nouveaux rettslige skritt ; 1 mois après stevning ; préavis 14 jours | kredittopplysningsloven §§ 10, 11, 20–22, 24 |
+| Tvangssalg | varsel 2 semaines ; 1 mois pour répondre ; oppgjør 3 mois ; bud ≥ 6 semaines ; objections 2 semaines ; anke 1 mois ; frais prélevés d'abord | tvangsfullbyrdelsesloven §§ 4-18, 11-3, 11-7, 11-12, 11-26, 11-27, 11-29, 11-34, 11-36 |
+
+Écarts avec le plan : (1) le plan donnait 1,25 R + 2,2 R pour le tvangssalg ; c'est le tarif du løsøre (ch. 8). Pour un logement (ch. 11)
+la loi dit 1,1 R + 6,3 R : la page affiche les deux. (2) Le tvangssalg d'un bien immobilier se demande au tingrett, pas au namsfogd.
+(3) « Namsfogden » remplace « namsmannen » dans les lois depuis le 1.7.2026 (LOV-2026-06-19-45) : les pages gardent le mot-clé
+« namsmannen » en titre et expliquent le changement.
+
+Non lu, donc non affiché (Norvège) : taux de TVA (le salær « majoré de la TVA » est dit sans chiffre) ; forsinkelsesrente du 1er semestre
+2026 (l'outil n'applique que le taux du jour) ; durée maximale d'un utleggstrekk ; gratuité de la demande de gjeldsordning ; rettsgebyr 2027
+(proposé, pas adopté) ; date d'entrée en vigueur de la nouvelle inkassolov (« Kongen bestemmer » : dit tel quel). Affirmé sans relecture
+ce soir (connaissance générale, à relire) : Datatilsynet autorité de contrôle de la kredittopplysningsloven ; insaisissabilité de l'innbo ordinaire.
+
+## Non construit (état du premier passage, voir la reprise ci-dessus)
 
 - **Norvège (nb), Danemark (da), Finlande (fi)** : aucune page. Ces langues sont désactivées automatiquement par
   `LANGUES_ACTIVES` dans `src/i18n/routes.ts` : ni accueil, ni pages de service, ni hreflang, ni sélecteur de
