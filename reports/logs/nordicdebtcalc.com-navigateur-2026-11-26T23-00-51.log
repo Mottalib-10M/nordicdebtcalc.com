@@ -1,0 +1,37 @@
+
+> nordicdebtcalc.com@0.1.0 check:navigateur
+> $HOME/Documents/GitHub/_trame/avec-verrou-playwright.sh sh -c 'node scripts/check-layout.mjs . && node scripts/check-url-propre.mjs . && node scripts/check-premier-ecran.mjs . && node scripts/check-nombres.mjs . && node scripts/check-contraste.mjs . && node scripts/check-saisie.mjs .'
+
+check-layout: 61 pages × 4 largeurs, 0 défaut(s)
+check-url-propre: 61 page(s) du sitemap, 31 défaut(s)
+  /en/sweden/payment-remark/ — ne charge pas
+  /en/sweden/promissory-note/ — ne charge pas
+  /en/sweden/wage-garnishment/ — ne charge pas
+  /fi/ — ne charge pas
+  /fi/laskentatapa/ — ne charge pas
+  /fi/maksuhairiomerkinta/ — ne charge pas
+  /fi/perintatoimisto/ — ne charge pas
+  /fi/tietoa/ — ne charge pas
+  /fi/ulosotto/ — ne charge pas
+  /fi/velkajarjestely/ — ne charge pas
+  /fi/velkaneuvonta/ — ne charge pas
+  /nb/ — ne charge pas
+  /nb/betalingsanmerkning/ — ne charge pas
+  /nb/gjeldsordning/ — ne charge pas
+  /nb/inkasso/ — ne charge pas
+  /nb/inkassoselskap/ — ne charge pas
+  /nb/metode/ — ne charge pas
+  /nb/namsmannen/ — ne charge pas
+  /nb/om-oss/ — ne charge pas
+  /nb/tvangssalg/ — ne charge pas
+  /sv/ — ne charge pas
+  /sv/betalningsanmarkning/ — ne charge pas
+  /sv/betalningsforelaggande/ — ne charge pas
+  /sv/inkasso/ — ne charge pas
+  /sv/inkassobolag/ — ne charge pas
+  /sv/inkassokrav/ — ne charge pas
+  /sv/loneutmatning/ — ne charge pas
+  /sv/om-oss-metod/ — ne charge pas
+  /sv/om-oss/ — ne charge pas
+  /sv/skuldebrev/ — ne charge pas
+  /sv/skuldsanering/ — ne charge pas
