@@ -11,7 +11,7 @@ export default (l: string): MiniSpec => ({
     { id: 'netto', label: T(l, 'Nettolön per månad', 'Net pay per month'), def: EX.se.netPay, unit: unite('se'), max: 1000000, remember: 'ndc-se-netto' },
     { id: 'boende', label: T(l, 'Hyra eller boendekostnad per månad', 'Rent or housing cost per month'), def: EX.se.housing, unit: unite('se'), max: 200000 },
     { id: 'barn', label: T(l, 'Barn som bor hos dig', 'Children living with you'), def: EX.se.children, max: 10, avance: true, decisif: true },
-    { id: 'alder', label: T(l, 'Barnens ålder (år)', 'Children’s age (years)'), def: EX.se.childAge, max: 25, avance: true, decisif: true, showIf: (v) => v.barn > 0 },
+    { id: 'alder', label: T(l, 'Barnens ålder (år)', 'Children’s age (years)'), def: EX.se.childAge, max: 25, avance: true, decisif: true },
     { id: 'vuxna', label: T(l, 'Bor du med make, maka eller sambo?', 'Do you live with a spouse or partner?'), def: 2, options: [{ value: '2', label: T(l, 'Nej, ensam', 'No, alone') }, { value: '1', label: T(l, 'Ja', 'Yes') }], avance: true, decisif: true },
     { id: 'andel', label: T(l, 'Din andel av hushållets inkomst (%)', 'Your share of household income (%)'), def: 50, max: 100, avance: true, showIf: (v) => v.vuxna === 1 },
   ],

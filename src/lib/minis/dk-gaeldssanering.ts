@@ -15,7 +15,7 @@ export default (l: string): MiniSpec => ({
     { id: 'par', label: T(l, 'Ægtefælle eller samlever?', 'Spouse or cohabiting partner?'), def: 1, options: [{ value: '1', label: T(l, 'Nej', 'No') }, { value: '2', label: T(l, 'Ja', 'Yes') }] },
     { id: 'partner', label: T(l, 'Partnerens nettoindkomst pr. måned', 'Partner’s net income per month'), def: 0, unit: unite('dk'), max: 1000000, showIf: (v) => v.par === 2 },
     { id: 'barn', label: T(l, 'Hjemmeboende børn', 'Children living with you'), def: EX.dk.children, max: 10, avance: true, decisif: true },
-    { id: 'alder', label: T(l, 'Børnenes alder', 'Age of the children'), def: EX.dk.childAge, max: 17, avance: true, decisif: true, showIf: (v) => v.barn > 0 },
+    { id: 'alder', label: T(l, 'Børnenes alder', 'Age of the children'), def: EX.dk.childAge, max: 17, avance: true, decisif: true },
   ],
   run: (v) => {
     const r = gaeldssanering({ netto: v.netto, partnerNetto: v.partner, bolig: v.bolig, gaeld: v.gaeld, par: v.par === 2, barnAldre: ages(v.barn, v.alder) });

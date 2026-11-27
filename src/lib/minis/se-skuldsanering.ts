@@ -13,7 +13,7 @@ export default (l: string): MiniSpec => ({
     { id: 'skulder', label: T(l, 'Alla skulder tillsammans', 'All debts together'), def: EX.se.debt * 10, unit: unite('se'), max: 100000000 },
     { id: 'boende', label: T(l, 'Hyra eller boendekostnad per månad', 'Rent or housing cost per month'), def: EX.se.housing, unit: unite('se'), max: 200000, avance: true },
     { id: 'barn', label: T(l, 'Barn som bor hos dig', 'Children living with you'), def: EX.se.children, max: 10, avance: true, decisif: true },
-    { id: 'alder', label: T(l, 'Barnens ålder (år)', 'Children’s age (years)'), def: EX.se.childAge, max: 25, avance: true, decisif: true, showIf: (v) => v.barn > 0 },
+    { id: 'alder', label: T(l, 'Barnens ålder (år)', 'Children’s age (years)'), def: EX.se.childAge, max: 25, avance: true, decisif: true },
   ],
   run: (v) => {
     const r = skuldsanering({ netto: v.netto, skulder: v.skulder, vuxna: 1, barnAldrar: ages(v.barn, v.alder), boende: v.boende });

@@ -13,7 +13,7 @@ export default (l: string): MiniSpec => ({
     { id: 'gjeld', label: T(l, 'Samlet gjeld', 'Total debts'), def: EX.no.debt * 20, unit: unite('no'), max: 100000000 },
     { id: 'bolig', label: T(l, 'Boutgifter per måned', 'Housing costs per month'), def: EX.no.housing, unit: unite('no'), max: 200000 },
     { id: 'barn', label: T(l, 'Barn du forsørger', 'Children you support'), def: EX.no.children, max: 10, avance: true, decisif: true },
-    { id: 'alder', label: T(l, 'Barnas alder', 'Age of the children'), def: EX.no.childAge, max: 25, avance: true, decisif: true, showIf: (v) => v.barn > 0 },
+    { id: 'alder', label: T(l, 'Barnas alder', 'Age of the children'), def: EX.no.childAge, max: 25, avance: true, decisif: true },
   ],
   run: (v) => {
     const r = gjeldsordning({ netto: v.netto, gjeld: v.gjeld, voksne: 1, barnAldre: ages(v.barn, v.alder), bolig: v.bolig });

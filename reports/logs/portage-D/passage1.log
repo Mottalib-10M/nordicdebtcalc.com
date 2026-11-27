@@ -1,0 +1,30 @@
+1/3 check:statique → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/nordicdebtcalc.com/reports/logs/nordicdebtcalc.com-statique-2026-11-27T11-18-43.log
+verrou Playwright occupé (/Users/mottalib/Documents/GitHub/.playwright.lock) : en file d'attente, au plus 14400 s ; la commande partira seule
+verrou Playwright : toujours en attente (5 min)
+verrou Playwright : toujours en attente (10 min)
+verrou Playwright : toujours en attente (15 min)
+verrou Playwright : toujours en attente (20 min)
+verrou Playwright : toujours en attente (25 min)
+verrou Playwright : toujours en attente (30 min)
+verrou Playwright : toujours en attente (35 min)
+verrou Playwright : toujours en attente (40 min)
+verrou Playwright : toujours en attente (45 min)
+verrou Playwright : toujours en attente (50 min)
+verrou Playwright pris : départ
+2/3 check:navigateur (sous verrou) → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/nordicdebtcalc.com/reports/logs/nordicdebtcalc.com-navigateur-2026-11-27T12-10-18.log
+
+> nordicdebtcalc.com@0.1.0 check:navigateur
+> $HOME/Documents/GitHub/_trame/avec-verrou-playwright.sh sh -c 'node scripts/check-layout.mjs . && node scripts/check-url-propre.mjs . && node scripts/check-premier-ecran.mjs . && node scripts/check-nombres.mjs . && node scripts/check-contraste.mjs . && node scripts/check-saisie.mjs .'
+
+check-layout: 61 pages × 4 largeurs, 0 défaut(s)
+check-url-propre: 61 page(s) du sitemap, 0 défaut(s)
+check-premier-ecran : 0 page(s) fautive(s) sur 51 page(s) à simulateur (61 pages lues)
+  40 page(s), 0 champ(s) mal formaté(s)
+check-contraste: 61 page(s), 0 texte(s) sous le seuil
+check-saisie: 20 page(s) à calculateur, 4 défaut(s)
+  /da/gaeldssanering/ — #outil-dk-gaeldssanering-alder : champ inutilisable (Error)
+  /en/denmark/gaeldssanering-debt-relief/ — #outil-dk-gaeldssanering-alder : champ inutilisable (Error)
+  /en/norway/gjeldsordning-debt-settlement/ — #outil-no-gjeldsordning-alder : champ inutilisable (Error)
+  /en/sweden/debt-restructuring/ — #outil-se-skuldsanering-alder : champ inutilisable (Error)
+check:navigateur en échec : pas de captures
+exit=1

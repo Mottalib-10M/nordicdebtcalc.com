@@ -4,6 +4,24 @@
 compare les quatre pays.** Dernier contrôle complet : build **80 pages** (61 indexables) sans erreur ; vitest **168/168** ;
 `npm run check:statique` **code 0**.
 
+## Portage du correctif D (2026-11-27) — en cours
+
+- Fusion trois voies des fichiers de trame (base banc-D 6bc88c2, trame `_trame` 386eb58) : composants, libellés, format, NumberField,
+  Exemple.astro, tests 2026-11-27, 13 scripts ; `mini-specs.ts` garde le registre par glob + cache `DEJA` ; `check-url-propre.mjs`
+  prend la version trame (`onglet-neuf.mjs`, même correctif que le site). `check:statique` + check-charte, check-reste-autre-site,
+  relever-statique. Commit 9525e91 ; statique à 0, vitest 203/203.
+- 29 specs : `ensuite` (démarches déjà écrites dans les pages) ou `sansEnsuite` (se-skuldebrev) ; `reponse` sur les 9 outils à verdict ;
+  `decisif` sur enfants / logement / ménage repliés (sv löneutmätning : barn, alder, vuxna) ; `dateExemple` sur 8 outils à date.
+- sv löneutmätning : 0 kr expliqué en gros (« Inget dras: lönen är lägre än förbehållsbeloppet »), ligne förbehållsbelopp non plafonnée.
+- Année « 2 026 » : `H.num` retiré sur `normalbelopp.ar` (11 appels).
+- fi taulukkomaksu : ulosottolaitos.fi/tietoa-ulosotosta/ulosottomaksut (lu le 27/11) dit « Velalliselta peritään taulukkomaksu
+  velkakohtaisesti jokaisesta kertyneestä suorituksesta », sans dire s'il est pris sur la retenue ; la loi 34/1995 (opendata) non plus.
+  « lisäksi » et « otetaan kertyneestä summasta ennen kuin … tilitetään » retirés ; la page et l'outil disent que le calcul le déduit.
+- Exemple du résumé : phrases marquées `<!--ex-->` dans 24 fichiers, étiquetées « Exempel: » DANS le paragraphe citable et cachées à la
+  1re saisie (`trame:saisie`). Le bloc `<Exemple>` séparé faisait tomber 28 pages sous 120 mots (§21, check-seo) : défaut de factory.
+- Chapeaux « Terme: … » (31) réécrits « Räknare för … : » / « Calculator for … : » (nouveau check-motcle).
+- Accueils : les liens par sujet remontés juste sous l'outil.
+
 ## Test naïf, tour 01 (2026-11-27) — NON VALIDÉ (Facilité 6,7 < 7), arrêt selon la consigne
 
 - Version testée : c28ecbe. Dossier : `reports/test-naif-2026-11-26-tour01/` (captures, testeur-1..3.md, synthese.md, version.txt).
