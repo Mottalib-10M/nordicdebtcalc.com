@@ -4,6 +4,21 @@
 compare les quatre pays.** Dernier contrôle complet : build **80 pages** (61 indexables) sans erreur ; vitest **168/168** ;
 `npm run check:statique` **code 0**.
 
+## Test naïf, tour 01 (2026-11-27) — NON VALIDÉ (Facilité 6,7 < 7), arrêt selon la consigne
+
+- Version testée : c28ecbe. Dossier : `reports/test-naif-2026-11-26-tour01/` (captures, testeur-1..3.md, synthese.md, version.txt).
+- Notes (Clarté / Facilité / Utilité) : Maria sv 45 ans 7/6/7 ; Jonas nb 24 ans 7/7/7 ; Pekka fi 61 ans 7/7/8.
+  Moyennes 7,0 / 6,7 / 7,3. Aucune note sous 6. `check-test-naif.py` : 1 défaut (Facilité).
+- Reproches principaux : (1) le texte sous le résultat garde l'exemple du site et contredit le cas tapé (les trois) ;
+  (2) l'accueil ne mène pas à la question du visiteur, et sa case résultat dit « remplis tes données » à côté de chiffres
+  affichés ; (3) sv : le 0 kr n'est pas expliqué, le förbehållsbelopp affiché est plafonné au salaire (23 500 au lieu de
+  24 787) et les enfants sont cachés dans un repli « frivilligt ». À vérifier sur la source : le taulukkomaksu fi
+  (« lisäksi » contre une durée qui le prend sur la retenue). Coquille vérifiée : année « 2 026 » (`H.num` sur l'année).
+- Reprise : les 2 passages de la nuit sortaient à 1 (31 pages « ne charge pas »). Cause : un onglet Chromium planté
+  (mémoire saturée) n'est jamais remplacé dans `check-url-propre.mjs`, donc toutes les pages suivantes tombent. Corrigé dans
+  le site (onglet neuf après un échec), 3 passages de plus, le dernier à 0 (journal `logs/passage5.log`).
+- Aucune correction après le tour (consigne de l'éditeur) : la synthèse dit ce qui serait « à corriger ».
+
 ## Construit
 
 - Suède (sv) 8 pages, Norvège (nb) 6, Danemark (da) 4, Finlande (fi) 5 : 23 pages de contenu × 2 langues = 46, chacune avec son mini-outil.
@@ -237,3 +252,10 @@ redevance annuelle de skuldsanering, qui n'est pas dans la loi. Ni l'une ni l'au
 15. `check-trame.py` refuse 6 FAQ sur une page « secondaire » (3 à 5) alors que le brief et `content.test.ts` en acceptent 4 à 8.
 16. finlex.fi (nouveau site) et retsinformation.dk sont des applications JavaScript : WebFetch n'y lit que le menu. Voies qui marchent :
     `retsinformation.dk/eli/lta/<année>/<n°>/xml` et l'API `opendata.finlex.fi` ; à écrire dans le brief des agents.
+17. `_template/scripts/check-url-propre.mjs` (l. ~95, boucle des pages) : un seul onglet pour tout le sitemap ; après
+    « Page crashed » ou « frame was detached » (mémoire saturée sous la file du verrou), l'onglet mort fait échouer toutes les
+    pages suivantes, et le second essai réutilise le même onglet. Contournement local : `page` recréé après tout échec.
+    check-contraste, check-saisie et check-layout ont la même forme (non touchés, ils sont passés).
+18. `captures.mjs` signale « écran inchangé » (et sort à 1) quand on tape la valeur déjà proposée par défaut : le cas Pekka
+    (1 personne à charge = valeur d'avance) a dû être tapé sans ce geste.
+19. Le texte d'exemple sous un mini et les libellés « Ditt val / Glöm det » viennent de la trame : les trois testeurs les relèvent.
