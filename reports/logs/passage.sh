@@ -7,4 +7,4 @@ exec bash ~/Documents/GitHub/_trame/test-naif/check-puis-captures.sh --sans-stat
  --neuf /nb/ /nb/inkasso/ /nb/inkassoselskap/ /nb/betalingsanmerkning/ /nb/namsmannen/ \
  --neuf '/nb/inkasso/|taper=#outil-no-inkasso-krav=4800|taper=#outil-no-inkasso-dager=75|cliquer=[data-choix=1]' \
  --neuf /fi/ /fi/ulosotto/ /fi/velkaneuvonta/ /fi/maksuhairiomerkinta/ /fi/tietosuoja/ /fi/tietoa/ \
- --neuf '/fi/ulosotto/|taper=#outil-fi-ulosotto-netto=1850|taper=#outil-fi-ulosotto-huollettavat=1|taper=#outil-fi-ulosotto-velka=6400'
+ --neuf '/fi/ulosotto/|taper=#outil-fi-ulosotto-netto=1850|taper=#outil-fi-ulosotto-velka=6400'

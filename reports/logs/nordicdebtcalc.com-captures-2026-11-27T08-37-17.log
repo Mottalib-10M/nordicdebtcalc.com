@@ -1,0 +1,4 @@
+captures : /sv/ → /sv/, déjà capturée : ignorée
+découpe : pages coupées au plafond : 01-accueil-replis, 03-sv-loneutmatning-replis, 04-sv-inkasso-replis, 05-sv-skuldsanering-replis, 08-sv-loneutmatning-23500-9200-data-repli-2-replis, 09-nb-replis, 10-nb-inkasso-replis, 11-nb-inkassoselskap-replis, 12-nb-betalingsanmerkning-replis, 13-nb-namsmannen-replis, 14-nb-inkasso-4800-75-1--replis, 15-fi-replis, 16-fi-ulosotto-replis, 17-fi-velkaneuvonta-replis, 18-fi-maksuhairiomerkinta-replis, 21-fi-ulosotto-1850-1-6400-replis
+découpe : 163 image(s), 0 vide(s) retirée(s)
+captures : 42 écran(s) de départ dans /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/nordicdebtcalc.com/reports/test-naif-2026-11-26-tour01 · sv-SE Europe/Stockholm · erreurs JS : 0 · ANOMALIES : geste « taper=#outil-fi-ulosotto-huollettavat=1 » : écran inchangé
