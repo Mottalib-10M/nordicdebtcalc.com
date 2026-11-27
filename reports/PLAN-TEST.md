@@ -84,3 +84,22 @@ Attendu : suojaosuus 30 × (33,03 + 9,65) = 1 280,40 € ; retenue = 2/3 × (1 8
 - L'en-tête tient-il à 1 024 px dans les 5 langues (les libellés fi sont longs) ?
 - Le sélecteur de langue d'une page danoise ne propose que da et en (les pages n'existent pas dans les autres langues).
 - L'icône (planche §19.1) n'a jamais été vue.
+
+## Tour 02 (2026-11-27, après portage du correctif D) — gestes mis à jour
+
+- Les Oui / Non et les listes de 5 options au plus sont des boutons `[data-boutons] [data-choix=<valeur>]` (plus de `<select>`).
+  Quand une page a deux groupes de boutons aux mêmes valeurs (nb/inkasso : étape 1/2 et purringer 0/1/2), choisir par le texte :
+  `cliquer=[data-boutons] button:has-text("…")`.
+- `barn`, `alder`, `vuxna` (sv löneutmätning) sont `decisif` : hors du repli, plus de `ouvrir=[data-repli]`.
+- Chaque persona commence dans SA langue : `--neuf=<langue-PAYS>` en tête de son bloc (le parcours ne passe pas par `/`) ;
+  le bloc contient son cas, puis l'accueil et deux pages de sa langue (c'est son lot, `lot-testeur-K.txt`).
+
+```
+--langue=sv-SE --site=nordicdebtcalc.com
+--neuf=sv-SE '/sv/loneutmatning/|taper=#outil-se-loneutmatning-netto=23500|taper=#outil-se-loneutmatning-boende=9200|taper=#outil-se-loneutmatning-barn=2|taper=#outil-se-loneutmatning-alder=11' /sv/ /sv/skuldsanering/ /sv/om-oss-metod/
+--neuf=nb-NO '/nb/inkasso/|taper=#outil-no-inkasso-krav=4800|taper=#outil-no-inkasso-dager=75|cliquer=[data-boutons] button:has-text("Betalingsoppfordring mottatt")' /nb/ /nb/inkassoselskap/ /nb/betalingsanmerkning/
+--neuf=fi-FI '/fi/ulosotto/|taper=#outil-fi-ulosotto-netto=1850|taper=#outil-fi-ulosotto-velka=6400' /fi/ /fi/velkaneuvonta/ /fi/tietoa/
+```
+
+Attendu : sv 0 kr en gros avec « Inget dras: lönen är lägre än förbehållsbeloppet », förbehållsbelopp 24 787 kr ; nb résultat chiffré
+(plus « Velg trinn ») ; fi 379,73 € par mois (huollettavat = 1 déjà affiché, non retapé).

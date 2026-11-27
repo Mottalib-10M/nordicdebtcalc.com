@@ -7,12 +7,13 @@ const plusJours = (y: number, m: number, d: number, n: number) => new Date(Date.
 export default (l: string): MiniSpec => ({
   title: T(l, 'Sista dag att bestrida, och vad det kostar', 'Last day to dispute, and what it costs'),
   cta: '',
+  ensuite: { texte: T(l, 'Vill du bestrida: svara Kronofogden skriftligt före sista dagen. Svarar du inte meddelar Kronofogden utslag enligt ansökan.', 'To dispute, reply to Kronofogden in writing before the last day. If you do not reply, Kronofogden issues a judgment in line with the application.') },
   exemple: (v) => exemple(l, T(l, `, krav på ${kr(v.skuld, l)}`, `, claim of ${kr(v.skuld, l)}`)),
   inputs: [
     { id: 'skuld', label: T(l, 'Belopp i ansökan', 'Amount claimed'), def: EX.se.debt, unit: unite('se'), max: 100000000, remember: 'ndc-se-skuld' },
-    { id: 'dag', label: T(l, 'Dag du delgavs (fick brevet)', 'Day you were served'), def: 10, max: 31 },
-    { id: 'm', label: T(l, 'Månad', 'Month'), def: 11, options: moisOpts(l) },
-    { id: 'a', label: T(l, 'År', 'Year'), def: 2026, options: anneeOpts(2025, 2027) },
+    { id: 'dag', label: T(l, 'Dag du delgavs (fick brevet)', 'Day you were served'), def: 10, max: 31, dateExemple: { joursAvant: 7, partie: 'j' } },
+    { id: 'm', label: T(l, 'Månad', 'Month'), def: 11, options: moisOpts(l), dateExemple: { joursAvant: 7, partie: 'm' } },
+    { id: 'a', label: T(l, 'År', 'Year'), def: 2026, options: anneeOpts(2025, 2027), dateExemple: { joursAvant: 7, partie: 'a' } },
     { id: 'tid', label: T(l, 'Dagar att svara enligt brevet', 'Days to reply stated in the letter'), def: SE.betalningsforelaggande.svarstidMaxDagar, max: 60, avance: true },
   ],
   run: (v) => {

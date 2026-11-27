@@ -5,6 +5,7 @@ const kr = money('no');
 export default (l: string): MiniSpec => ({
   title: T(l, 'Hvor mye kan trekkes i lønnen?', 'How much can be deducted from your pay?'),
   cta: '',
+  ensuite: { texte: T(l, 'Har du nødvendige utgifter som ikke er med i satsene, be namsfogden om en konkret vurdering før trekket fastsettes.', 'If you have necessary costs not covered by the rates, ask the namsfogd for an individual assessment before the deduction is set.') },
   exemple: (v) => exemple(l, T(l, `, nettolønn ${kr(v.netto, l)}, boutgifter ${kr(v.bolig, l)}`, `, net pay ${kr(v.netto, l)}, housing ${kr(v.bolig, l)}`)),
   inputs: [
     { id: 'netto', label: T(l, 'Nettolønn per måned', 'Net pay per month'), def: EX.no.netPay, unit: unite('no'), max: 1000000, remember: 'ndc-no-netto' },

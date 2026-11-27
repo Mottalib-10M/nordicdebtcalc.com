@@ -5,6 +5,7 @@ const kr = money('no');
 export default (l: string): MiniSpec => ({
   title: T(l, 'Når blir salæret doblet?', 'When does the fee double?'),
   cta: '',
+  ensuite: { texte: T(l, 'Betal eller kom med innsigelser innen fristen i betalingsoppfordringen. Betaler du ikke innen 28 dager etter fristen, kan salæret dobles.', 'Pay or raise objections within the deadline in the payment demand. If you do not pay within 28 days after the deadline, the fee can double.') },
   exemple: (v) => exemple(l, T(l, `, krav på ${kr(v.krav, l)}, betalingsoppfordring sendt for ${v.dager} dager siden`, `, claim of ${kr(v.krav, l)}, payment demand sent ${v.dager} days ago`)),
   inputs: [
     { id: 'krav', label: T(l, 'Hovedkrav', 'Principal'), def: EX.no.debt, unit: unite('no'), max: 100000000, remember: 'ndc-no-krav' },

@@ -5,6 +5,7 @@ const kr = money('dk');
 export default (l: string): MiniSpec => ({
   title: T(l, 'Hvad koster sagen i fogedretten?', 'What does the case cost at the bailiff’s court?'),
   cta: '',
+  ensuite: { texte: T(l, 'Læs fristen i brevet. Gør du indsigelse mod et betalingspåkrav inden for fristen, fortsætter sagen som en almindelig retssag.', 'Read the deadline in the letter. If you object to a payment order within it, the case continues as an ordinary lawsuit.') },
   exemple: exemple(l, T(l, ', kreditor beder fogedretten om udlæg', ', the creditor asks the bailiff’s court for a levy')),
   inputs: [
     { id: 'type', label: T(l, 'Hvad har kreditor bedt om?', 'What has the creditor asked for?'), choisir: T(l, 'Vælg sagstype', 'Choose the type of case'), def: 0, options: [{ value: '1', label: T(l, 'Betalingspåkrav', 'Payment order') }, { value: '2', label: T(l, 'Udlæg', 'Levy on assets') }, { value: '3', label: T(l, 'Tvangsauktion', 'Forced auction') }] },

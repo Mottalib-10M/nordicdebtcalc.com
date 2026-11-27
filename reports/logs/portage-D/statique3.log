@@ -1,0 +1,130 @@
+
+> nordicdebtcalc.com@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py . && python3 scripts/check-charte.py . && python3 scripts/check-reste-autre-site.py . && bash $HOME/Documents/GitHub/_trame/test-naif/relever-statique.sh .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> nordicdebtcalc.com@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+11:14:40 [types] Generated 23ms
+11:14:40 [build] output: "static"
+11:14:40 [build] mode: "static"
+11:14:40 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/nordicdebtcalc.com/dist/
+11:14:40 [build] Collecting build info...
+11:14:40 [build] ✓ Completed in 42ms.
+11:14:40 [build] Building static entrypoints...
+11:14:42 [vite] ✓ built in 1.84s
+11:14:43 [vite] ✓ built in 869ms
+11:14:43 [build] Rearranging server assets...
+
+ generating static routes 
+11:14:43   ├─ /404.html (+15ms) 
+11:14:43   ├─ /embed/sweden-debt/index.html (+26ms) 
+11:14:43   ├─ /en/widget/index.html (+9ms) 
+11:14:43   ├─ /en/about/index.html (+19ms) 
+11:14:43   ├─ /sv/om-oss/index.html (+6ms) 
+11:14:43   ├─ /nb/om-oss/index.html (+5ms) 
+11:14:43   ├─ /da/kontakt-om-os/index.html (+4ms) 
+11:14:43   ├─ /fi/tietoa/index.html (+6ms) 
+11:14:43   ├─ /en/method/index.html (+5ms) 
+11:14:43   ├─ /sv/om-oss-metod/index.html (+4ms) 
+11:14:43   ├─ /nb/metode/index.html (+4ms) 
+11:14:43   ├─ /da/metode/index.html (+3ms) 
+11:14:43   ├─ /fi/laskentatapa/index.html (+2ms) 
+11:14:43   ├─ /en/legal-notice/index.html (+3ms) 
+11:14:43   ├─ /sv/villkor/index.html (+5ms) 
+11:14:43   ├─ /nb/vilkar/index.html (+2ms) 
+11:14:43   ├─ /da/vilkaar/index.html (+3ms) 
+11:14:43   ├─ /fi/kayttoehdot/index.html (+2ms) 
+11:14:43   ├─ /en/privacy/index.html (+3ms) 
+11:14:43   ├─ /sv/integritetspolicy/index.html (+3ms) 
+11:14:43   ├─ /nb/personvern/index.html (+3ms) 
+11:14:43   ├─ /da/privatliv/index.html (+2ms) 
+11:14:43   ├─ /fi/tietosuoja/index.html (+2ms) 
+11:14:43   ├─ /en/cookies/index.html (+2ms) 
+11:14:43   ├─ /sv/cookies/index.html (+3ms) 
+11:14:43   ├─ /nb/informasjonskapsler/index.html (+3ms) 
+11:14:43   ├─ /da/cookies/index.html (+3ms) 
+11:14:43   ├─ /fi/evasteet/index.html (+2ms) 
+11:14:43   ├─ /en/index.html (+16ms) 
+11:14:43   ├─ /sv/index.html (+8ms) 
+11:14:43   ├─ /nb/index.html (+5ms) 
+11:14:43   ├─ /da/index.html (+7ms) 
+11:14:43   ├─ /fi/index.html (+6ms) 
+11:14:43   ├─ /sv/skuldsanering/index.html (+8ms) 
+11:14:43   ├─ /en/sweden/debt-restructuring/index.html (+6ms) 
+11:14:43   ├─ /sv/loneutmatning/index.html (+6ms) 
+11:14:43   ├─ /en/sweden/wage-garnishment/index.html (+5ms) 
+11:14:43   ├─ /sv/betalningsforelaggande/index.html (+8ms) 
+11:14:43   ├─ /en/sweden/order-to-pay/index.html (+8ms) 
+11:14:43   ├─ /sv/inkasso/index.html (+6ms) 
+11:14:43   ├─ /en/sweden/debt-collection-fees/index.html (+5ms) 
+11:14:43   ├─ /sv/inkassobolag/index.html (+4ms) 
+11:14:43   ├─ /en/sweden/collection-agency-check/index.html (+3ms) 
+11:14:43   ├─ /sv/inkassokrav/index.html (+3ms) 
+11:14:43   ├─ /en/sweden/collection-demand/index.html (+3ms) 
+11:14:43   ├─ /sv/betalningsanmarkning/index.html (+4ms) 
+11:14:43   ├─ /en/sweden/payment-remark/index.html (+5ms) 
+11:14:43   ├─ /sv/skuldebrev/index.html (+7ms) 
+11:14:43   ├─ /en/sweden/promissory-note/index.html (+6ms) 
+11:14:43   ├─ /nb/gjeldsordning/index.html (+4ms) 
+11:14:43   ├─ /en/norway/gjeldsordning-debt-settlement/index.html (+5ms) 
+11:14:43   ├─ /nb/namsmannen/index.html (+4ms) 
+11:14:43   ├─ /en/norway/namsmannen-wage-deduction/index.html (+4ms) 
+11:14:43   ├─ /nb/tvangssalg/index.html (+5ms) 
+11:14:43   ├─ /en/norway/forced-sale/index.html (+5ms) 
+11:14:43   ├─ /nb/inkasso/index.html (+6ms) 
+11:14:43   ├─ /en/norway/debt-collection-fees/index.html (+3ms) 
+11:14:43   ├─ /nb/inkassoselskap/index.html (+3ms) 
+11:14:43   ├─ /en/norway/collection-agency-deadlines/index.html (+3ms) 
+11:14:43   ├─ /nb/betalingsanmerkning/index.html (+4ms) 
+11:14:43   ├─ /en/norway/payment-remark/index.html (+5ms) 
+11:14:43   ├─ /da/gaeldssanering/index.html (+6ms) 
+11:14:43   ├─ /en/denmark/gaeldssanering-debt-relief/index.html (+6ms) 
+11:14:43   ├─ /da/fogedretten/index.html (+4ms) 
+11:14:43   ├─ /en/denmark/fogedretten-bailiffs-court/index.html (+3ms) 
+11:14:43   ├─ /da/inkasso/index.html (+4ms) 
+11:14:43   ├─ /en/denmark/debt-collection-fees/index.html (+4ms) 
+11:14:43   ├─ /da/rki/index.html (+4ms) 
+11:14:43   ├─ /en/denmark/rki-credit-register/index.html (+5ms) 
+11:14:43   ├─ /fi/velkajarjestely/index.html (+7ms) 
+11:14:43   ├─ /en/finland/velkajarjestely-debt-adjustment/index.html (+5ms) 
+11:14:43   ├─ /fi/velkaneuvonta/index.html (+7ms) 
+11:14:43   ├─ /en/finland/velkaneuvonta-debt-counselling/index.html (+8ms) 
+11:14:43   ├─ /fi/ulosotto/index.html (+7ms) 
+11:14:43   ├─ /en/finland/ulosotto-wage-garnishment/index.html (+5ms) 
+11:14:43   ├─ /fi/perintatoimisto/index.html (+5ms) 
+11:14:43   ├─ /en/finland/collection-agency-costs/index.html (+5ms) 
+11:14:43   ├─ /fi/maksuhairiomerkinta/index.html (+5ms) 
+11:14:43   ├─ /en/finland/payment-default-entry/index.html (+4ms) 
+11:14:43   ├─ /index.html (+6ms) 
+11:14:43 ✓ Completed in 491ms.
+
+11:14:43 [build] ✓ Completed in 3.25s.
+11:14:43 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+11:14:43 [build] 80 page(s) built in 3.35s
+11:14:43 [build] Complete!
+typo-nbsp: 111 espace(s) rendue(s) insécable(s) dans 19 page(s)
+check-snippets : 61 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/nordicdebtcalc.com
+
+
+ Test Files  11 passed (11)
+      Tests  203 passed (203)
+   Start at  11:14:49
+   Duration  1.75s (transform 4.38s, setup 0ms, import 6.67s, tests 1.16s, environment 3ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 61 pages indexables, 0 à corriger
+
+. : 61 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+!! /en/finland/ulosotto-wage-garnishment/               secondaire 
+     · libellé de trame qui suppose une mise en page (« above ») : « Example: A month counts as 30 days, so the protected portion is €990.9 » — dire quoi faire, jamais où (libelles-trame.ts, §17.9)
+
+. : 79 pages, 1 à corriger, 0 question(s) de FAQ recyclée(s)

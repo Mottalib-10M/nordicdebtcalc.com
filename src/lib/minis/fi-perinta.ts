@@ -5,6 +5,7 @@ const eur = money('fi');
 export default (l: string): MiniSpec => ({
   title: T(l, 'Onko perintäkuluja vaadittu liikaa?', 'Have you been charged too much in collection costs?'),
   cta: '',
+  ensuite: { texte: T(l, 'Riitauta enimmäismäärän ylittävät kulut kirjallisesti perintätoimistolle. Perintätoimisto ei saa jatkaa selvästi riitautetun saatavan vapaaehtoista perintää.', 'Dispute the costs above the maximum in writing to the collection agency. The agency may not continue out-of-court collection of a clearly disputed claim.') },
   exemple: (v) => exemple(l, T(l, `, laskun pääoma ${eur(v.paaoma, l)}, perintäkuluja vaadittu ${eur(v.vaadittu, l)}`, `, invoice principal ${eur(v.paaoma, l)}, collection costs claimed ${eur(v.vaadittu, l)}`)),
   inputs: [
     { id: 'paaoma', label: T(l, 'Saatavan pääoma (alkuperäinen lasku)', 'Principal (the original invoice)'), def: EX.fi.debt, unit: unite('fi'), max: 10000000, remember: 'ndc-fi-velka' },

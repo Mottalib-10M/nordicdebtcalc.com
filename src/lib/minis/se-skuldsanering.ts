@@ -6,13 +6,14 @@ const kr = money('se');
 export default (l: string): MiniSpec => ({
   title: T(l, 'Vad betalar du under skuldsaneringen?', 'What would you pay under debt restructuring?'),
   cta: '',
+  ensuite: { texte: T(l, 'Du ansöker om skuldsanering hos Kronofogden. Den kommunala budget- och skuldrådgivningen hjälper gratis med ansökan.', 'You apply for debt restructuring to Kronofogden. The free municipal budget and debt advice service helps with the application.') },
   exemple: (v) => exemple(l, T(l, `, nettolön ${kr(v.netto, l)}, skulder ${kr(v.skulder, l)}`, `, net pay ${kr(v.netto, l)}, debts ${kr(v.skulder, l)}`)),
   inputs: [
     { id: 'netto', label: T(l, 'Nettoinkomst per månad', 'Net income per month'), def: EX.se.netPay, unit: unite('se'), max: 1000000, remember: 'ndc-se-netto' },
     { id: 'skulder', label: T(l, 'Alla skulder tillsammans', 'All debts together'), def: EX.se.debt * 10, unit: unite('se'), max: 100000000 },
     { id: 'boende', label: T(l, 'Hyra eller boendekostnad per månad', 'Rent or housing cost per month'), def: EX.se.housing, unit: unite('se'), max: 200000, avance: true },
-    { id: 'barn', label: T(l, 'Barn som bor hos dig', 'Children living with you'), def: EX.se.children, max: 10, avance: true },
-    { id: 'alder', label: T(l, 'Barnens ålder (år)', 'Children’s age (years)'), def: EX.se.childAge, max: 25, avance: true, showIf: (v) => v.barn > 0 },
+    { id: 'barn', label: T(l, 'Barn som bor hos dig', 'Children living with you'), def: EX.se.children, max: 10, avance: true, decisif: true },
+    { id: 'alder', label: T(l, 'Barnens ålder (år)', 'Children’s age (years)'), def: EX.se.childAge, max: 25, avance: true, decisif: true, showIf: (v) => v.barn > 0 },
   ],
   run: (v) => {
     const r = skuldsanering({ netto: v.netto, skulder: v.skulder, vuxna: 1, barnAldrar: ages(v.barn, v.alder), boende: v.boende });

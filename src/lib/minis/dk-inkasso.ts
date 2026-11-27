@@ -6,6 +6,7 @@ const kr = money('dk');
 export default (l: string): MiniSpec => ({
   title: T(l, 'Hvad må inkasso højst koste?', 'What is the most collection may cost?'),
   cta: '',
+  ensuite: { texte: T(l, 'Tjek brevet: kræves der mere end beløbet her, ligger det over lovens grænser.', 'Check the letter: anything claimed above this amount is over the statutory limits.') },
   exemple: (v) => exemple(l, T(l, `, krav på ${kr(v.fordring, l)}, ${v.dage} dage efter forfald`, `, claim of ${kr(v.fordring, l)}, ${v.dage} days overdue`)),
   inputs: [
     { id: 'fordring', label: T(l, 'Ubetalt beløb', 'Unpaid amount'), def: EX.dk.debt, unit: unite('dk'), max: 100000000, remember: 'ndc-dk-fordring' },

@@ -1,0 +1,152 @@
+
+> nordicdebtcalc.com@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py . && python3 scripts/check-charte.py . && python3 scripts/check-reste-autre-site.py . && bash $HOME/Documents/GitHub/_trame/test-naif/relever-statique.sh .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> nordicdebtcalc.com@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+11:12:05 [types] Generated 32ms
+11:12:05 [build] output: "static"
+11:12:05 [build] mode: "static"
+11:12:05 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/nordicdebtcalc.com/dist/
+11:12:05 [build] Collecting build info...
+11:12:05 [build] ✓ Completed in 56ms.
+11:12:05 [build] Building static entrypoints...
+11:12:07 [vite] ✓ built in 2.29s
+11:12:08 [vite] ✓ built in 868ms
+11:12:08 [build] Rearranging server assets...
+
+ generating static routes 
+11:12:08   ├─ /404.html (+18ms) 
+11:12:08   ├─ /embed/sweden-debt/index.html (+18ms) 
+11:12:08   ├─ /en/widget/index.html (+7ms) 
+11:12:08   ├─ /en/about/index.html (+7ms) 
+11:12:08   ├─ /sv/om-oss/index.html (+8ms) 
+11:12:08   ├─ /nb/om-oss/index.html (+4ms) 
+11:12:08   ├─ /da/kontakt-om-os/index.html (+5ms) 
+11:12:08   ├─ /fi/tietoa/index.html (+5ms) 
+11:12:08   ├─ /en/method/index.html (+5ms) 
+11:12:08   ├─ /sv/om-oss-metod/index.html (+4ms) 
+11:12:08   ├─ /nb/metode/index.html (+3ms) 
+11:12:08   ├─ /da/metode/index.html (+3ms) 
+11:12:08   ├─ /fi/laskentatapa/index.html (+3ms) 
+11:12:08   ├─ /en/legal-notice/index.html (+3ms) 
+11:12:08   ├─ /sv/villkor/index.html (+2ms) 
+11:12:08   ├─ /nb/vilkar/index.html (+2ms) 
+11:12:08   ├─ /da/vilkaar/index.html (+3ms) 
+11:12:08   ├─ /fi/kayttoehdot/index.html (+2ms) 
+11:12:08   ├─ /en/privacy/index.html (+3ms) 
+11:12:08   ├─ /sv/integritetspolicy/index.html (+2ms) 
+11:12:08   ├─ /nb/personvern/index.html (+2ms) 
+11:12:08   ├─ /da/privatliv/index.html (+2ms) 
+11:12:08   ├─ /fi/tietosuoja/index.html (+3ms) 
+11:12:08   ├─ /en/cookies/index.html (+2ms) 
+11:12:08   ├─ /sv/cookies/index.html (+2ms) 
+11:12:08   ├─ /nb/informasjonskapsler/index.html (+2ms) 
+11:12:08   ├─ /da/cookies/index.html (+2ms) 
+11:12:09   ├─ /fi/evasteet/index.html (+2ms) 
+11:12:09   ├─ /en/index.html (+40ms) 
+11:12:09   ├─ /sv/index.html (+14ms) 
+11:12:09   ├─ /nb/index.html (+8ms) 
+11:12:09   ├─ /da/index.html (+8ms) 
+11:12:09   ├─ /fi/index.html (+18ms) 
+11:12:09   ├─ /sv/skuldsanering/index.html (+10ms) 
+11:12:09   ├─ /en/sweden/debt-restructuring/index.html (+8ms) 
+11:12:09   ├─ /sv/loneutmatning/index.html (+8ms) 
+11:12:09   ├─ /en/sweden/wage-garnishment/index.html (+5ms) 
+11:12:09   ├─ /sv/betalningsforelaggande/index.html (+8ms) 
+11:12:09   ├─ /en/sweden/order-to-pay/index.html (+6ms) 
+11:12:09   ├─ /sv/inkasso/index.html (+39ms) 
+11:12:09   ├─ /en/sweden/debt-collection-fees/index.html (+18ms) 
+11:12:09   ├─ /sv/inkassobolag/index.html (+5ms) 
+11:12:09   ├─ /en/sweden/collection-agency-check/index.html (+5ms) 
+11:12:09   ├─ /sv/inkassokrav/index.html (+6ms) 
+11:12:09   ├─ /en/sweden/collection-demand/index.html (+3ms) 
+11:12:09   ├─ /sv/betalningsanmarkning/index.html (+6ms) 
+11:12:09   ├─ /en/sweden/payment-remark/index.html (+5ms) 
+11:12:09   ├─ /sv/skuldebrev/index.html (+6ms) 
+11:12:09   ├─ /en/sweden/promissory-note/index.html (+6ms) 
+11:12:09   ├─ /nb/gjeldsordning/index.html (+4ms) 
+11:12:09   ├─ /en/norway/gjeldsordning-debt-settlement/index.html (+4ms) 
+11:12:09   ├─ /nb/namsmannen/index.html (+4ms) 
+11:12:09   ├─ /en/norway/namsmannen-wage-deduction/index.html (+4ms) 
+11:12:09   ├─ /nb/tvangssalg/index.html (+4ms) 
+11:12:09   ├─ /en/norway/forced-sale/index.html (+4ms) 
+11:12:09   ├─ /nb/inkasso/index.html (+4ms) 
+11:12:09   ├─ /en/norway/debt-collection-fees/index.html (+5ms) 
+11:12:09   ├─ /nb/inkassoselskap/index.html (+5ms) 
+11:12:09   ├─ /en/norway/collection-agency-deadlines/index.html (+6ms) 
+11:12:09   ├─ /nb/betalingsanmerkning/index.html (+5ms) 
+11:12:09   ├─ /en/norway/payment-remark/index.html (+5ms) 
+11:12:09   ├─ /da/gaeldssanering/index.html (+10ms) 
+11:12:09   ├─ /en/denmark/gaeldssanering-debt-relief/index.html (+6ms) 
+11:12:09   ├─ /da/fogedretten/index.html (+3ms) 
+11:12:09   ├─ /en/denmark/fogedretten-bailiffs-court/index.html (+3ms) 
+11:12:09   ├─ /da/inkasso/index.html (+4ms) 
+11:12:09   ├─ /en/denmark/debt-collection-fees/index.html (+4ms) 
+11:12:09   ├─ /da/rki/index.html (+5ms) 
+11:12:09   ├─ /en/denmark/rki-credit-register/index.html (+5ms) 
+11:12:09   ├─ /fi/velkajarjestely/index.html (+5ms) 
+11:12:09   ├─ /en/finland/velkajarjestely-debt-adjustment/index.html (+5ms) 
+11:12:09   ├─ /fi/velkaneuvonta/index.html (+5ms) 
+11:12:09   ├─ /en/finland/velkaneuvonta-debt-counselling/index.html (+6ms) 
+11:12:09   ├─ /fi/ulosotto/index.html (+4ms) 
+11:12:09   ├─ /en/finland/ulosotto-wage-garnishment/index.html (+3ms) 
+11:12:09   ├─ /fi/perintatoimisto/index.html (+4ms) 
+11:12:09   ├─ /en/finland/collection-agency-costs/index.html (+4ms) 
+11:12:09   ├─ /fi/maksuhairiomerkinta/index.html (+4ms) 
+11:12:09   ├─ /en/finland/payment-default-entry/index.html (+4ms) 
+11:12:09   ├─ /index.html (+6ms) 
+11:12:09 ✓ Completed in 557ms.
+
+11:12:09 [build] ✓ Completed in 3.78s.
+11:12:09 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+11:12:09 [build] 80 page(s) built in 3.89s
+11:12:09 [build] Complete!
+typo-nbsp: 0 espace(s) rendue(s) insécable(s) dans 0 page(s)
+check-snippets : 61 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/nordicdebtcalc.com
+
+
+ Test Files  11 passed (11)
+      Tests  203 passed (203)
+   Start at  11:12:14
+   Duration  1.41s (transform 3.55s, setup 0ms, import 5.19s, tests 1.10s, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+!! /da/gaeldssanering/                                  T 56 D156 W 1049 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /da/inkasso/                                         T 59 D157 W  952 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /en/denmark/debt-collection-fees/                    T 59 D157 W 1030 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /en/denmark/gaeldssanering-debt-relief/              T 58 D157 W 1163 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /en/finland/collection-agency-costs/                 T 57 D160 W 1122 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /en/finland/velkajarjestely-debt-adjustment/         T 58 D157 W 1102 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /en/norway/debt-collection-fees/                     T 54 D155 W 1074 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /en/norway/gjeldsordning-debt-settlement/            T 60 D153 W 1097 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /en/norway/namsmannen-wage-deduction/                T 59 D157 W 1220 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /en/sweden/debt-collection-fees/                     T 57 D156 W 1111 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /en/sweden/debt-restructuring/                       T 59 D155 W 1063 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /en/sweden/wage-garnishment/                         T 58 D159 W 1000 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /fi/                                                 T 55 D159 W  849 pilier   aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /fi/perintatoimisto/                                 T 51 D154 W  874 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /fi/ulosotto/                                        T 52 D151 W  903 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /fi/velkajarjestely/                                 T 54 D153 W  842 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /fi/velkaneuvonta/                                   T 59 D156 W  849 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /nb/gjeldsordning/                                   T 58 D152 W 1013 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /nb/                                                 T 56 D153 W 1106 pilier   aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /nb/inkasso/                                         T 58 D158 W  959 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /nb/inkassoselskap/                                  T 60 D151 W  982 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /nb/namsmannen/                                      T 58 D154 W 1083 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /nb/tvangssalg/                                      T 59 D154 W  925 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /sv/                                                 T 56 D150 W  991 pilier   aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /sv/inkasso/                                         T 55 D153 W  925 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /sv/inkassokrav/                                     T 58 D159 W  738 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /sv/loneutmatning/                                   T 60 D157 W  911 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+!! /sv/skuldsanering/                                   T 54 D159 W  938 guide    aucun bloc ≥120 mots dans les 30 premiers % (§21)
+. : 61 pages indexables, 28 à corriger

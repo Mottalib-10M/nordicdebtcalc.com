@@ -5,13 +5,14 @@ const kr = money('se');
 export default (l: string): MiniSpec => ({
   title: T(l, 'Månadsbelopp och preskription för ett skuldebrev', 'Monthly payment and limitation date of an IOU'),
   cta: '',
+  sansEnsuite: 'Lån mellan privatpersoner : l’outil donne une mensualité et une date de prescription ; aucune démarche n’en découle (rien de sourcé à proposer).',
   exemple: (v) => exemple(l, T(l, `, lån på ${kr(v.belopp, l)} från en vän`, `, a loan of ${kr(v.belopp, l)} from a friend`)),
   inputs: [
     { id: 'belopp', label: T(l, 'Lånebelopp', 'Amount lent'), def: EX.se.debt, unit: unite('se'), max: 100000000 },
     { id: 'ranta', label: T(l, 'Ränta per år', 'Interest a year'), def: 0, unit: '%', max: 40, decimals: 2 },
     { id: 'manader', label: T(l, 'Antal månader', 'Number of months'), def: 24, max: 600 },
-    { id: 'm', label: T(l, 'Månad för lånet', 'Month of the loan'), def: 1, options: moisOpts(l), avance: true },
-    { id: 'a', label: T(l, 'År', 'Year'), def: 2026, options: anneeOpts(2016, 2027), avance: true },
+    { id: 'm', label: T(l, 'Månad för lånet', 'Month of the loan'), def: 1, options: moisOpts(l), avance: true, dateExemple: { joursAvant: 0, partie: 'm' } },
+    { id: 'a', label: T(l, 'År', 'Year'), def: 2026, options: anneeOpts(2016, 2027), avance: true, dateExemple: { joursAvant: 0, partie: 'a' } },
   ],
   run: (v) => {
     const r = skuldebrev({ belopp: v.belopp, ranta: v.ranta / 100, manader: v.manader, start: iso(v.a, v.m), konsument: false });

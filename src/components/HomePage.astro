@@ -3,6 +3,7 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import MiniSim from './calc/MiniSim';
 import Clamp from './Clamp.astro';
+import { exempleEnLigne } from '../lib/exemple-page';
 import { route, type Locale } from '../i18n/routes';
 import { navCategories, navDirect, label } from '../i18n/nav';
 import { t } from '../i18n/ui';
@@ -16,7 +17,9 @@ const { home, lang } = Astro.props;
 const x = home.texte; const ui = t(lang);
 const H = helpers(lang, home.pays);
 const path = route('home', lang);
-const resume = x.resume(H).replace(/<[^>]+>/g, '');
+// Phrases qui chiffrent l'exemple du site (<!--ex--> … <!--/ex-->) : étiquetées « Exempel » dans le résumé, cachées à la
+// 1re saisie dans l'outil. Pas de bloc <Exemple> séparé : le résumé doit rester UN paragraphe de 120 mots (§21, check-seo).
+const resume = exempleEnLigne(x.resume(H), home.mini, lang, home.outil);
 const faqs = x.faqs(H).map((f) => ({ ...f, q: f.q.replace(/<[^>]+>/g, ''), a: f.a.replace(/<[^>]+>/g, '') }));
 // Clé « pays:clé » : source d'un autre pays (accueil anglais, quatre pays).
 const source = (k: string) => { const [a, c] = k.includes(':') ? k.split(':') : [home.pays, k]; return PP[a as keyof typeof PP].sources[c]; };
@@ -33,9 +36,8 @@ const intro = (typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[
     </header>
     <div id="outil" data-outil class="scroll-mt-24"><MiniSim client:load kind={home.mini} lang={lang} idPrefix="accueil" defaults={home.outil} /></div>
   </div>
-  <Clamp text={resume} lang={lang} id="clamp-home" sentences={2} class="mt-6" />
-  <p class="mt-3 text-sm text-navy-700">{ui.publishedBy} <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{ui.independent} · <a href={route('method', lang)} class="underline">{label('method', lang)}</a></p>
-  <section class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-chrome>
+  {/* Portage D (testeurs du 26/11 : « l'accueil ne mène pas à ma question ») : les pages par sujet juste sous l'outil. */}
+  <section class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-chrome>
     {cats.map((c) => (
       <div class="rounded-lg border-t-4 border-[#FECC02] bg-navy-50 p-4">
         <p class="font-semibold text-navy-900">{c.label}</p>
@@ -43,5 +45,14 @@ const intro = (typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[
       </div>
     ))}
   </section>
+  <Clamp text={resume} lang={lang} id="clamp-home" sentences={2} class="mt-6" />
+  <p class="mt-3 text-sm text-navy-700">{ui.publishedBy} <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{ui.independent} · <a href={route('method', lang)} class="underline">{label('method', lang)}</a></p>
   <Fragment slot="fond"><Fragment set:html={x.body(H)} /></Fragment>
 </PageLayout>
+<script>
+  // Première saisie dans l'outil de la page : les phrases d'exemple du résumé disparaissent (elles contrediraient le cas tapé).
+  window.addEventListener('trame:saisie', (e) => {
+    const k = (e as CustomEvent<{ kind?: string }>).detail?.kind;
+    document.querySelectorAll<HTMLElement>('[data-exemple-texte]').forEach((s) => { if (!k || s.dataset.exempleTexte === k) s.hidden = true; });
+  });
+</script>

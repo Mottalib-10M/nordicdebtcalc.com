@@ -7,6 +7,7 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import MiniSim from './calc/MiniSim';
 import Clamp from './Clamp.astro';
+import { exempleEnLigne } from '../lib/exemple-page';
 import { route, ROUTES, type Locale } from '../i18n/routes';
 import { label } from '../i18n/nav';
 import { t } from '../i18n/ui';
@@ -23,7 +24,9 @@ const x = texte(page, lang)!;
 const ui = t(lang);
 const path = route(page.id, lang);
 const H = helpers(lang, page.pays);
-const resume = x.resume(H).replace(/<[^>]+>/g, '');
+// Phrases qui chiffrent l'exemple du site (<!--ex--> … <!--/ex-->) : étiquetées « Exempel » dans le résumé, cachées à la
+// 1re saisie dans l'outil. Pas de bloc <Exemple> séparé : le résumé doit rester UN paragraphe de 120 mots (§21, check-seo).
+const resume = exempleEnLigne(x.resume(H), page.mini, lang, page.outil);
 const parts = x.body(H).split(/<!--mini:([A-Za-z0-9_-]+)-->/);
 const faqs = x.faqs(H).map((f) => ({ ...f, q: f.q.replace(/<[^>]+>/g, ''), a: f.a.replace(/<[^>]+>/g, '') }));
 const crumb = lang === 'en' ? `${PAYS[page.pays].nomEn}: ${x.nav}` : x.nav;
@@ -49,3 +52,10 @@ const intro = (typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[
     {parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="mini-bloc"><MiniSim client:load kind={p} lang={lang} idPrefix={`b${i}`} /></div>)}
   </Fragment>
 </PageLayout>
+<script>
+  // Première saisie dans l'outil de la page : les phrases d'exemple du résumé disparaissent (elles contrediraient le cas tapé).
+  window.addEventListener('trame:saisie', (e) => {
+    const k = (e as CustomEvent<{ kind?: string }>).detail?.kind;
+    document.querySelectorAll<HTMLElement>('[data-exemple-texte]').forEach((s) => { if (!k || s.dataset.exempleTexte === k) s.hidden = true; });
+  });
+</script>

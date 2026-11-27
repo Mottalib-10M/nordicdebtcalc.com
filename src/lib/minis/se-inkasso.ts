@@ -7,6 +7,7 @@ const JN = (l: string) => [{ value: '1', label: T(l, 'Ja', 'Yes') }, { value: '0
 export default (l: string): MiniSpec => ({
   title: T(l, 'Vad kostar fakturan nu?', 'What does the bill cost now?'),
   cta: '',
+  ensuite: { texte: T(l, 'Betala hela beloppet, eller bestrid skriftligt hos inkassobolaget den del du anser är fel. Ett krav som du bestrider går inte vidare till utslag utan domstol.', 'Pay the full amount, or dispute in writing to the agency the part you think is wrong. A claim you dispute cannot reach a judgment without a court.') },
   exemple: (v) => exemple(l, T(l, `, skuld ${kr(v.belopp, l)}, ${v.dagar} dagar sen`, `, debt ${kr(v.belopp, l)}, ${v.dagar} days late`)),
   inputs: [
     { id: 'belopp', label: T(l, 'Obetalt belopp', 'Unpaid amount'), def: EX.se.debt, unit: unite('se'), max: 10000000, remember: 'ndc-se-skuld' },

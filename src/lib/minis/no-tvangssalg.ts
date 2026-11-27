@@ -5,11 +5,12 @@ const kr = money('no');
 export default (l: string): MiniSpec => ({
   title: T(l, 'Tvangssalg: frister og gebyr', 'Forced sale: deadlines and fees'),
   cta: '',
-  exemple: exemple(l, T(l, ', varsel om tvangssalg sendt 1. september 2026', ', notice of forced sale sent on 1 September 2026')),
+  ensuite: { texte: T(l, 'Betaler du kravet med renter og kostnader, stanser saken. Svar innen fristen i varselet.', 'Paying the claim with interest and costs stops the case. Respond within the deadline in the notice.') },
+  exemple: exemple(l, T(l, ', varsel om tvangssalg sendt denne måneden', ', notice of forced sale sent this month')),
   inputs: [
     { id: 'type', label: T(l, 'Hva skal selges?', 'What is to be sold?'), choisir: T(l, 'Velg type', 'Choose the type'), def: 0, options: [{ value: '1', label: T(l, 'Bolig eller fast eiendom', 'Home or real property') }, { value: '2', label: T(l, 'Løsøre (bil, båt, innbo)', 'Movables (car, boat, goods)') }] },
-    { id: 'm', label: T(l, 'Måned varselet ble sendt', 'Month the notice was sent'), def: 9, options: moisOpts(l) },
-    { id: 'a', label: T(l, 'År', 'Year'), def: 2026, options: anneeOpts(2024, 2027) },
+    { id: 'm', label: T(l, 'Måned varselet ble sendt', 'Month the notice was sent'), def: 9, options: moisOpts(l), dateExemple: { joursAvant: 0, partie: 'm' } },
+    { id: 'a', label: T(l, 'År', 'Year'), def: 2026, options: anneeOpts(2024, 2027), dateExemple: { joursAvant: 0, partie: 'a' } },
   ],
   run: (v) => {
     if (!v.type) return { head: ['', ''], rows: [], vide: true };

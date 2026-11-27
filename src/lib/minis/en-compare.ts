@@ -16,6 +16,7 @@ const NOTE: Record<Pays, string> = {
 export default (l: string): MiniSpec => ({
   title: 'Compare the Nordic debt rules',
   cta: '',
+  ensuite: { texte: 'Open the pages of the country whose rules apply to you: each one has its own calculator.' },
   exemple: 'Example for a single adult without children',
   inputs: [
     { id: 'pays', label: 'Country whose rules apply', choisir: 'Choose a country', def: 0, options: actifs.map((p, i) => ({ value: String(i + 1), label: PAYS[p].nomEn })) },

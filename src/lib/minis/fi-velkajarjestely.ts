@@ -6,6 +6,7 @@ const eur = money('fi');
 export default (l: string): MiniSpec => ({
   title: T(l, 'Paljonko maksat velkajärjestelyssä?', 'What do you pay in a debt adjustment?'),
   cta: '',
+  ensuite: { texte: T(l, 'Talous- ja velkaneuvonta on maksutonta. Käräjäoikeus vahvistaa maksuohjelman.', 'Financial and debt counselling is free of charge. The district court confirms the programme.'), lien: T(l, ['Velkaneuvonta →', '/fi/velkaneuvonta/'], ['Debt counselling →', '/en/finland/velkaneuvonta-debt-counselling/']) as [string, string] },
   exemple: (v) => exemple(l, T(l, `, nettotulot ${eur(v.netto, l)}, velat ${eur(v.velat, l)}`, `, net income ${eur(v.netto, l)}, debts ${eur(v.velat, l)}`)),
   inputs: [
     { id: 'netto', label: T(l, 'Nettotulot kuukaudessa', 'Net income per month'), def: EX.fi.netPay, unit: unite('fi'), max: 100000, remember: 'ndc-fi-netto' },

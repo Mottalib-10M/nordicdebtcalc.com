@@ -5,6 +5,7 @@ const kr = money('se');
 export default (l: string): MiniSpec => ({
   title: T(l, 'Vad kostar det om du väntar?', 'What does waiting cost?'),
   cta: '',
+  ensuite: { texte: T(l, 'Betala innan ärendet går vidare, eller bestrid skriftligt hos inkassobolaget om kravet är fel. Ett krav som du bestrider går inte vidare till utslag utan domstol.', 'Pay before the case moves on, or dispute in writing to the agency if the claim is wrong. A claim you dispute cannot reach a judgment without a court.') },
   exemple: (v) => exemple(l, T(l, `, inkassokrav på ${kr(v.skuld, l)}`, `, collection demand for ${kr(v.skuld, l)}`)),
   inputs: [
     { id: 'skuld', label: T(l, 'Skulden i kravet', 'Debt in the demand'), def: EX.se.debt, unit: unite('se'), max: 100000000, remember: 'ndc-se-skuld' },
