@@ -9,9 +9,9 @@ export default (l: string): MiniSpec => ({
   exemple: (v) => exemple(l, T(l, `, nettolønn ${kr(v.netto, l)}, gjeld ${kr(v.gjeld, l)}`, `, net pay ${kr(v.netto, l)}, debts ${kr(v.gjeld, l)}`)),
   inputs: [
     { id: 'netto', label: T(l, 'Nettolønn per måned', 'Net pay per month'), def: EX.no.netPay, unit: unite('no'), max: 1000000, remember: 'ndc-no-netto' },
-    { id: 'gjeld', label: T(l, 'All gjeld til sammen', 'All debts together'), def: EX.no.debt * 10, unit: unite('no'), max: 100000000 },
-    { id: 'bolig', label: T(l, 'Boutgifter per måned', 'Housing costs per month'), def: EX.no.housing, unit: unite('no'), max: 200000, avance: true, decisif: true },
-    { id: 'barn', label: T(l, 'Barn som bor hos deg', 'Children living with you'), def: EX.no.children, max: 10, avance: true, decisif: true },
+    { id: 'gjeld', label: T(l, 'All gjeld til sammen', 'All debts together'), def: EX.no.debt * 10, unit: unite('no'), max: 100000000, remember: 'ndc-no-gjeld' },
+    { id: 'bolig', label: T(l, 'Boutgifter per måned', 'Housing costs per month'), def: EX.no.housing, unit: unite('no'), max: 200000, avance: true, decisif: true, remember: 'ndc-no-bolig' },
+    { id: 'barn', label: T(l, 'Barn som bor hos deg', 'Children living with you'), def: EX.no.children, max: 10, avance: true, decisif: true, remember: 'ndc-no-barn' },
   ],
   run: (v) => {
     const r = utleggstrekk(v.netto, { voksne: 1, barnAldre: ages(v.barn, EX.no.childAge), bolig: v.bolig });

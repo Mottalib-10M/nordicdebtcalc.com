@@ -17,6 +17,7 @@ export default (l: string): MiniSpec => ({
     const r = kontrolleraKrav({ paminnelse: v.pam, inkassokrav: v.krav, plan: v.plan, avtalPaminnelse: v.avtal === 1 });
     return {
       verdict: true,
+      ensuite: r.totalt > 0 ? undefined : { texte: T(l, 'Avgifterna följer lagen. Betala senast den sista dag som står i brevet, eller bestrid skriftligt om själva skulden är fel: först om du varken betalar eller bestrider kan borgenären gå vidare till Kronofogden.', 'The fees are lawful. Pay by the last date in the letter, or dispute in writing if the debt itself is wrong: only if you neither pay nor dispute can the creditor go to Kronofogden.') },
       reponse: r.totalt > 0 ? T(l, `Ja, ${kr(r.totalt, l)} för mycket`, `Yes, ${kr(r.totalt, l)} too much`) : T(l, 'Nej, avgifterna håller sig inom taket', 'No, the fees are within the cap'),
       head: [T(l, 'Mer än lagen tillåter', 'More than the law allows'), r.totalt > 0 ? kr(r.totalt, l) : T(l, 'Inget, avgifterna håller sig inom taket', 'Nothing, the fees are within the cap')],
       rows: [

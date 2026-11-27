@@ -19,6 +19,7 @@ export default (l: string): MiniSpec => ({
     const maksettu = r.maksuPoistaa && v.maksettu === 1;
     return {
       verdict: true,
+      ensuite: !maksettu && r.pvm <= BUILD_TODAY ? { texte: T(l, 'Jos merkintä näkyy vielä, pyydä tiedot kirjallisesti siltä luottotietoyhtiöltä, joka rekisteriä ylläpitää, ja tarkista, että merkintä on poistettu.', 'If the entry still shows, ask in writing for your data from the credit reference agency that keeps the register, and check that the entry has gone.') } : undefined,
       reponse: maksettu ? T(l, 'Poistetaan maksun jälkeen', 'Removed after payment') : r.pvm <= BUILD_TODAY ? T(l, 'Pitäisi olla jo poistettu', 'Should already be gone') : T(l, 'Voi vielä näkyä', 'May still appear'),
       head: maksettu ? [T(l, 'Merkintä poistetaan', 'The entry is removed'), T(l, `${FI.merkinta.maksunJalkeenKk} kuukauden kuluessa maksutiedon saapumisesta`, `within ${FI.merkinta.maksunJalkeenKk} month of the payment being reported`)] : [T(l, 'Merkintä poistuu viimeistään', 'The entry goes at the latest'), moisAnnee(r.pvm, l)],
       rows: [

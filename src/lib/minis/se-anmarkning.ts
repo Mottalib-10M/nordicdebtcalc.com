@@ -18,6 +18,7 @@ export default (l: string): MiniSpec => ({
     const borta = r.datum <= BUILD_TODAY;
     return {
       verdict: true,
+      ensuite: borta ? { texte: T(l, 'Ser du anmärkningen ändå, be kreditupplysningsföretaget ta bort den nu med hänvisning till kreditupplysningslagen 8 §.', 'If you still see the remark, ask the credit reference agency to remove it now, citing section 8 of the Credit Information Act.') } : undefined,
       reponse: borta ? T(l, 'Ska redan vara borttagen', 'Should already be gone') : T(l, 'Finns kvar i dag', 'Still on file today'),
       head: [T(l, 'Ska vara borttagen senast', 'Must be deleted by'), moisAnnee(r.datum, l)],
       rows: [[T(l, 'Längsta tid', 'Maximum period'), T(l, `${r.ar} år`, `${r.ar} years`)]],

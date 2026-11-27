@@ -12,7 +12,7 @@ export default (l: string): MiniSpec => ({
     { id: 'netto', label: T(l, 'Nettotulot kuukaudessa', 'Net income per month'), def: EX.fi.netPay, unit: unite('fi'), max: 100000, remember: 'ndc-fi-netto' },
     { id: 'asuminen', label: T(l, 'Asumismenot kuukaudessa', 'Housing costs per month'), def: EX.fi.housing, unit: unite('fi'), max: 20000 },
     { id: 'muut', label: T(l, 'Muut välttämättömät elinkustannukset', 'Other necessary living costs'), def: suojaosuusKk(EX.fi.children), unit: unite('fi'), max: 20000, decimals: 2, help: T(l, 'Esimerkissä ulosoton suojaosuuden suuruinen; oikea määrä tulee oikeusministeriön asetuksesta.', 'The example uses the enforcement protected portion; the real amount comes from a Ministry of Justice decree.') },
-    { id: 'velat', label: T(l, 'Velat yhteensä', 'Total debts'), def: EX.fi.debt * 10, unit: unite('fi'), max: 10000000 },
+    { id: 'velat', label: T(l, 'Velat yhteensä', 'Total debts'), def: EX.fi.debt * 10, unit: unite('fi'), max: 10000000, remember: 'ndc-fi-velat' },
     { id: 'kesto', label: T(l, 'Maksuohjelman kesto', 'Length of the payment programme'), def: FI.velkajarjestely.vuodet, options: [{ value: String(FI.velkajarjestely.vuodet), label: T(l, 'Kolme vuotta (pääsääntö)', 'Three years (main rule)') }, { value: String(FI.velkajarjestely.esteVuodet), label: T(l, 'Viisi vuotta (esteestä huolimatta)', 'Five years (granted despite an obstacle)') }], avance: true },
   ],
   run: (v) => {

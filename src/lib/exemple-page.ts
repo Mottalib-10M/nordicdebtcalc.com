@@ -1,11 +1,13 @@
-/** Résumé d'une page avec ses phrases d'exemple (<!--ex--> … <!--/ex-->) étiquetées en ligne (portage D, 2026-11-27).
- *  shortcut: le bloc <Exemple> de la trame sortirait l'exemple du seul paragraphe citable (≥ 120 mots, §21) ; l'exemple
- *  reste donc dans ce paragraphe, étiqueté et caché à la 1re saisie. À revoir si la trame admet un résumé plus court. */
-import { libellesTrame } from './libelles-trame';
+/** Exemple chiffré gardé DANS le paragraphe citable (2026-11-27, D4, point 51 ; repris de nordicdebtcalc.com) : sorti dans un
+ *  bloc `<Exemple>`, il faisait tomber 28 pages (nordicdebtcalc) et 16 pages (schuldnerrechner) sous les 120 mots du bloc
+ *  citable (check-seo §21). Le passage entre `<!--ex-->` et `<!--/ex-->` d'un résumé en texte est étiqueté « Exemple : » et
+ *  caché à la première saisie dans l'outil de ce sujet (`annoncerSaisie`, mini-etat.ts) ; il reste dans le HTML (indexé).
+ *  Même rendu que `<Exemple enLigne>` (Exemple.astro), pour un paragraphe posé en `set:html`. */
+import { libelleDp, libellesTrame } from './libelles-trame';
 const brut = (t: string) => t.replace(/<[^>]+>/g, '');
-export function exempleEnLigne(resume: string, kind: string, lang: string, _outil?: Record<string, number>): string {
+const esc = (t: string) => brut(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+export function exempleEnLigne(resume: string, kind: string, lang: string): string {
   const [avant, ex, apres = ''] = resume.split(/<!--\/?ex-->/);
-  if (ex === undefined) return brut(resume);
-  const esc = (t: string) => brut(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  return `${esc(avant)}<span data-exemple-texte="${kind}"><strong>${libellesTrame(lang).exempleTitre}:</strong> ${esc(ex)}</span>${esc(apres)}`;
+  if (ex === undefined) return esc(resume);
+  return `${esc(avant)}<span data-exemple-texte="${kind}"><strong>${libelleDp(libellesTrame(lang).exempleTitre, lang)}</strong> ${esc(ex)}</span>${esc(apres)}`;
 }

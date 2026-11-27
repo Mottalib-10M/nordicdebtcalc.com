@@ -18,6 +18,7 @@ export default (l: string): MiniSpec => ({
     const borte = r.straks || r.dato <= BUILD_TODAY;
     return {
       verdict: true,
+      ensuite: borte ? { texte: T(l, 'Står anmerkningen der fortsatt, krev skriftlig at opplysningen slettes, og kontroller selv hos kredittopplysningsforetaket at den er fjernet.', 'If the remark is still there, demand in writing that it be deleted, and check with the credit reference agency yourself that it has gone.') } : undefined,
       reponse: borte ? T(l, 'Skal være slettet', 'Should be gone') : T(l, 'Kan fortsatt brukes', 'May still be used'),
       head: r.straks ? [T(l, 'Skal ikke lenger brukes', 'May no longer be used'), T(l, 'Fra kravet er gjort opp', 'From the day the claim is settled')] : [T(l, 'Kan brukes til og med', 'May be used until'), moisAnnee(r.dato, l)],
       rows: [

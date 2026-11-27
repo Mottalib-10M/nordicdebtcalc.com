@@ -10,11 +10,11 @@ export default (l: string): MiniSpec => ({
   exemple: (v) => exemple(l, T(l, `, nettoindkomst ${kr(v.netto, l)}, gæld ${kr(v.gaeld, l)}`, `, net income ${kr(v.netto, l)}, debts ${kr(v.gaeld, l)}`)),
   inputs: [
     { id: 'netto', label: T(l, 'Din nettoindkomst pr. måned', 'Your net income per month'), def: EX.dk.netPay, unit: unite('dk'), max: 1000000, remember: 'ndc-dk-netto' },
-    { id: 'gaeld', label: T(l, 'Samlet gæld', 'Total debts'), def: EX.dk.debt * 15, unit: unite('dk'), max: 100000000 },
-    { id: 'bolig', label: T(l, 'Nettoboligudgift pr. måned', 'Net housing cost per month'), def: EX.dk.housing, unit: unite('dk'), max: 200000 },
+    { id: 'gaeld', label: T(l, 'Samlet gæld', 'Total debts'), def: EX.dk.debt * 15, unit: unite('dk'), max: 100000000, remember: 'ndc-dk-gaeld' },
+    { id: 'bolig', label: T(l, 'Nettoboligudgift pr. måned', 'Net housing cost per month'), def: EX.dk.housing, unit: unite('dk'), max: 200000, remember: 'ndc-dk-bolig' },
     { id: 'par', label: T(l, 'Ægtefælle eller samlever?', 'Spouse or cohabiting partner?'), def: 1, options: [{ value: '1', label: T(l, 'Nej', 'No') }, { value: '2', label: T(l, 'Ja', 'Yes') }] },
     { id: 'partner', label: T(l, 'Partnerens nettoindkomst pr. måned', 'Partner’s net income per month'), def: 0, unit: unite('dk'), max: 1000000, showIf: (v) => v.par === 2 },
-    { id: 'barn', label: T(l, 'Hjemmeboende børn', 'Children living with you'), def: EX.dk.children, max: 10, avance: true, decisif: true },
+    { id: 'barn', label: T(l, 'Hjemmeboende børn', 'Children living with you'), def: EX.dk.children, max: 10, avance: true, decisif: true, remember: 'ndc-dk-barn' },
     { id: 'alder', label: T(l, 'Børnenes alder', 'Age of the children'), def: EX.dk.childAge, max: 17, avance: true, decisif: true },
   ],
   run: (v) => {

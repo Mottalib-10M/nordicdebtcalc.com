@@ -9,8 +9,8 @@ export default (l: string): MiniSpec => ({
   exemple: (v) => exemple(l, T(l, `, nettopalkka ${eur(v.netto, l)}, velat ${eur(v.velat, l)}`, `, net pay ${eur(v.netto, l)}, debts ${eur(v.velat, l)}`)),
   inputs: [
     { id: 'netto', label: T(l, 'Nettopalkka kuukaudessa', 'Net pay per month'), def: EX.fi.netPay, unit: unite('fi'), max: 100000, remember: 'ndc-fi-netto' },
-    { id: 'velat', label: T(l, 'Kaikki velat yhteensä', 'All debts together'), def: EX.fi.debt * 10, unit: unite('fi'), max: 10000000 },
-    { id: 'huollettavat', label: T(l, 'Elatuksesi varassa olevat', 'People you support'), def: EX.fi.children, max: 10, avance: true, decisif: true },
+    { id: 'velat', label: T(l, 'Kaikki velat yhteensä', 'All debts together'), def: EX.fi.debt * 10, unit: unite('fi'), max: 10000000, remember: 'ndc-fi-velat' },
+    { id: 'huollettavat', label: T(l, 'Elatuksesi varassa olevat', 'People you support'), def: EX.fi.children, max: 10, avance: true, decisif: true, remember: 'ndc-fi-huollettavat' },
   ],
   run: (v) => {
     const r = ulosotto({ netto: v.netto, huollettavat: v.huollettavat, velka: v.velat });

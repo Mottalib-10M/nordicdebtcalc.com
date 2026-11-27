@@ -10,7 +10,7 @@ export default (l: string): MiniSpec => ({
   exemple: (v) => exemple(l, T(l, `, gæld på ${kr(v.belob, l)} fra for otte måneder siden`, `, debt of ${kr(v.belob, l)} from eight months ago`)),
   inputs: [
     { id: 'type', label: T(l, 'Hvem skylder du pengene?', 'Who do you owe the money to?'), choisir: T(l, 'Vælg kreditor', 'Choose the creditor'), def: 0, options: [{ value: '1', label: T(l, 'Privat kreditor (firma, bank)', 'Private creditor (company, bank)') }, { value: '2', label: T(l, 'Offentlig myndighed', 'Public authority') }] },
-    { id: 'belob', label: T(l, 'Gæld til denne kreditor', 'Debt to this creditor'), def: EX.dk.debt, unit: unite('dk'), max: 100000000 },
+    { id: 'belob', label: T(l, 'Gæld til denne kreditor', 'Debt to this creditor'), def: EX.dk.debt, unit: unite('dk'), max: 100000000, remember: 'ndc-dk-fordring' },
     { id: 'grundlag', label: T(l, 'Har du skriftligt erkendt gælden, eller er der taget retslige skridt?', 'Have you acknowledged the debt in writing, or have legal steps been taken?'), def: 1, options: [{ value: '1', label: T(l, 'Ja', 'Yes') }, { value: '2', label: T(l, 'Nej', 'No') }], showIf: (v) => v.type !== 2 },
     { id: 'm', label: T(l, 'Måned, hvor gælden skulle være betalt', 'Month of the default'), def: 3, options: moisOpts(l), avance: true, dateExemple: { joursAvant: 240, partie: 'm' } },
     { id: 'a', label: T(l, 'År', 'Year'), def: 2026, options: anneeOpts(2018, 2027), avance: true, dateExemple: { joursAvant: 240, partie: 'a' } },
@@ -20,6 +20,7 @@ export default (l: string): MiniSpec => ({
     const r = rki({ offentlig: v.type === 2, belob: v.belob, grundlag: v.grundlag === 1, dato: iso(v.a, v.m) });
     return {
       verdict: true,
+      ensuite: { texte: r.kan ? T(l, 'Har du betalt, så bed kreditor bekræfte betalingen skriftligt, og spørg bureauet, hvornår registreringen fjernes.', 'If you have paid, ask the creditor to confirm payment in writing and ask the agency when the entry goes.') : T(l, 'Er du alligevel registreret, så bed bureauet om at slette oplysningen, og klag til Datatilsynet, hvis bureauet afviser.', 'If you are registered anyway, ask the agency to delete the entry, and complain to Datatilsynet if the agency refuses.') },
       reponse: r.kan ? T(l, 'Ja, betingelserne er opfyldt', 'Yes, the conditions are met') : T(l, 'Nej, ikke efter loven', 'No, not under the Act'),
       head: [T(l, 'Beløbsgrænse', 'Amount threshold'), T(l, `over ${kr(r.graense, l)}`, `over ${kr(r.graense, l)}`)],
       rows: [

@@ -9,10 +9,10 @@ export default (l: string): MiniSpec => ({
   exemple: (v) => exemple(l, T(l, `, nettolønn ${kr(v.netto, l)}, boutgifter ${kr(v.bolig, l)}`, `, net pay ${kr(v.netto, l)}, housing ${kr(v.bolig, l)}`)),
   inputs: [
     { id: 'netto', label: T(l, 'Nettolønn per måned', 'Net pay per month'), def: EX.no.netPay, unit: unite('no'), max: 1000000, remember: 'ndc-no-netto' },
-    { id: 'bolig', label: T(l, 'Boutgifter per måned (husleie eller renter)', 'Housing costs per month (rent or mortgage interest)'), def: EX.no.housing, unit: unite('no'), max: 200000 },
+    { id: 'bolig', label: T(l, 'Boutgifter per måned (husleie eller renter)', 'Housing costs per month (rent or mortgage interest)'), def: EX.no.housing, unit: unite('no'), max: 200000, remember: 'ndc-no-bolig' },
     { id: 'voksne', label: T(l, 'Husstand', 'Household'), def: 1, options: [{ value: '1', label: T(l, 'Enslig', 'Single') }, { value: '2', label: T(l, 'Gift eller samboer', 'Married or cohabiting') }] },
-    { id: 'barn', label: T(l, 'Barn du forsørger', 'Children you support'), def: EX.no.children, max: 10 },
-    { id: 'alder', label: T(l, 'Barnas alder', 'Age of the children'), def: EX.no.childAge, max: 25, avance: true, showIf: (v) => v.barn > 0 },
+    { id: 'barn', label: T(l, 'Barn du forsørger', 'Children you support'), def: EX.no.children, max: 10, remember: 'ndc-no-barn' },
+    { id: 'alder', label: T(l, 'Barnas alder', 'Age of the children'), def: EX.no.childAge, max: 25, avance: true, showIf: (v) => v.barn > 0, remember: 'ndc-no-alder' },
   ],
   run: (v) => {
     const r = utleggstrekk(v.netto, { voksne: v.voksne === 2 ? 2 : 1, barnAldre: ages(v.barn, v.alder), bolig: v.bolig });
