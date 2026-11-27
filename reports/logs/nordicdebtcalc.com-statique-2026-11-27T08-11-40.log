@@ -1,0 +1,170 @@
+
+> nordicdebtcalc.com@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> nordicdebtcalc.com@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+08:11:42 [types] Generated 24ms
+08:11:42 [build] output: "static"
+08:11:42 [build] mode: "static"
+08:11:42 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/nordicdebtcalc.com/dist/
+08:11:42 [build] Collecting build info...
+08:11:42 [build] ✓ Completed in 39ms.
+08:11:42 [build] Building static entrypoints...
+08:11:43 [vite] ✓ built in 1.27s
+08:11:44 [vite] ✓ built in 686ms
+08:11:44 [build] Rearranging server assets...
+
+ generating static routes 
+08:11:44   ├─ /404.html (+12ms) 
+08:11:44   ├─ /embed/sweden-debt/index.html (+18ms) 
+08:11:44   ├─ /en/widget/index.html (+6ms) 
+08:11:44   ├─ /en/about/index.html (+4ms) 
+08:11:44   ├─ /sv/om-oss/index.html (+5ms) 
+08:11:44   ├─ /nb/om-oss/index.html (+3ms) 
+08:11:44   ├─ /da/kontakt-om-os/index.html (+4ms) 
+08:11:44   ├─ /fi/tietoa/index.html (+4ms) 
+08:11:44   ├─ /en/method/index.html (+4ms) 
+08:11:44   ├─ /sv/om-oss-metod/index.html (+3ms) 
+08:11:44   ├─ /nb/metode/index.html (+2ms) 
+08:11:44   ├─ /da/metode/index.html (+2ms) 
+08:11:44   ├─ /fi/laskentatapa/index.html (+2ms) 
+08:11:44   ├─ /en/legal-notice/index.html (+2ms) 
+08:11:44   ├─ /sv/villkor/index.html (+2ms) 
+08:11:44   ├─ /nb/vilkar/index.html (+2ms) 
+08:11:44   ├─ /da/vilkaar/index.html (+2ms) 
+08:11:44   ├─ /fi/kayttoehdot/index.html (+2ms) 
+08:11:44   ├─ /en/privacy/index.html (+2ms) 
+08:11:44   ├─ /sv/integritetspolicy/index.html (+2ms) 
+08:11:44   ├─ /nb/personvern/index.html (+2ms) 
+08:11:44   ├─ /da/privatliv/index.html (+2ms) 
+08:11:44   ├─ /fi/tietosuoja/index.html (+1ms) 
+08:11:44   ├─ /en/cookies/index.html (+1ms) 
+08:11:44   ├─ /sv/cookies/index.html (+2ms) 
+08:11:44   ├─ /nb/informasjonskapsler/index.html (+3ms) 
+08:11:44   ├─ /da/cookies/index.html (+2ms) 
+08:11:44   ├─ /fi/evasteet/index.html (+2ms) 
+08:11:44   ├─ /en/index.html (+16ms) 
+08:11:44   ├─ /sv/index.html (+6ms) 
+08:11:44   ├─ /nb/index.html (+6ms) 
+08:11:44   ├─ /da/index.html (+5ms) 
+08:11:44   ├─ /fi/index.html (+4ms) 
+08:11:44   ├─ /sv/skuldsanering/index.html (+6ms) 
+08:11:44   ├─ /en/sweden/debt-restructuring/index.html (+5ms) 
+08:11:44   ├─ /sv/loneutmatning/index.html (+5ms) 
+08:11:44   ├─ /en/sweden/wage-garnishment/index.html (+3ms) 
+08:11:44   ├─ /sv/betalningsforelaggande/index.html (+5ms) 
+08:11:44   ├─ /en/sweden/order-to-pay/index.html (+5ms) 
+08:11:44   ├─ /sv/inkasso/index.html (+4ms) 
+08:11:44   ├─ /en/sweden/debt-collection-fees/index.html (+4ms) 
+08:11:44   ├─ /sv/inkassobolag/index.html (+4ms) 
+08:11:44   ├─ /en/sweden/collection-agency-check/index.html (+3ms) 
+08:11:44   ├─ /sv/inkassokrav/index.html (+3ms) 
+08:11:44   ├─ /en/sweden/collection-demand/index.html (+3ms) 
+08:11:44   ├─ /sv/betalningsanmarkning/index.html (+4ms) 
+08:11:44   ├─ /en/sweden/payment-remark/index.html (+3ms) 
+08:11:44   ├─ /sv/skuldebrev/index.html (+5ms) 
+08:11:44   ├─ /en/sweden/promissory-note/index.html (+5ms) 
+08:11:44   ├─ /nb/gjeldsordning/index.html (+6ms) 
+08:11:44   ├─ /en/norway/gjeldsordning-debt-settlement/index.html (+4ms) 
+08:11:44   ├─ /nb/namsmannen/index.html (+3ms) 
+08:11:44   ├─ /en/norway/namsmannen-wage-deduction/index.html (+4ms) 
+08:11:44   ├─ /nb/tvangssalg/index.html (+6ms) 
+08:11:44   ├─ /en/norway/forced-sale/index.html (+16ms) 
+08:11:44   ├─ /nb/inkasso/index.html (+11ms) 
+08:11:44   ├─ /en/norway/debt-collection-fees/index.html (+8ms) 
+08:11:44   ├─ /nb/inkassoselskap/index.html (+4ms) 
+08:11:44   ├─ /en/norway/collection-agency-deadlines/index.html (+5ms) 
+08:11:44   ├─ /nb/betalingsanmerkning/index.html (+8ms) 
+08:11:44   ├─ /en/norway/payment-remark/index.html (+4ms) 
+08:11:44   ├─ /da/gaeldssanering/index.html (+4ms) 
+08:11:44   ├─ /en/denmark/gaeldssanering-debt-relief/index.html (+5ms) 
+08:11:44   ├─ /da/fogedretten/index.html (+3ms) 
+08:11:44   ├─ /en/denmark/fogedretten-bailiffs-court/index.html (+4ms) 
+08:11:44   ├─ /da/inkasso/index.html (+5ms) 
+08:11:44   ├─ /en/denmark/debt-collection-fees/index.html (+3ms) 
+08:11:44   ├─ /da/rki/index.html (+5ms) 
+08:11:44   ├─ /en/denmark/rki-credit-register/index.html (+7ms) 
+08:11:44   ├─ /fi/velkajarjestely/index.html (+6ms) 
+08:11:44   ├─ /en/finland/velkajarjestely-debt-adjustment/index.html (+5ms) 
+08:11:44   ├─ /fi/velkaneuvonta/index.html (+5ms) 
+08:11:44   ├─ /en/finland/velkaneuvonta-debt-counselling/index.html (+5ms) 
+08:11:44   ├─ /fi/ulosotto/index.html (+3ms) 
+08:11:44   ├─ /en/finland/ulosotto-wage-garnishment/index.html (+3ms) 
+08:11:44   ├─ /fi/perintatoimisto/index.html (+3ms) 
+08:11:44   ├─ /en/finland/collection-agency-costs/index.html (+4ms) 
+08:11:44   ├─ /fi/maksuhairiomerkinta/index.html (+4ms) 
+08:11:44   ├─ /en/finland/payment-default-entry/index.html (+5ms) 
+08:11:44   ├─ /index.html (+6ms) 
+08:11:44 ✓ Completed in 416ms.
+
+08:11:44 [build] ✓ Completed in 2.42s.
+08:11:44 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+08:11:44 [build] 80 page(s) built in 2.49s
+08:11:44 [build] Complete!
+typo-nbsp: 0 espace(s) rendue(s) insécable(s) dans 0 page(s)
+check-snippets : 61 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/nordicdebtcalc.com
+
+
+ Test Files  10 passed (10)
+      Tests  177 passed (177)
+   Start at  08:11:50
+   Duration  1.42s (transform 4.36s, setup 0ms, import 5.85s, tests 838ms, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 61 pages indexables, 0 à corriger
+
+. : 61 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 79 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 83 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 43 source(s) (43 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
+   (avertissement) /da/gaeldssanering/ : liste courte réglée d'avance (outil-dk-gaeldssanering-par) dans « dk-gaeldssanering » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /da/rki/ : liste courte réglée d'avance (outil-dk-rki-grundlag) dans « dk-rki » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/denmark/gaeldssanering-debt-relief/ : liste courte réglée d'avance (outil-dk-gaeldssanering-par) dans « dk-gaeldssanering » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/denmark/rki-credit-register/ : liste courte réglée d'avance (outil-dk-rki-grundlag) dans « dk-rki » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/finland/collection-agency-costs/ : liste courte réglée d'avance (outil-fi-perinta-suora) dans « fi-perinta » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/finland/payment-default-entry/ : liste courte réglée d'avance (outil-fi-merkinta-maksettu) dans « fi-merkinta » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/finland/velkajarjestely-debt-adjustment/ : liste courte réglée d'avance (outil-fi-velkajarjestely-kesto) dans « fi-velkajarjestely » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/finland/velkaneuvonta-debt-counselling/ : liste courte réglée d'avance (outil-fi-velkaneuvonta-tuomio) dans « fi-velkaneuvonta » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/norway/forced-sale/ : liste courte réglée d'avance (outil-no-tvangssalg-a) dans « no-tvangssalg » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/norway/namsmannen-wage-deduction/ : liste courte réglée d'avance (outil-no-namsmannen-voksne) dans « no-namsmannen » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/sweden/collection-agency-check/ : liste courte réglée d'avance (outil-se-inkassobolag-avtal) dans « se-inkassobolag » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/sweden/order-to-pay/ : liste courte réglée d'avance (outil-se-forelaggande-a) dans « se-forelaggande » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/sweden/wage-garnishment/ : liste courte réglée d'avance (outil-se-loneutmatning-vuxna) dans « se-loneutmatning » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fi/maksuhairiomerkinta/ : liste courte réglée d'avance (outil-fi-merkinta-maksettu) dans « fi-merkinta » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fi/perintatoimisto/ : liste courte réglée d'avance (outil-fi-perinta-suora) dans « fi-perinta » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fi/velkajarjestely/ : liste courte réglée d'avance (outil-fi-velkajarjestely-kesto) dans « fi-velkajarjestely » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fi/velkaneuvonta/ : liste courte réglée d'avance (outil-fi-velkaneuvonta-tuomio) dans « fi-velkaneuvonta » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /nb/namsmannen/ : liste courte réglée d'avance (outil-no-namsmannen-voksne) dans « no-namsmannen » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /nb/tvangssalg/ : liste courte réglée d'avance (outil-no-tvangssalg-a) dans « no-tvangssalg » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /sv/betalningsforelaggande/ : liste courte réglée d'avance (outil-se-forelaggande-a) dans « se-forelaggande » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+. : 51 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 61 pages, 61 avec hreflang, 0 à corriger
+. : 35 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (81 pages, Clarity sur 0, GA4 sur 0, langues da, en, fi, nb, sv)
+check-droits : 79 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : calculbourse.com (build local) (52 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 5 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 327 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/53 page(s) où le terme-clé du titre manque {}
