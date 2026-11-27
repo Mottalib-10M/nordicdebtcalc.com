@@ -4,7 +4,16 @@
 compare les quatre pays.** Dernier contrôle complet : build **80 pages** (61 indexables) sans erreur ; vitest **168/168** ;
 `npm run check:statique` **code 0**.
 
-## Portage du correctif D (2026-11-27) — en cours
+## Test naïf, tour 02 (2026-11-27, après portage D) — NON VALIDÉ (Utilité 6,7 < 7), arrêt selon le brief
+
+- Version testée 6736e5a ; dossier `reports/test-naif-2026-11-27-tour02/`. Notes C/F/U : Maria sv 8/7/6, Jonas nb 8/7/7, Pekka fi 8/8/7 ;
+  moyennes 8,0 / 7,3 / 6,7 (tour 01 : 7,0 / 6,7 / 7,3). `check-test-naif.py` : 1 défaut (Utilité).
+- Passage navigateur : 1er passage en échec (check-saisie : âge des enfants démonté quand « barn » est vidé, champ désormais hors du
+  repli) → `showIf` retiré (6736e5a) ; 2e passage à 0, captures dans la langue de chaque persona (`--neuf=sv-SE/nb-NO/fi-FI`).
+- Reproches restants : mémoire partielle entre pages (accueil et page suivante mêlent la valeur gardée et l'exemple : 5 253 kr,
+  8 vuotta, 23 dager) ; en-tête sans ☰ sur accueil et pages de service ; 0 kr sv sans démarche face à la lettre de Kronofogden.
+
+## Portage du correctif D (2026-11-27)
 
 - Fusion trois voies des fichiers de trame (base banc-D 6bc88c2, trame `_trame` 386eb58) : composants, libellés, format, NumberField,
   Exemple.astro, tests 2026-11-27, 13 scripts ; `mini-specs.ts` garde le registre par glob + cache `DEJA` ; `check-url-propre.mjs`
