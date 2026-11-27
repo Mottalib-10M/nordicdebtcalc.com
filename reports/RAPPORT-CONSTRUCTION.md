@@ -4,6 +4,32 @@
 compare les quatre pays.** Dernier contrôle complet : build **80 pages** (61 indexables) sans erreur ; vitest **168/168** ;
 `npm run check:statique` **code 0**.
 
+## Portage D3 + D4 et tour 03 (2026-11-27, après-midi) — VALIDÉ (8,0 / 7,7 / 7,3), arrêt selon le brief
+
+- Tour 03 : version 8bcbb5a, `reports/test-naif-2026-11-27-tour03/` ; Maria sv 8/7/7, Jonas nb 8/8/8, Pekka fi 8/8/7 ;
+  `check-test-naif.py` 0 défaut. Restent : valeurs reprises rangées sous « exempelvärden / Eksempel for en enslig forelder… »
+  (maquette AVANT-APRES-2 et persona unique de la factory) ; durée fi sans intérêts ; un seul âge pour plusieurs enfants (sv).
+- Défauts de factory vus : (a) `mini-etat.ts` `ecrire()` efface la clé pour 0 : « 0 enfant » tapé n'est jamais retenu, la page suivante
+  reste un exemple ; (b) une valeur d'exemple non montrée (âge des enfants sur les accueils) échappe à « tout ou exemple » : contourné ici
+  par un champ `showIf: () => false` à clé `remember` ; (c) libellé du repli « (exempelvärden) / Det här antog vi » même pour une valeur
+  reprise de la mémoire ; (d) `decoupe.py` met les menus des autres langues (08, 14) dans le lot du testeur 1.
+
+- Fichiers de trame (base banc-D 6910dfa, trame `_trame` d85355f) : le site était identique à la base pour tous, donc version trame ;
+  `tests/trame-2026-11-26c.test.ts` fusionné (type `unknown` de la trame). `src/lib/exemple-page.ts` du site remplacé par celui de la
+  trame (même rendu, `libelleDp`) ; scripts de page de ContentPage / HomePage retirés (`annoncerSaisie` cache l'exemple). `<Exemple enLigne>`
+  n'est pas utilisable ici : le résumé passe en chaîne à `<Clamp text=…>`, d'où `exempleEnLigne()` de la trame (forme prévue pour `set:html`).
+- Étape suivante par issue (test 27 §2, 25 rouges) : se-anmarkning, se-inkassobolag, dk-rki, fi-merkinta, no-anmerkning ; textes repris des
+  pages (FAQ, corps) déjà relues. sv löneutmätning, cas 0 kr : comparer le förbehållsbelopp du beslut, demander un nouveau calcul avec
+  kvitton, överklaga till tingsrätten dans le délai du beslut (phrases déjà sur la page).
+- Mémoire (D4) : clés communes `ndc-<pays>-{boende|bolig, barn, alder, skulder|gjeld|gaeld|velat, huollettavat}`, `dk-rki.belob` →
+  `ndc-dk-fordring`. Accueils sv / nb / dk : champ `alder` non montré (`showIf: () => false`) repris de la mémoire, sinon 8 ans comme avant
+  (l'âge d'exemple caché donnait 49 kr sur l'accueil contre 0 kr sur löneutmätning, vu sur capture, commit 8bcbb5a).
+- En-tête téléphone : au plus un code de langue dans la barre, les autres en tête du menu ☰ (☰ visible sur accueils et pages de service).
+- Vérifié sur captures (passage 2, sortie 0) : Maria, accueil après ses dettes = son cas (« Går inte: inget betalningsutrymme », 0 kr),
+  skuldsanering = son cas (0 kr, 60 000 kr effacés) ; Jonas, inkassoselskap = montant repris, page annoncée comme exemple ; Pekka, accueil
+  fi annoncé comme exemple, verdict tu (plus de « 8 vuotta »).
+- Capture de l'accueil pour l'éditeur : `reports/accueil-sv-tour03-1.png`, `-suite1.png` (accueil non modifié).
+
 ## Test naïf, tour 02 (2026-11-27, après portage D) — NON VALIDÉ (Utilité 6,7 < 7), arrêt selon le brief
 
 - Version testée 6736e5a ; dossier `reports/test-naif-2026-11-27-tour02/`. Notes C/F/U : Maria sv 8/7/6, Jonas nb 8/7/7, Pekka fi 8/8/7 ;

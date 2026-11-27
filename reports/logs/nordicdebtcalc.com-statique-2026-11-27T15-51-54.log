@@ -1,0 +1,153 @@
+
+> nordicdebtcalc.com@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py . && python3 scripts/check-charte.py . && python3 scripts/check-reste-autre-site.py . && bash $HOME/Documents/GitHub/_trame/test-naif/relever-statique.sh .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> nordicdebtcalc.com@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+15:51:55 [types] Generated 17ms
+15:51:55 [build] output: "static"
+15:51:55 [build] mode: "static"
+15:51:55 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/nordicdebtcalc.com/dist/
+15:51:55 [build] Collecting build info...
+15:51:55 [build] ✓ Completed in 33ms.
+15:51:55 [build] Building static entrypoints...
+15:51:57 [vite] ✓ built in 1.27s
+15:51:57 [vite] ✓ built in 589ms
+15:51:57 [build] Rearranging server assets...
+
+ generating static routes 
+15:51:57   ├─ /404.html (+10ms) 
+15:51:57   ├─ /embed/sweden-debt/index.html (+15ms) 
+15:51:57   ├─ /en/widget/index.html (+5ms) 
+15:51:57   ├─ /en/about/index.html (+4ms) 
+15:51:57   ├─ /sv/om-oss/index.html (+4ms) 
+15:51:57   ├─ /nb/om-oss/index.html (+2ms) 
+15:51:57   ├─ /da/kontakt-om-os/index.html (+5ms) 
+15:51:57   ├─ /fi/tietoa/index.html (+4ms) 
+15:51:57   ├─ /en/method/index.html (+4ms) 
+15:51:57   ├─ /sv/om-oss-metod/index.html (+2ms) 
+15:51:57   ├─ /nb/metode/index.html (+2ms) 
+15:51:57   ├─ /da/metode/index.html (+2ms) 
+15:51:57   ├─ /fi/laskentatapa/index.html (+1ms) 
+15:51:57   ├─ /en/legal-notice/index.html (+2ms) 
+15:51:57   ├─ /sv/villkor/index.html (+2ms) 
+15:51:57   ├─ /nb/vilkar/index.html (+1ms) 
+15:51:57   ├─ /da/vilkaar/index.html (+1ms) 
+15:51:57   ├─ /fi/kayttoehdot/index.html (+2ms) 
+15:51:57   ├─ /en/privacy/index.html (+1ms) 
+15:51:57   ├─ /sv/integritetspolicy/index.html (+1ms) 
+15:51:57   ├─ /nb/personvern/index.html (+1ms) 
+15:51:57   ├─ /da/privatliv/index.html (+1ms) 
+15:51:57   ├─ /fi/tietosuoja/index.html (+1ms) 
+15:51:57   ├─ /en/cookies/index.html (+1ms) 
+15:51:57   ├─ /sv/cookies/index.html (+1ms) 
+15:51:57   ├─ /nb/informasjonskapsler/index.html (+1ms) 
+15:51:57   ├─ /da/cookies/index.html (+1ms) 
+15:51:57   ├─ /fi/evasteet/index.html (+1ms) 
+15:51:57   ├─ /en/index.html (+14ms) 
+15:51:57   ├─ /sv/index.html (+9ms) 
+15:51:57   ├─ /nb/index.html (+7ms) 
+15:51:57   ├─ /da/index.html (+7ms) 
+15:51:57   ├─ /fi/index.html (+6ms) 
+15:51:57   ├─ /sv/skuldsanering/index.html (+6ms) 
+15:51:57   ├─ /en/sweden/debt-restructuring/index.html (+7ms) 
+15:51:57   ├─ /sv/loneutmatning/index.html (+5ms) 
+15:51:57   ├─ /en/sweden/wage-garnishment/index.html (+3ms) 
+15:51:57   ├─ /sv/betalningsforelaggande/index.html (+4ms) 
+15:51:57   ├─ /en/sweden/order-to-pay/index.html (+4ms) 
+15:51:57   ├─ /sv/inkasso/index.html (+3ms) 
+15:51:57   ├─ /en/sweden/debt-collection-fees/index.html (+3ms) 
+15:51:57   ├─ /sv/inkassobolag/index.html (+3ms) 
+15:51:57   ├─ /en/sweden/collection-agency-check/index.html (+3ms) 
+15:51:57   ├─ /sv/inkassokrav/index.html (+3ms) 
+15:51:57   ├─ /en/sweden/collection-demand/index.html (+3ms) 
+15:51:57   ├─ /sv/betalningsanmarkning/index.html (+3ms) 
+15:51:57   ├─ /en/sweden/payment-remark/index.html (+3ms) 
+15:51:57   ├─ /sv/skuldebrev/index.html (+4ms) 
+15:51:57   ├─ /en/sweden/promissory-note/index.html (+4ms) 
+15:51:57   ├─ /nb/gjeldsordning/index.html (+3ms) 
+15:51:57   ├─ /en/norway/gjeldsordning-debt-settlement/index.html (+5ms) 
+15:51:57   ├─ /nb/namsmannen/index.html (+3ms) 
+15:51:57   ├─ /en/norway/namsmannen-wage-deduction/index.html (+3ms) 
+15:51:57   ├─ /nb/tvangssalg/index.html (+3ms) 
+15:51:57   ├─ /en/norway/forced-sale/index.html (+4ms) 
+15:51:57   ├─ /nb/inkasso/index.html (+3ms) 
+15:51:57   ├─ /en/norway/debt-collection-fees/index.html (+2ms) 
+15:51:58   ├─ /nb/inkassoselskap/index.html (+2ms) 
+15:51:58   ├─ /en/norway/collection-agency-deadlines/index.html (+3ms) 
+15:51:58   ├─ /nb/betalingsanmerkning/index.html (+3ms) 
+15:51:58   ├─ /en/norway/payment-remark/index.html (+3ms) 
+15:51:58   ├─ /da/gaeldssanering/index.html (+4ms) 
+15:51:58   ├─ /en/denmark/gaeldssanering-debt-relief/index.html (+4ms) 
+15:51:58   ├─ /da/fogedretten/index.html (+2ms) 
+15:51:58   ├─ /en/denmark/fogedretten-bailiffs-court/index.html (+2ms) 
+15:51:58   ├─ /da/inkasso/index.html (+3ms) 
+15:51:58   ├─ /en/denmark/debt-collection-fees/index.html (+3ms) 
+15:51:58   ├─ /da/rki/index.html (+3ms) 
+15:51:58   ├─ /en/denmark/rki-credit-register/index.html (+5ms) 
+15:51:58   ├─ /fi/velkajarjestely/index.html (+5ms) 
+15:51:58   ├─ /en/finland/velkajarjestely-debt-adjustment/index.html (+3ms) 
+15:51:58   ├─ /fi/velkaneuvonta/index.html (+4ms) 
+15:51:58   ├─ /en/finland/velkaneuvonta-debt-counselling/index.html (+4ms) 
+15:51:58   ├─ /fi/ulosotto/index.html (+3ms) 
+15:51:58   ├─ /en/finland/ulosotto-wage-garnishment/index.html (+3ms) 
+15:51:58   ├─ /fi/perintatoimisto/index.html (+3ms) 
+15:51:58   ├─ /en/finland/collection-agency-costs/index.html (+3ms) 
+15:51:58   ├─ /fi/maksuhairiomerkinta/index.html (+3ms) 
+15:51:58   ├─ /en/finland/payment-default-entry/index.html (+3ms) 
+15:51:58   ├─ /index.html (+5ms) 
+15:51:58 ✓ Completed in 322ms.
+
+15:51:58 [build] ✓ Completed in 2.22s.
+15:51:58 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+15:51:58 [build] 80 page(s) built in 2.29s
+15:51:58 [build] Complete!
+typo-nbsp: 111 espace(s) rendue(s) insécable(s) dans 19 page(s)
+check-snippets : 61 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/nordicdebtcalc.com
+
+
+ Test Files  13 passed (13)
+      Tests  225 passed (225)
+   Start at  15:52:02
+   Duration  1.03s (transform 3.24s, setup 0ms, import 4.27s, tests 1.39s, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 61 pages indexables, 0 à corriger
+
+. : 61 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 79 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 83 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 43 source(s) (43 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
+. : 51 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 61 pages, 61 avec hreflang, 0 à corriger
+. : 35 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (81 pages, Clarity sur 0, GA4 sur 0, langues da, en, fi, nb, sv)
+check-droits : 79 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : goldbycarat.co.uk (25 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 5 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 320 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/53 page(s) où le terme-clé du titre manque {}
+check-charte : 32 fichier(s), 24 couleur(s) de la charte, 0 couple(s) fond / texte trop pâle(s)
+check-reste-autre-site : 23 page(s) de service et légales, 0 reste(s) d’un autre site
+relever-statique : check:statique vert relevé pour 8bcbb5a (reports/logs/.statique-ok)

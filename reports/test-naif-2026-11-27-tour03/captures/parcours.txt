@@ -1,0 +1,33 @@
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+01 /sv/loneutmatning/ (gestes : taper=#outil-se-loneutmatning-netto=23500 · taper=#outil-se-loneutmatning-boende=9200 · taper=#outil-se-loneutmatning-barn=2 · taper=#outil-se-loneutmatning-alder=11 · cliquer=[data-choix="2"])
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-sv-loneutmatning-23500-9200-2-11-2-replis-… »)
+03 /sv/ (gestes : taper=#accueil-se-check-skulder=60000)
+03 même page, replis ouverts (« 03-sv-60000-replis-… »)
+04 /sv/skuldsanering/
+04 même page, replis ouverts (« 04-sv-skuldsanering-replis-… »)
+05 /sv/om-oss-metod/
+06 /sv/betalningsanmarkning/
+06 même page, replis ouverts (« 06-sv-betalningsanmarkning-replis-… »)
+-- téléphone neuf en nb-NO : mémoire vide, les gestes qui suivent sont tapés de zéro
+07 /nb/inkasso/ (gestes : taper=#outil-no-inkasso-krav=4800 · taper=#outil-no-inkasso-dager=75 · cliquer=[data-boutons] button:has-text("Betalingsoppfordring mottatt"))
+08 menu ☰ ouvert (rubriques dépliées)
+07 même page, replis ouverts (« 07-nb-inkasso-4800-75-Betalingsoppfordring-replis-… »)
+09 /nb/
+09 même page, replis ouverts (« 09-nb-replis-… »)
+10 /nb/inkassoselskap/
+10 même page, replis ouverts (« 10-nb-inkassoselskap-replis-… »)
+11 /nb/betalingsanmerkning/
+11 même page, replis ouverts (« 11-nb-betalingsanmerkning-replis-… »)
+12 /nb/gjeldsordning/
+12 même page, replis ouverts (« 12-nb-gjeldsordning-replis-… »)
+-- téléphone neuf en fi-FI : mémoire vide, les gestes qui suivent sont tapés de zéro
+13 /fi/ulosotto/ (gestes : taper=#outil-fi-ulosotto-netto=1850 · taper=#outil-fi-ulosotto-huollettavat=1 · taper=#outil-fi-ulosotto-velka=6400)
+14 menu ☰ ouvert (rubriques dépliées)
+13 même page, replis ouverts (« 13-fi-ulosotto-1850-1-6400-replis-… »)
+15 /fi/
+15 même page, replis ouverts (« 15-fi-replis-… »)
+16 /fi/velkaneuvonta/
+16 même page, replis ouverts (« 16-fi-velkaneuvonta-replis-… »)
+17 /fi/tietoa/
+18 /fi/laskentatapa/
