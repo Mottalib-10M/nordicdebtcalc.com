@@ -12,9 +12,12 @@ export default (l: string): MiniSpec => ({
     { id: 'gaeld', label: T(l, 'Samlet gæld', 'All debts together'), def: EX.dk.debt * 10, unit: unite('dk'), max: 100000000, remember: 'ndc-dk-gaeld' },
     { id: 'bolig', label: T(l, 'Boligudgift pr. måned', 'Housing cost per month'), def: EX.dk.housing, unit: unite('dk'), max: 200000, avance: true, decisif: true, remember: 'ndc-dk-bolig' },
     { id: 'barn', label: T(l, 'Hjemmeboende børn', 'Children living with you'), def: EX.dk.children, max: 10, avance: true, decisif: true, remember: 'ndc-dk-barn' },
+    // shortcut: âge des enfants jamais montré sur l'accueil (gardé tel quel, sans maquette) ; repris s'il a été tapé sur une autre
+    // page (testeur 1, tour 03 : 49 kr ici contre 0 kr sur löneutmätning, âge 8 ans d'exemple caché), sinon 8 ans comme avant.
+    { id: 'alder', label: T(l, 'Børnenes alder', 'Age of the children'), def: EX.dk.childAge, max: 17, showIf: () => false, remember: 'ndc-dk-alder' },
   ],
   run: (v) => {
-    const r = gaeldssanering({ netto: v.netto, bolig: v.bolig, gaeld: v.gaeld, par: false, barnAldre: ages(v.barn, EX.dk.childAge) });
+    const r = gaeldssanering({ netto: v.netto, bolig: v.bolig, gaeld: v.gaeld, par: false, barnAldre: ages(v.barn, v.alder) });
     const maneder = r.perManed > 0 ? Math.ceil(v.gaeld / r.perManed) : 0;
     const lang = maneder === 0 || maneder > DK.gaeldssanering.planAr * 12;
     return {

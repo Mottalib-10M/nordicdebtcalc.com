@@ -103,3 +103,19 @@ Attendu : suojaosuus 30 × (33,03 + 9,65) = 1 280,40 € ; retenue = 2/3 × (1 8
 
 Attendu : sv 0 kr en gros avec « Inget dras: lönen är lägre än förbehållsbeloppet », förbehållsbelopp 24 787 kr ; nb résultat chiffré
 (plus « Velg trinn ») ; fi 379,73 € par mois (huollettavat = 1 déjà affiché, non retapé).
+
+## Tour 03 (2026-11-27, après portage D3 + D4) — gestes
+
+- Maria clique aussi « Nej, ensam » (`[data-choix="2"]`, seul groupe de boutons de la page) : elle vit seule.
+- Mémoire « tout ou exemple » (D4) : Maria tape ensuite ses dettes (60 000 kr en tout) sur l'accueil, puis ouvre skuldsanering :
+  salaire, loyer, enfants, âge et dettes viennent tous d'elle, la page doit montrer SON résultat (pas d'« Exempel »).
+  Jonas (inkassoselskap : montant repris, jours d'exemple) et Pekka (accueil : dettes totales inconnues) doivent voir la page
+  annoncée comme exemple, avec leurs valeurs reprises.
+- Pekka retape huollettavat = 1 (déjà affiché ; avertissement seulement depuis D4) pour que la valeur soit retenue.
+
+```
+--langue=sv-SE --site=nordicdebtcalc.com
+--neuf=sv-SE '/sv/loneutmatning/|taper=#outil-se-loneutmatning-netto=23500|taper=#outil-se-loneutmatning-boende=9200|taper=#outil-se-loneutmatning-barn=2|taper=#outil-se-loneutmatning-alder=11|cliquer=[data-choix="2"]' '/sv/|taper=#accueil-se-check-skulder=60000' /sv/skuldsanering/ /sv/om-oss-metod/
+--neuf=nb-NO '/nb/inkasso/|taper=#outil-no-inkasso-krav=4800|taper=#outil-no-inkasso-dager=75|cliquer=[data-boutons] button:has-text("Betalingsoppfordring mottatt")' /nb/ /nb/inkassoselskap/ /nb/betalingsanmerkning/
+--neuf=fi-FI '/fi/ulosotto/|taper=#outil-fi-ulosotto-netto=1850|taper=#outil-fi-ulosotto-huollettavat=1|taper=#outil-fi-ulosotto-velka=6400' /fi/ /fi/velkaneuvonta/ /fi/tietoa/
+```

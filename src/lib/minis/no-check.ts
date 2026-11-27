@@ -12,9 +12,12 @@ export default (l: string): MiniSpec => ({
     { id: 'gjeld', label: T(l, 'All gjeld til sammen', 'All debts together'), def: EX.no.debt * 10, unit: unite('no'), max: 100000000, remember: 'ndc-no-gjeld' },
     { id: 'bolig', label: T(l, 'Boutgifter per måned', 'Housing costs per month'), def: EX.no.housing, unit: unite('no'), max: 200000, avance: true, decisif: true, remember: 'ndc-no-bolig' },
     { id: 'barn', label: T(l, 'Barn som bor hos deg', 'Children living with you'), def: EX.no.children, max: 10, avance: true, decisif: true, remember: 'ndc-no-barn' },
+    // shortcut: âge des enfants jamais montré sur l'accueil (gardé tel quel, sans maquette) ; repris s'il a été tapé sur une autre
+    // page (testeur 1, tour 03 : 49 kr ici contre 0 kr sur löneutmätning, âge 8 ans d'exemple caché), sinon 8 ans comme avant.
+    { id: 'alder', label: T(l, 'Barnas alder', 'Age of the children'), def: EX.no.childAge, max: 25, showIf: () => false, remember: 'ndc-no-alder' },
   ],
   run: (v) => {
-    const r = utleggstrekk(v.netto, { voksne: 1, barnAldre: ages(v.barn, EX.no.childAge), bolig: v.bolig });
+    const r = utleggstrekk(v.netto, { voksne: 1, barnAldre: ages(v.barn, v.alder), bolig: v.bolig });
     const maneder = r.trekk > 0 ? Math.ceil(v.gjeld / r.trekk) : 0;
     const ar = Math.ceil(maneder / 12);
     const lang = maneder === 0 || maneder > NO.gjeldsordning.planAr * 12;

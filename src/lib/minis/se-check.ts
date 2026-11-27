@@ -12,9 +12,12 @@ export default (l: string): MiniSpec => ({
     { id: 'skulder', label: T(l, 'Alla skulder tillsammans', 'All debts together'), def: EX.se.debt * 5, unit: unite('se'), max: 100000000, remember: 'ndc-se-skulder' },
     { id: 'boende', label: T(l, 'Hyra per månad', 'Rent per month'), def: EX.se.housing, unit: unite('se'), max: 200000, avance: true, decisif: true, remember: 'ndc-se-boende' },
     { id: 'barn', label: T(l, 'Barn som bor hos dig', 'Children living with you'), def: EX.se.children, max: 10, avance: true, decisif: true, remember: 'ndc-se-barn' },
+    // shortcut: âge des enfants jamais montré sur l'accueil (gardé tel quel, sans maquette) ; repris s'il a été tapé sur une autre
+    // page (testeur 1, tour 03 : 49 kr ici contre 0 kr sur löneutmätning, âge 8 ans d'exemple caché), sinon 8 ans comme avant.
+    { id: 'alder', label: T(l, 'Barnens ålder (år)', 'Age of the children (years)'), def: EX.se.childAge, max: 25, showIf: () => false, remember: 'ndc-se-alder' },
   ],
   run: (v) => {
-    const r = loneutmatning(v.netto, { vuxna: 1, barnAldrar: ages(v.barn, EX.se.childAge), boende: v.boende });
+    const r = loneutmatning(v.netto, { vuxna: 1, barnAldrar: ages(v.barn, v.alder), boende: v.boende });
     const manader = r.utmatning > 0 ? Math.ceil(v.skulder / r.utmatning) : Infinity;
     const plan = SE.skuldsanering.planAr * 12;
     const ar = Number.isFinite(manader) ? Math.ceil(manader / 12) : 0;
