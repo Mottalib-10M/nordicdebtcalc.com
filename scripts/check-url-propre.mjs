@@ -96,8 +96,8 @@ for (const u of urls) {
   // autre site le même soir). Un second essai après 2 s, et la cause est écrite.
   let cause = '';
   let resp = await page.goto(u, { waitUntil: 'load' }).catch((e) => { cause = String(e.message || e).split('\n')[0]; return null; });
-  // Un onglet planté (« Page crashed », mémoire saturée) ne se relance jamais : toutes les pages suivantes tombaient. Onglet neuf.
-  if (!resp && /crash/i.test(cause)) { page.off('response', onResp); await page.close().catch(() => {}); page = await ctx.newPage(); page.on('response', onResp); }
+  // Un onglet planté (« Page crashed » ou « frame was detached », mémoire saturée) ne se relance jamais : toutes les pages suivantes tombaient. Onglet neuf.
+  if (!resp) { page.off('response', onResp); await page.close().catch(() => {}); page = await ctx.newPage(); page.on('response', onResp); }
   if (!resp) { await new Promise((r) => setTimeout(r, 2000)); redirs.length = 0; resp = await page.goto(u, { waitUntil: 'load' }).catch(() => null); }
   page.off('response', onResp);
   if (!resp) { fautes.push(`${c} — ne charge pas (${cause})`); continue; }
