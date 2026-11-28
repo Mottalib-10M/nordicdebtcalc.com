@@ -1,0 +1,35 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'nb';
+const title = `Informasjonskapsler – ${SITE_NAMES[lang]}`;
+const description = GA4_ID ? 'Informasjonskapsler for besøksmåling med Google Analytics og ingen andre: navn, formål, levetid på høyst 13 måneder, leverandør og hvordan du protesterer.' : 'Nettstedet bruker ingen informasjonskapsler: det du skriver, blir i nettleseren din, og ingenting lagres på enheten din.';
+---
+{/* Page générée par scripts/gen-legal-pages.py (trame, décision GA4 du 2026-10-17). Ne pas
+     retoucher à la main : relancer le script. Un passage propre au site se garde entre
+     les marqueurs site:debut et site:fin (en tête de page : site-tete:debut et site-tete:fin). Corrigée
+     à la main : ajouter ici la phrase RELUE de gen-legal-pages.py (plus jamais récrite). */}
+<PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'Informasjonskapsler' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Informasjonskapsler</h1>
+    {GA4_ID ? (<>
+    <p>Nettstedet bruker informasjonskapsler for besøksmåling med Google Analytics og bare disse: ingen reklamekapsler, ingen kapsler fra sosiale medier. Behandlingen er beskrevet i detalj i <a href={route('privacy', lang)}>personvernerklæringen</a>.</p>
+    <h2>Informasjonskapsler som brukes</h2>
+    <table><thead><tr><th>Navn</th><th>Leverandør</th><th>Formål</th><th>Levetid</th></tr></thead><tbody>
+    <tr><td><code>_ga</code></td><td>Google Analytics</td><td>Skille besøkende fra hverandre med en tilfeldig identifikator</td><td>høyst 13 måneder (390 dager)</td></tr>
+    <tr><td><code>_ga_{GA4_ID.replace('G-', '')}</code></td><td>Google Analytics</td><td>Holde rede på statusen til det pågående besøket</td><td>høyst 13 måneder (390 dager)</td></tr>
+    </tbody></table>
+    <p>Levetidene forlenges ikke ved hvert besøk; Googles standard er 2 år, og nettstedet forkorter den. Formål: besøksmåling (viste sider, henvisning, enhet, omtrentlig land). IP-adressen anonymiseres: Google Analytics 4 verken logger eller lagrer den. Ingen reklame og ingen deling til reklameformål: annonselagring, tilpassede annonser og Google-signaler er slått av.</p>
+    <p>Leverandør: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Data kan overføres til Google LLC i USA på grunnlag av EU–U.S. Data Privacy Framework og EU-kommisjonens standard personvernbestemmelser (standardavtaler). Lagring hos Google: 14 måneder. Behandlingsgrunnlag: utgiverens berettigede interesse (personvernforordningen artikkel 6 nr. 1 bokstav f).</p>
+    <h2>Protestere mot disse informasjonskapslene</h2>
+    <p>Blokker eller slett informasjonskapsler i nettleserinnstillingene, eller installer <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow noopener" target="_blank">nettlesertillegget for å reservere deg mot Google Analytics</a>. Nettstedet og kalkulatorene fungerer på samme måte.</p>
+    </>) : (<>
+    <p>Nettstedet <strong>bruker ingen informasjonskapsler</strong>. Behandlingen er beskrevet i detalj i <a href={route('privacy', lang)}>personvernerklæringen</a>.</p>
+    </>)}
+    {CLARITY_ID && (<><h2>Microsoft Clarity, uten informasjonskapsler</h2><p>Sidenes stabilitet måles med Microsoft Clarity i modus uten informasjonskapsler: Clarity lagrer ingen informasjonskapsler, hver sidevisning får en engangsidentifikator, og sideinnhold og det du skriver, maskeres. Blokkerer du <code>clarity.ms</code>, stanses målingen.</p></>)}
+    <h2>Det du skriver</h2>
+    <p>Beregningene skjer i nettleseren din: det du oppgir, sendes ikke til noen server og forsvinner når du lukker siden.</p>
+    <p>Spørsmål: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Sist oppdatert: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

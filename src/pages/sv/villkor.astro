@@ -1,0 +1,38 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'sv';
+const title = `Juridisk information – ${SITE_NAMES[lang]}`;
+const description = 'Utgivare, ansvarig för innehållet, webbhotell, ingen rådgivning, immateriella rättigheter, personuppgifter och tillämplig lag för webbplatsen.';
+---
+{/* Page générée par scripts/gen-legal-pages.py (trame, décision GA4 du 2026-10-17). Ne pas
+     retoucher à la main : relancer le script. Un passage propre au site se garde entre
+     les marqueurs site:debut et site:fin (en tête de page : site-tete:debut et site-tete:fin). Corrigée
+     à la main : ajouter ici la phrase RELUE de gen-legal-pages.py (plus jamais récrite). */}
+<PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'Juridisk information' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Juridisk information</h1>
+    <p>Uppgifter om utgivaren av {SITE_URL} och villkoren för användningen av webbplatsen.</p>
+    <h2>Utgivare</h2>
+    <LegalIdentity lang={lang} />
+    <p>Ansvarig för innehållet: {AUTHOR_NAME}, som ansvarar för det innehåll som publiceras på {SITE_URL}.</p>
+    <h2>Webbhotell</h2>
+    <LegalIdentity mode="hosting" lang={lang} />
+    <h2>Webbplatsens syfte och ingen rådgivning</h2>
+    <p>Webbplatsen erbjuder kostnadsfria räknare och guider i informationssyfte. Resultaten är uppskattningar som bygger på de officiella regler och belopp som anges på varje sida; de utgör varken personlig rådgivning, ett beslut eller ett åtagande från någon myndighet. Metod och begränsningar: <a href={route('method', lang)}>metod</a>.</p>
+    <h2>Ansvarsbegränsning</h2>
+    <p>Parametrarna uppdateras och beräkningarna kontrolleras mot referensfall, utan garanti för att fel inte förekommer. Utgivaren ansvarar inte för ett beslut som fattas enbart på grundval av en uppskattning. Rapportera fel via <a href={route('contact', lang)}>kontaktsidan</a>.</p>
+    <h2>Immateriella rättigheter</h2>
+    <p>Texter, formgivning och kod tillhör utgivaren; korta citat med en länk till originalsidan är tillåtna.</p>
+    {/* gen-legal-pages:terms */}
+    <h2>Personuppgifter och cookies</h2>
+    {GA4_ID ? (<p>Det du skriver i räknarna stannar i din webbläsare. Webbplatsen använder cookies för besöksmätning med Google Analytics (<code>_ga</code>, <code>_ga_{GA4_ID.replace('G-', '')}</code>, högst 13 månader), utan reklam{CLARITY_ID && '; sidornas stabilitet mäts med Microsoft Clarity, utan cookies'}. Detaljer, rättslig grund och hur du invänder: <a href={route('privacy', lang)}>integritetspolicy</a> och sidan om <a href={route('cookies', lang)}>cookies</a>.</p>) : (<p>Det du skriver i räknarna stannar i din webbläsare och webbplatsen använder inga cookies{CLARITY_ID && '; sidornas stabilitet mäts anonymt med Microsoft Clarity, utan cookies'}. Se <a href={route('privacy', lang)}>integritetspolicyn</a> och sidan om <a href={route('cookies', lang)}>cookies</a>.</p>)}
+    {/* /gen-legal-pages:terms */}
+    <h2>Anmälan av olagligt innehåll</h2>
+    <p>Anmäl olagligt innehåll till <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> och ange sidans adress och skälet.</p>
+    <h2>Tillämplig lag</h2>
+    <p>Fransk lag tillämpas. Om en tvist inte kan lösas i godo är domstolarna i {LEGAL.jurisdiction} behöriga. Senast uppdaterad: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

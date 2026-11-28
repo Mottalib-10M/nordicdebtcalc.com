@@ -1,0 +1,35 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'da';
+const title = `Cookies – ${SITE_NAMES[lang]}`;
+const description = GA4_ID ? 'Cookies til besøgsmåling med Google Analytics og ingen andre: navne, formål, en levetid på højst 13 måneder, udbyder og hvordan du gør indsigelse.' : 'Sitet sætter ingen cookies overhovedet: det, du indtaster, bliver i din browser, og intet gemmes på din enhed efter besøget.';
+---
+{/* Page générée par scripts/gen-legal-pages.py (trame, décision GA4 du 2026-10-17). Ne pas
+     retoucher à la main : relancer le script. Un passage propre au site se garde entre
+     les marqueurs site:debut et site:fin (en tête de page : site-tete:debut et site-tete:fin). Corrigée
+     à la main : ajouter ici la phrase RELUE de gen-legal-pages.py (plus jamais récrite). */}
+<PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'Cookies' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Cookies</h1>
+    {GA4_ID ? (<>
+    <p>Sitet sætter cookies til besøgsmåling med Google Analytics og kun dem: ingen reklamecookies, ingen cookies fra sociale medier. Behandlingen er beskrevet i detaljer i <a href={route('privacy', lang)}>privatlivspolitikken</a>.</p>
+    <h2>Cookies, der sættes</h2>
+    <table><thead><tr><th>Navn</th><th>Udbyder</th><th>Formål</th><th>Levetid</th></tr></thead><tbody>
+    <tr><td><code>_ga</code></td><td>Google Analytics</td><td>Adskille besøgende ved hjælp af en tilfældig identifikator</td><td>højst 13 måneder (390 dage)</td></tr>
+    <tr><td><code>_ga_{GA4_ID.replace('G-', '')}</code></td><td>Google Analytics</td><td>Holde styr på det igangværende besøgs status</td><td>højst 13 måneder (390 dage)</td></tr>
+    </tbody></table>
+    <p>Levetiderne forlænges ikke ved hvert besøg; Googles standard er 2 år, og sitet forkorter den. Formål: besøgsmåling (viste sider, henvisning, enhed, omtrentligt land). IP-adressen anonymiseres: Google Analytics 4 hverken logger eller gemmer den. Ingen reklame og ingen deling til reklameformål: annoncelagring, personaliserede annoncer og Google-signaler er slået fra.</p>
+    <p>Udbyder: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Data kan blive overført til Google LLC i USA på grundlag af EU–U.S. Data Privacy Framework og EU-Kommissionens standardkontraktbestemmelser. Opbevaring hos Google: 14 måneder. Retsgrundlag: udgiverens legitime interesse (databeskyttelsesforordningens artikel 6, stk. 1, litra f).</p>
+    <h2>Indsigelse mod disse cookies</h2>
+    <p>Bloker eller slet cookies i din browsers indstillinger, eller installer <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow noopener" target="_blank">browsertilføjelsen til fravalg af Google Analytics</a>. Sitet og dets beregnere fungerer på samme måde.</p>
+    </>) : (<>
+    <p>Sitet <strong>sætter ingen cookies</strong>. Behandlingen er beskrevet i detaljer i <a href={route('privacy', lang)}>privatlivspolitikken</a>.</p>
+    </>)}
+    {CLARITY_ID && (<><h2>Microsoft Clarity, uden cookies</h2><p>Sidernes stabilitet måles med Microsoft Clarity i cookiefri tilstand: Clarity sætter ingen cookies, hver sidevisning får en engangsidentifikator, og sideindhold og dine indtastninger maskeres. Blokerer du <code>clarity.ms</code>, stopper målingen.</p></>)}
+    <h2>Det, du indtaster</h2>
+    <p>Beregningerne sker i din browser: det, du indtaster, sendes ikke til nogen server og forsvinder, når du lukker siden.</p>
+    <p>Spørgsmål: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Senest opdateret: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

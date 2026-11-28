@@ -1,0 +1,35 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'fi';
+const title = `Evästeet – ${SITE_NAMES[lang]}`;
+const description = GA4_ID ? 'Google Analyticsin kävijämittausevästeet eikä muita: nimet, käyttötarkoitus, enintään 13 kuukauden voimassaolo, palveluntarjoaja ja vastustaminen.' : 'Sivusto ei käytä lainkaan evästeitä: syöttämäsi tiedot pysyvät selaimessasi, eikä laitteellesi tallenneta mitään käynnin aikana.';
+---
+{/* Page générée par scripts/gen-legal-pages.py (trame, décision GA4 du 2026-10-17). Ne pas
+     retoucher à la main : relancer le script. Un passage propre au site se garde entre
+     les marqueurs site:debut et site:fin (en tête de page : site-tete:debut et site-tete:fin). Corrigée
+     à la main : ajouter ici la phrase RELUE de gen-legal-pages.py (plus jamais récrite). */}
+<PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'Evästeet' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Evästeet</h1>
+    {GA4_ID ? (<>
+    <p>Sivusto käyttää Google Analyticsin kävijämittausevästeitä ja vain niitä. Käsittelyn yksityiskohdat ovat <a href={route('privacy', lang)}>tietosuojaselosteessa</a>.</p>
+    <h2>Käytetyt evästeet</h2>
+    <table><thead><tr><th>Nimi</th><th>Palveluntarjoaja</th><th>Käyttötarkoitus</th><th>Voimassaoloaika</th></tr></thead><tbody>
+    <tr><td><code>_ga</code></td><td>Google Analytics</td><td>Erottaa kävijät toisistaan satunnaisen tunnisteen avulla</td><td>enintään 13 kuukautta (390 päivää)</td></tr>
+    <tr><td><code>_ga_{GA4_ID.replace('G-', '')}</code></td><td>Google Analytics</td><td>Säilyttää meneillään olevan käynnin tilan</td><td>enintään 13 kuukautta (390 päivää)</td></tr>
+    </tbody></table>
+    <p>Voimassaoloaikoja ei pidennetä jokaisella käynnillä; Googlen oletus on 2 vuotta, ja sivusto lyhentää sitä. Käyttötarkoitus: kävijämittaus (katsotut sivut, viittaava sivu, laite, likimääräinen maa). IP-osoite anonymisoidaan: Google Analytics 4 ei kirjaa eikä säilytä sitä. Ei mainontaa eikä tietojen jakamista mainontaan: mainosten tallennus, mainosten personointi ja Google-signaalit on poistettu käytöstä.</p>
+    <p>Palveluntarjoaja: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlanti. Tietoja voidaan siirtää Google LLC:lle Yhdysvaltoihin EU–U.S. Data Privacy Framework -järjestelyn ja Euroopan komission vakiosopimuslausekkeiden perusteella. Säilytys Googlella: 14 kuukautta. Oikeusperuste: julkaisijan oikeutettu etu (tietosuoja-asetuksen 6 artiklan 1 kohdan f alakohta).</p>
+    <h2>Evästeiden vastustaminen</h2>
+    <p>Estä tai poista evästeet selaimesi asetuksista tai asenna <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow noopener" target="_blank">Google Analyticsin käytöstä poistamisen selainlaajennus</a>. Sivusto ja sen laskurit toimivat silloin samalla tavalla.</p>
+    </>) : (<>
+    <p>Sivusto <strong>ei käytä evästeitä</strong>. Käsittelyn yksityiskohdat ovat <a href={route('privacy', lang)}>tietosuojaselosteessa</a>.</p>
+    </>)}
+    {CLARITY_ID && (<><h2>Microsoft Clarity ilman evästeitä</h2><p>Sivujen vakautta seurataan Microsoft Clarityllä evästeettömässä tilassa: Clarity ei tallenna evästeitä, jokainen sivun katselu saa kertakäyttöisen tunnisteen, ja sivujen sisältö sekä syöttämäsi tiedot peitetään. Verkkotunnuksen <code>clarity.ms</code> estäminen lopettaa seurannan.</p></>)}
+    <h2>Syöttämäsi tiedot</h2>
+    <p>Laskelmat tehdään selaimessasi: syöttämiäsi tietoja ei lähetetä millekään palvelimelle, ja ne häviävät, kun suljet sivun.</p>
+    <p>Kysymykset: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Päivitetty: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

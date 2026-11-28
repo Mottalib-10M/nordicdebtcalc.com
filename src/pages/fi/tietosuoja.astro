@@ -1,0 +1,54 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'fi';
+const title = `Tietosuojaseloste – ${SITE_NAMES[lang]}`;
+const description = GA4_ID ? 'Kävijämittaus Google Analyticsilla ja evästeillä, ei mainontaa; syötteet pysyvät selaimessa; palvelinlokit; oikeutesi ja valvontaviranomainen.' : 'Syöttämäsi tiedot pysyvät selaimessa, ei evästeitä, palvelinlokit: miten sivusto käsittelee henkilötietoja, oikeutesi ja valvontaviranomainen.';
+---
+{/* Page générée par scripts/gen-legal-pages.py (trame, décision GA4 du 2026-10-17). Ne pas
+     retoucher à la main : relancer le script. Un passage propre au site se garde entre
+     les marqueurs site:debut et site:fin (en tête de page : site-tete:debut et site-tete:fin). Corrigée
+     à la main : ajouter ici la phrase RELUE de gen-legal-pages.py (plus jamais récrite). */}
+<PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'Tietosuoja' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Tietosuojaseloste</h1>
+    <p>Tällä sivulla kuvataan {SITE_URL}-sivuston käyttöön liittyvä henkilötietojen käsittely tietosuoja-asetuksen (EU) 2016/679 (GDPR) 12–14 artiklan ja tietosuojalain (1050/2018) mukaisesti.</p>
+    <h2>1. Rekisterinpitäjä</h2>
+    <LegalIdentity lang={lang} />
+    <p>Tietojasi koskevat kysymykset: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Tietosuojavastaavaa ei ole nimetty, koska tietosuoja-asetuksen 37 artiklan edellytykset eivät täyty.</p>
+    <h2>2. Syöttämäsi tiedot pysyvät selaimessasi</h2>
+    <p>Sivuston laskelmat suoritetaan selaimessasi. Syöttämiäsi summia, päivämääriä ja tilannettasi koskevia tietoja <strong>ei lähetetä millekään palvelimelle</strong>, niitä ei tallenneta minnekään eikä niitä liitetä mihinkään tunnisteeseen. Sivusto ei pyydä käyttäjätiliä, nimeä eikä sähköpostiosoitetta. Jakolinkki sisältää syöttämäsi tiedot sivun osoitteessa: lähetä se vain valitsemillesi henkilöille.</p>
+    <h2>3. Käsittelytoimet</h2>
+    <h3>Palvelintarjoajan yhteyslokit</h3>
+    <p>Palvelintarjoaja tallentaa jokaisesta pyynnöstä IP-osoitteen, päivämäärän ja kellonajan, pyydetyn sivun, selaimen ja viittaavan sivun. Käyttötarkoitus: palvelun tietoturva ja vikojen selvittäminen. Oikeusperuste: julkaisijan oikeutettu etu (tietosuoja-asetuksen 6 artiklan 1 kohdan f alakohta). Säilytysaika: palvelintarjoajan oman käytännön mukainen.</p>
+    {GA4_ID ? (<>
+    <h3>Kävijämittaus Google Analyticsilla</h3>
+    <p>Sivusto käyttää Google Analytics 4:ää käyntien laskemiseen ja sen selvittämiseen, mistä sivuista on hyötyä: katsotut sivut, viittaava sivu, käynnin kesto, laitteen ja selaimen tyyppi sekä likimääräinen maa ja kaupunki. Tätä varten Google Analytics tallentaa päätelaitteellesi kaksi evästettä: <code>_ga</code>, joka erottaa kävijät toisistaan satunnaisen tunnisteen avulla, ja <code>_ga_{GA4_ID.replace('G-', '')}</code>, joka säilyttää käynnin tilan. Niiden voimassaoloaika on asetettu enintään 13 kuukauteen (390 päivää), eikä sitä pidennetä jokaisella käynnillä; Googlen oletus on 2 vuotta.</p>
+    <p>IP-osoite anonymisoidaan: Google Analytics 4 ei kirjaa eikä säilytä sitä, vaan käyttää sitä ainoastaan keruuhetkellä likimääräisen maan ja kaupungin päättelemiseen. Google Analyticsiin lähetettävästä sivun osoitteesta poistetaan parametrit, joten jakolinkin sisältämät tiedot eivät välity. Sivustolla ei näytetä mainoksia: mainosten tallennus, mainontaan liittyvät käyttäjätiedot, mainosten personointi ja Google-signaalit on poistettu käytöstä, eikä mittaustietoja jaeta yhdellekään mainostajalle.</p>
+    <p>Käyttötarkoitus: kävijämittaus. Oikeusperuste: julkaisijan oikeutettu etu (tietosuoja-asetuksen 6 artiklan 1 kohdan f alakohta). Palveluntarjoaja: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlanti. Säilytys Googlella: 14 kuukautta käynti- ja tunnistetason tiedoille, minkä jälkeen ne poistetaan; jäljelle jää vain anonyymeja kokonaismääriä.</p>
+    </>) : (<>
+    <h3>Ei kävijämittausta</h3>
+    <p>Sivusto ei käytä evästeitä eikä analytiikka- tai mainostyökaluja.</p>
+    </>)}
+    {CLARITY_ID && (<>
+    <h3>Tekninen vakauden seuranta Microsoft Clarityllä ilman evästeitä</h3>
+    <p>Virheiden, hitaiden sivujen ja reagoimattomien painikkeiden havaitsemiseksi sivusto käyttää Microsoft Clarityä evästeettömässä tilassa: Clarity ei tallenna evästeitä, jokainen sivun katselu saa oman tunnisteensa, ja sivujen teksti sekä syöttämäsi tiedot peitetään. Clarity vastaanottaa sivun rakenteen, napsautukset, vierityksen, laitetyypin, latausajat ja virheet. Käyttötarkoitus: sivuston vakaus. Oikeusperuste: julkaisijan oikeutettu etu (tietosuoja-asetuksen 6 artiklan 1 kohdan f alakohta). Palveluntarjoaja: Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Irlanti. Säilytys: 30 päivää sivutallenteille, enintään 13 kuukautta yhdistetyille tiedoille.</p>
+    </>)}
+    <h3>Meille lähettämäsi viestit</h3>
+    <p>Jos kirjoitat yhteysosoitteeseen, sähköpostiosoitettasi ja viestiäsi säilytetään niin kauan kuin vastaaminen ja tarvittaessa virheen korjaaminen edellyttävät, ja ne poistetaan viimeistään kolmen vuoden kuluttua viimeisestä yhteydenpidosta. Oikeusperuste: julkaisijan oikeutettu etu (tietosuoja-asetuksen 6 artiklan 1 kohdan f alakohta).</p>
+    <h2>4. Vastaanottajat</h2>
+    <p>Tietoja ei myydä, vuokrata eikä luovuteta eteenpäin. Tietoihin on pääsy vain palvelintarjoajalla{GA4_ID && ', Google Ireland Limitedillä Google Analyticsin osalta'}{CLARITY_ID && ', Microsoft Ireland Operations Limitedillä Clarityn osalta'}, jotka toimivat tietosuoja-asetuksen 28 artiklassa tarkoitettuina henkilötietojen käsittelijöinä. Sivustolla ei toimi mainosverkostoja.</p>
+    <h2>5. Siirrot EU:n ja ETA:n ulkopuolelle</h2>
+    <p>Palvelintarjoajan lokitietoja voidaan käsitellä Yhdysvalloissa.{GA4_ID && ' Google Analyticsin tietoja voidaan siirtää Google LLC:lle Yhdysvaltoihin.'}{CLARITY_ID && ' Clarityn tietoja voidaan siirtää Microsoft Corporationille Yhdysvaltoihin.'} Siirrot perustuvat EU–U.S. Data Privacy Framework -järjestelyyn ja Euroopan komission vakiosopimuslausekkeisiin.</p>
+    <h2>6. Oikeutesi</h2>
+    <p>Sinulla on tietosuoja-asetuksen 15–22 artiklassa säädetyt oikeudet: oikeus saada pääsy tietoihin, oikeus tietojen oikaisemiseen, poistamiseen ja käsittelyn rajoittamiseen, vastustamisoikeus sekä oikeus siirtää tiedot järjestelmästä toiseen. Kirjoita osoitteeseen <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>; vastaamme kuukauden kuluessa. Koska käyttäjätilejä ei ole, meillä ei yleensä ole sinut tunnistavia tietoja, ja kerromme sen silloin sinulle.</p>
+    {GA4_ID && (<p>Voit vastustaa kävijämittausta kirjoittamatta meille: estä tai poista evästeet selaimesi asetuksista tai asenna <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow noopener" target="_blank">Google Analyticsin käytöstä poistamisen selainlaajennus</a>. Sivusto toimii silloin samalla tavalla.</p>)}
+    {CLARITY_ID && (<p>Vakauden seuranta: estä verkkotunnus <code>clarity.ms</code> selaimessasi tai sisällön estotyökalulla.</p>)}
+    <p>Voit tehdä valituksen valvontaviranomaiselle: {LEGAL.supervisoryAuthority} (<a href={LEGAL.supervisoryAuthorityUrl} rel="nofollow noopener" target="_blank">{LEGAL.supervisoryAuthorityUrl}</a>). Suomessa voit kääntyä myös tietosuojavaltuutetun toimiston puoleen.</p>
+    <h2>7. Ei automaattisia päätöksiä</h2>
+    <p>Laskelman tulos on arvio, joka tehdään pyynnöstäsi syöttämiesi tietojen perusteella selaimessasi. Sillä ei ole oikeusvaikutuksia, eikä se ole tietosuoja-asetuksen 22 artiklassa tarkoitettu automaattinen päätös. Profilointia ei tehdä.</p>
+    <p>Katso myös sivu <a href={route('cookies', lang)}>evästeet</a>. Päivitetty viimeksi: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

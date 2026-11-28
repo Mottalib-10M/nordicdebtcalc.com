@@ -1,0 +1,54 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'nb';
+const title = `Personvernerklæring – ${SITE_NAMES[lang]}`;
+const description = GA4_ID ? 'Besøksmåling med Google Analytics og informasjonskapsler, uten reklame; data blir i nettleseren; serverlogger; dine rettigheter og tilsynsmyndigheten.' : 'Det du skriver blir i nettleseren, ingen informasjonskapsler, serverlogger: hvordan nettstedet behandler data, dine rettigheter og tilsynsmyndigheten.';
+---
+{/* Page générée par scripts/gen-legal-pages.py (trame, décision GA4 du 2026-10-17). Ne pas
+     retoucher à la main : relancer le script. Un passage propre au site se garde entre
+     les marqueurs site:debut et site:fin (en tête de page : site-tete:debut et site-tete:fin). Corrigée
+     à la main : ajouter ici la phrase RELUE de gen-legal-pages.py (plus jamais récrite). */}
+<PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'Personvern' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Personvernerklæring</h1>
+    <p>Denne siden beskriver behandlingen av personopplysninger knyttet til bruken av {SITE_URL}, i samsvar med artikkel 12 til 14 i forordning (EU) 2016/679 (personvernforordningen, GDPR) og personopplysningsloven (lov 15. juni 2018 nr. 38).</p>
+    <h2>1. Behandlingsansvarlig</h2>
+    <LegalIdentity lang={lang} />
+    <p>Spørsmål om dine opplysninger: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Det er ikke utnevnt noe personvernombud, ettersom vilkårene i personvernforordningen artikkel 37 ikke er oppfylt.</p>
+    <h2>2. Det du skriver, blir i nettleseren din</h2>
+    <p>Nettstedets beregninger utføres i nettleseren din. Beløpene, datoene og forholdene du oppgir, <strong>sendes ikke til noen server</strong>, lagres ingen steder og knyttes ikke til noen identifikator. Nettstedet ber ikke om konto, navn eller e-postadresse. En delingslenke inneholder det du har skrevet, i sidens adresse: send den bare til personer du selv velger.</p>
+    <h2>3. Behandlinger</h2>
+    <h3>Driftsleverandørens tilgangslogger</h3>
+    <p>For hver forespørsel registrerer driftsleverandøren IP-adresse, dato og klokkeslett, siden som ble forespurt, nettleseren og den henvisende siden. Formål: tjenestens sikkerhet og feilsøking. Behandlingsgrunnlag: utgiverens berettigede interesse (personvernforordningen artikkel 6 nr. 1 bokstav f). Lagringstid: etter driftsleverandørens egne retningslinjer.</p>
+    {GA4_ID ? (<>
+    <h3>Besøksmåling med Google Analytics</h3>
+    <p>Nettstedet bruker Google Analytics 4 til å telle besøk og se hvilke sider som er nyttige: viste sider, henvisende side, besøkets varighet, type enhet og nettleser samt omtrentlig land og by. For å gjøre dette lagrer Google Analytics to informasjonskapsler på enheten din: <code>_ga</code>, som skiller besøkende fra hverandre med en tilfeldig identifikator, og <code>_ga_{GA4_ID.replace('G-', '')}</code>, som holder rede på besøkets status. Levetiden deres er satt til høyst 13 måneder (390 dager) og forlenges ikke ved hvert besøk; Googles standard er 2 år.</p>
+    <p>IP-adressen anonymiseres: Google Analytics 4 verken logger eller lagrer den, men bruker den bare ved innsamlingen til å utlede omtrentlig land og by. Sideadressen som sendes til Google Analytics, fjernes for parametere, slik at det som ligger i en delingslenke, ikke følger med. Nettstedet viser ingen reklame: annonselagring, annonsedata om brukere, tilpassede annonser og Google-signaler er slått av, og måledata deles ikke med noen annonsør.</p>
+    <p>Formål: besøksmåling. Behandlingsgrunnlag: utgiverens berettigede interesse (personvernforordningen artikkel 6 nr. 1 bokstav f). Leverandør: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Lagring hos Google: 14 måneder for data på besøks- og identifikatornivå, deretter sletting; bare anonyme totaler blir igjen.</p>
+    </>) : (<>
+    <h3>Ingen besøksmåling</h3>
+    <p>Nettstedet bruker ingen informasjonskapsler og ingen verktøy for analyse eller reklame.</p>
+    </>)}
+    {CLARITY_ID && (<>
+    <h3>Teknisk stabilitetsmåling med Microsoft Clarity, uten informasjonskapsler</h3>
+    <p>For å oppdage feil, trege sider og knapper som ikke reagerer, bruker nettstedet Microsoft Clarity i modus uten informasjonskapsler: Clarity lagrer ingen informasjonskapsler, hver sidevisning får sin egen identifikator, og sidetekst og det du skriver, maskeres. Clarity mottar sidens struktur, klikk, rulling, enhetstype, lastetider og feil. Formål: nettstedets stabilitet. Behandlingsgrunnlag: utgiverens berettigede interesse (personvernforordningen artikkel 6 nr. 1 bokstav f). Leverandør: Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Irland. Lagring: 30 dager for sideopptak, høyst 13 måneder for sammenstilte data.</p>
+    </>)}
+    <h3>Meldinger du sender oss</h3>
+    <p>Hvis du skriver til kontaktadressen, lagres e-postadressen din og meldingen så lenge det er nødvendig for å svare og eventuelt rette en feil, og slettes senest tre år etter siste kontakt. Behandlingsgrunnlag: utgiverens berettigede interesse (personvernforordningen artikkel 6 nr. 1 bokstav f).</p>
+    <h2>4. Mottakere</h2>
+    <p>Ingen opplysninger selges, leies ut eller gis videre. Tilgang har bare driftsleverandøren{GA4_ID && ', Google Ireland Limited for Google Analytics'}{CLARITY_ID && ', Microsoft Ireland Operations Limited for Clarity'}, som databehandlere etter personvernforordningen artikkel 28. Ingen annonsenettverk er aktive på nettstedet.</p>
+    <h2>5. Overføring utenfor EØS</h2>
+    <p>Driftsleverandørens logger kan behandles i USA.{GA4_ID && ' Data fra Google Analytics kan overføres til Google LLC i USA.'}{CLARITY_ID && ' Data fra Clarity kan overføres til Microsoft Corporation i USA.'} Overføringene bygger på EU–U.S. Data Privacy Framework og EU-kommisjonens standard personvernbestemmelser (standardavtaler).</p>
+    <h2>6. Dine rettigheter</h2>
+    <p>Du har rett til innsyn, retting, sletting, begrensning, protest og dataportabilitet etter personvernforordningen artikkel 15 til 22. Skriv til <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>; vi svarer innen én måned. Siden det ikke finnes brukerkontoer, har vi som regel ingen opplysninger som identifiserer deg, og det vil vi i så fall si fra om.</p>
+    {GA4_ID && (<p>Slik protesterer du mot besøksmålingen uten å skrive til oss: blokker eller slett informasjonskapsler i nettleserinnstillingene, eller installer <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow noopener" target="_blank">nettlesertillegget for å reservere deg mot Google Analytics</a>. Nettstedet fungerer på samme måte.</p>)}
+    {CLARITY_ID && (<p>For stabilitetsmålingen: blokker domenet <code>clarity.ms</code> i nettleseren eller med en innholdsblokkerer.</p>)}
+    <p>Du kan klage til tilsynsmyndigheten: {LEGAL.supervisoryAuthority} (<a href={LEGAL.supervisoryAuthorityUrl} rel="nofollow noopener" target="_blank">{LEGAL.supervisoryAuthorityUrl}</a>). I Norge kan du også klage til Datatilsynet.</p>
+    <h2>7. Ingen automatiserte avgjørelser</h2>
+    <p>Et beregningsresultat er et anslag som lages på din forespørsel, ut fra det du har skrevet, i nettleseren din. Det har ingen rettsvirkning og er ikke en automatisert avgjørelse etter personvernforordningen artikkel 22. Det foretas ingen profilering.</p>
+    <p>Se også siden om <a href={route('cookies', lang)}>informasjonskapsler</a>. Sist oppdatert: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

@@ -1005,7 +1005,7 @@ T_NORD['fi'] = dict(
     <p>Katso myös sivu <a href={route('cookies', lang)}>evästeet</a>. Päivitetty viimeksi: {LAST_UPDATED}.</p>""",
     cookies="""    <h1>Evästeet</h1>
     {GA4_ID ? (<>
-    <p>Sivusto käyttää Google Analyticsin kävijämittausevästeitä ja vain niitä: ei mainosevästeitä eikä sosiaalisen median evästeitä. Käsittelyn yksityiskohdat ovat <a href={route('privacy', lang)}>tietosuojaselosteessa</a>.</p>
+    <p>Sivusto käyttää Google Analyticsin kävijämittausevästeitä ja vain niitä. Käsittelyn yksityiskohdat ovat <a href={route('privacy', lang)}>tietosuojaselosteessa</a>.</p>
     <h2>Käytetyt evästeet</h2>
     <table><thead><tr><th>Nimi</th><th>Palveluntarjoaja</th><th>Käyttötarkoitus</th><th>Voimassaoloaika</th></tr></thead><tbody>
     <tr><td><code>_ga</code></td><td>Google Analytics</td><td>Erottaa kävijät toisistaan satunnaisen tunnisteen avulla</td><td>enintään 13 kuukautta (390 päivää)</td></tr>

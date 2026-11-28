@@ -1,0 +1,54 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'sv';
+const title = `Integritetspolicy – ${SITE_NAMES[lang]}`;
+const description = GA4_ID ? 'Besöksmätning med Google Analytics och cookies, utan reklam; uppgifter stannar i webbläsaren; webbhotellets loggar; dina rättigheter och tillsynsmyndigheten.' : 'Dina uppgifter stannar i webbläsaren, inga cookies, webbhotellets loggar: hur webbplatsen behandlar personuppgifter, dina rättigheter och tillsynsmyndigheten.';
+---
+{/* Page générée par scripts/gen-legal-pages.py (trame, décision GA4 du 2026-10-17). Ne pas
+     retoucher à la main : relancer le script. Un passage propre au site se garde entre
+     les marqueurs site:debut et site:fin (en tête de page : site-tete:debut et site-tete:fin). Corrigée
+     à la main : ajouter ici la phrase RELUE de gen-legal-pages.py (plus jamais récrite). */}
+<PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'Integritet' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Integritetspolicy</h1>
+    <p>Den här sidan beskriver hur personuppgifter behandlas när du använder {SITE_URL}, i enlighet med artiklarna 12–14 i förordning (EU) 2016/679 (dataskyddsförordningen, GDPR) och lagen (2018:218) med kompletterande bestämmelser till EU:s dataskyddsförordning.</p>
+    <h2>1. Personuppgiftsansvarig</h2>
+    <LegalIdentity lang={lang} />
+    <p>Frågor om dina uppgifter: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Något dataskyddsombud har inte utsetts, eftersom villkoren i artikel 37 i dataskyddsförordningen inte är uppfyllda.</p>
+    <h2>2. Det du skriver stannar i din webbläsare</h2>
+    <p>Webbplatsens beräkningar körs i din webbläsare. De belopp, datum och förhållanden du anger <strong>skickas inte till någon server</strong>, sparas ingenstans och kopplas inte till någon identifierare. Webbplatsen kräver inget konto, inget namn och ingen e-postadress. En delningslänk innehåller dina uppgifter i sidans adress: skicka den bara till personer du själv väljer.</p>
+    <h2>3. Behandlingar</h2>
+    <h3>Webbhotellets åtkomstloggar</h3>
+    <p>Vid varje förfrågan registrerar webbhotellet IP-adress, datum och tid, den begärda sidan, webbläsaren och den hänvisande sidan. Ändamål: tjänstens säkerhet och felsökning. Rättslig grund: utgivarens berättigade intresse (artikel 6.1 f i dataskyddsförordningen). Lagringstid: enligt webbhotellets egen policy.</p>
+    {GA4_ID ? (<>
+    <h3>Besöksmätning med Google Analytics</h3>
+    <p>Webbplatsen använder Google Analytics 4 för att räkna besök och se vilka sidor som är till nytta: visade sidor, hänvisande sida, besökets längd, typ av enhet och webbläsare samt ungefärligt land och ungefärlig ort. För detta placerar Google Analytics två cookies på din enhet: <code>_ga</code>, som skiljer besökare åt med en slumpmässig identifierare, och <code>_ga_{GA4_ID.replace('G-', '')}</code>, som håller reda på besökets status. Deras livslängd är inställd på högst 13 månader (390 dagar) och förlängs inte vid varje besök; Googles standard är 2 år.</p>
+    <p>IP-adressen anonymiseras: Google Analytics 4 varken loggar eller lagrar den, utan använder den bara vid insamlingen för att härleda ungefärligt land och ungefärlig ort. Sidadressen som skickas till Google Analytics rensas från parametrar, så uppgifterna i en delningslänk följer inte med. Webbplatsen visar ingen reklam: annonslagring, annonsdata om användare, anpassade annonser och Google-signaler är avstängda, och mätdata delas inte med någon annonsör.</p>
+    <p>Ändamål: besöksmätning. Rättslig grund: utgivarens berättigade intresse (artikel 6.1 f i dataskyddsförordningen). Leverantör: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Lagring hos Google: 14 månader för uppgifter på besöks- och identifierarnivå, därefter radering; endast anonyma summor finns kvar.</p>
+    </>) : (<>
+    <h3>Ingen besöksmätning</h3>
+    <p>Webbplatsen använder inga cookies och inga verktyg för analys eller reklam.</p>
+    </>)}
+    {CLARITY_ID && (<>
+    <h3>Teknisk stabilitetsmätning med Microsoft Clarity, utan cookies</h3>
+    <p>För att upptäcka fel, långsamma sidor och knappar som inte reagerar använder webbplatsen Microsoft Clarity i cookiefritt läge: Clarity placerar inga cookies, varje sidvisning får en egen identifierare och sidtext och dina uppgifter maskeras. Clarity tar emot sidans struktur, klick, skrollning, enhetstyp, laddningstider och fel. Ändamål: webbplatsens stabilitet. Rättslig grund: utgivarens berättigade intresse (artikel 6.1 f i dataskyddsförordningen). Leverantör: Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Irland. Lagring: 30 dagar för sidinspelningar, högst 13 månader för sammanställda uppgifter.</p>
+    </>)}
+    <h3>Meddelanden du skickar oss</h3>
+    <p>Om du skriver till kontaktadressen sparas din e-postadress och ditt meddelande så länge som behövs för att svara och, i förekommande fall, rätta ett fel, och raderas senast tre år efter den senaste kontakten. Rättslig grund: utgivarens berättigade intresse (artikel 6.1 f i dataskyddsförordningen).</p>
+    <h2>4. Mottagare</h2>
+    <p>Inga uppgifter säljs, hyrs ut eller lämnas vidare. Tillgång har endast webbhotellet{GA4_ID && ', Google Ireland Limited för Google Analytics'}{CLARITY_ID && ', Microsoft Ireland Operations Limited för Clarity'}, i egenskap av personuppgiftsbiträden enligt artikel 28 i dataskyddsförordningen. Inga annonsnätverk är verksamma på webbplatsen.</p>
+    <h2>5. Överföringar utanför EU/EES</h2>
+    <p>Webbhotellets loggar kan behandlas i USA.{GA4_ID && ' Uppgifter från Google Analytics kan överföras till Google LLC i USA.'}{CLARITY_ID && ' Uppgifter från Clarity kan överföras till Microsoft Corporation i USA.'} Överföringarna grundas på EU–U.S. Data Privacy Framework och Europeiska kommissionens standardavtalsklausuler.</p>
+    <h2>6. Dina rättigheter</h2>
+    <p>Du har rätt till tillgång, rättelse, radering, begränsning, invändning och dataportabilitet enligt artiklarna 15–22 i dataskyddsförordningen. Skriv till <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>; vi svarar inom en månad. Eftersom det inte finns några användarkonton har vi oftast inga uppgifter som identifierar dig, och då meddelar vi dig det.</p>
+    {GA4_ID && (<p>För att invända mot besöksmätningen utan att skriva till oss: blockera eller radera cookies i webbläsarens inställningar, eller installera <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow noopener" target="_blank">webbläsartillägget för att välja bort Google Analytics</a>. Webbplatsen fungerar på samma sätt.</p>)}
+    {CLARITY_ID && (<p>För stabilitetsmätningen: blockera domänen <code>clarity.ms</code> i webbläsaren eller med en innehållsblockerare.</p>)}
+    <p>Du kan lämna in ett klagomål till tillsynsmyndigheten: {LEGAL.supervisoryAuthority} (<a href={LEGAL.supervisoryAuthorityUrl} rel="nofollow noopener" target="_blank">{LEGAL.supervisoryAuthorityUrl}</a>). I Sverige kan du också vända dig till Integritetsskyddsmyndigheten (IMY).</p>
+    <h2>7. Inget automatiserat beslutsfattande</h2>
+    <p>Ett beräkningsresultat är en uppskattning som tas fram på din begäran, utifrån dina uppgifter, i din webbläsare. Det har ingen rättslig verkan och är inte ett automatiserat beslut enligt artikel 22 i dataskyddsförordningen. Ingen profilering förekommer.</p>
+    <p>Se även sidan om <a href={route('cookies', lang)}>cookies</a>. Senast uppdaterad: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>
