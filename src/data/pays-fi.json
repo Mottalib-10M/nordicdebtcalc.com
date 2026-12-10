@@ -1,7 +1,8 @@
 {
- "_lisezmoi": "Suomi : paramètres légaux 2026 (RECETTE §4, §17.4). Sources : ulosottolaitos.fi, Suomen Pankki (tableau du viitekorko), Finlex via l'API ouverte opendata.finlex.fi (finlex.fi ne se lit pas en automatique). Tout est relu le 2026-11-26 sur la dernière version consolidée de l'API (perintälaki @20220299, luottotietolaki @20260041 avec la loi 41/2026, vanhentumislaki @20160324, korkolaki @20200576, laki 813/2017 au 15.12.2023). 2027 : suojaosuus et viitekorko non publiés.",
+ "_lisezmoi": "Suomi : paramètres légaux 2026 (RECETTE §4, §17.4). Sources : ulosottolaitos.fi, Suomen Pankki (tableau du viitekorko), Finlex via l'API ouverte opendata.finlex.fi (finlex.fi ne se lit pas en automatique). Tout est relu le 2026-11-26 sur la dernière version consolidée de l'API (perintälaki @20220299, luottotietolaki @20260041 avec la loi 41/2026, vanhentumislaki @20160324, korkolaki @20200576, laki 813/2017 au 15.12.2023). 2027 : suojaosuus 2027 (33,78 € et 9,87 € par jour, 1 013,40 € par mois pour une personne seule) lu sur ulosottolaitos.fi le 2026-12-10 ; viitekorko du 1.1.2027 non publié (échéance dans echeances.json).",
  "retrieved_at": "2026-11-26",
- "suojaosuus": { "vuosi": 2026, "velallinen": 33.03, "huollettava": 9.65, "paivat": 30, "src": "ulosottolaitos" },
+ "suojaosuus": { "vuosi": 2026, "velallinen": 33.03, "huollettava": 9.65, "paivat": 30, "alkaen": "2026-01-01", "src": "ulosottolaitos" },
+ "suojaosuus2027": { "vuosi": 2027, "velallinen": 33.78, "huollettava": 9.87, "paivat": 30, "alkaen": "2027-01-01", "src": "ulosottolaitos" },
  "ulosmittaus": { "tulorajaOsuus": 0.6666666667, "kolmasosa": 0.3333333333, "ylaOsuus": 0.8, "enintaan": 0.5, "vapaaTuloraja": 3, "vapaaKolmasosa": 1, "src": "ulosottolaitos" },
  "taulukkomaksu": [
   { "asti": 14, "maksu": 2.5 }, { "asti": 27, "maksu": 5 }, { "asti": 67, "maksu": 7 }, { "asti": 165, "maksu": 12 }, { "asti": 335, "maksu": 27 },
@@ -22,7 +23,7 @@
  "merkinta": { "velkojaVuodet": 2, "viranomainenVuodet": 3, "konkurssiVuodet": 5, "maksunJalkeenKk": 1, "src": "luottotietolaki" },
  "vanhentuminen": { "yleinen": 3, "tuomio": 5, "lopullinen": 20, "lopullinenYksityinen": 25, "src": "vanhentumislaki" },
  "sources": {
-  "ulosottolaitos": { "url": "https://ulosottolaitos.fi/en/information-on-enforcement/information-for-debtors/calculation-of-the-garnished-amount/", "label": { "fi": "Ulosottolaitos – ulosmittauksen määrän laskeminen ja suojaosuus 2026", "en": "National Enforcement Authority Finland – calculation of the garnished amount and the 2026 protected portion" }, "statut": "lu" },
+  "ulosottolaitos": { "url": "https://ulosottolaitos.fi/en/information-on-enforcement/information-for-debtors/calculation-of-the-garnished-amount/", "label": { "fi": "Ulosottolaitos – ulosmittauksen määrän laskeminen ja suojaosuus 2026 ja 2027", "en": "National Enforcement Authority Finland – calculation of the garnished amount and the 2026 and 2027 protected portions" }, "statut": "lu" },
   "vapaakuukaudet": { "url": "https://ulosottolaitos.fi/en/information-on-enforcement/information-for-debtors/deferral-or-restriction-of-garnishment-and-payment-free-months/", "label": { "fi": "Ulosottolaitos – ulosmittauksen lykkäys, rajoittaminen ja vapaakuukaudet", "en": "National Enforcement Authority Finland – deferral, restriction and payment-free months" }, "statut": "lu" },
   "ulosottomaksuasetus": { "url": "https://www.finlex.fi/fi/lainsaadanto/1995/35", "label": { "fi": "Asetus ulosottomaksuista (35/1995), 2–3 a § (Finlex)", "en": "Finnish Decree on enforcement fees (35/1995), ss. 2–3 a (Finlex)" }, "statut": "lu" },
   "velkajarjestelylaki": { "url": "https://www.finlex.fi/fi/lainsaadanto/1993/57", "label": { "fi": "Laki yksityishenkilön velkajärjestelystä (57/1993), 9, 10 ja 30–32 § (Finlex)", "en": "Finnish Act on the Adjustment of the Debts of a Private Individual (57/1993), ss. 9, 10 and 30–32 (Finlex)" }, "statut": "lu" },

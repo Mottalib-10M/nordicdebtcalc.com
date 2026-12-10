@@ -1,0 +1,50 @@
+[
+ {
+  "page": "/sv/loneutmatning/",
+  "chiffre": "Normalbelopp 2027 (KFMFS pour 2027)",
+  "source": "Kronofogden, föreskrifter om förbehållsbeloppet vid löneutmätning under 2027",
+  "relireLe": "2026-12-15"
+ },
+ {
+  "page": "/da/gaeldssanering/",
+  "chiffre": "Rådighedsbeløb 2027 (bekendtgørelse om ændring af bekendtgørelse om gældssanering)",
+  "source": "retsinformation.dk, Justitsministeriet",
+  "relireLe": "2026-12-15"
+ },
+ {
+  "page": "/sv/inkasso/",
+  "chiffre": "Referensränta au 1.1.2027",
+  "source": "Riksbank, SECBREFEFF",
+  "relireLe": "2027-01-02"
+ },
+ {
+  "page": "/nb/inkasso/",
+  "chiffre": "Forsinkelsesrente au 1.1.2027",
+  "source": "lovdata.no, forsinkelsesrenteloven § 3, note de bas de page (forskrift Finansdepartementet de décembre)",
+  "relireLe": "2027-01-02"
+ },
+ {
+  "page": "/nb/tvangssalg/",
+  "chiffre": "Rettsgebyr 2027",
+  "source": "lovdata.no, rettsgebyrloven § 1, note de bas de page",
+  "relireLe": "2027-01-02"
+ },
+ {
+  "page": "/da/inkasso/",
+  "chiffre": "Udlånsrente au 1.1.2027 (2,25 % au 2026-12-10, donc morarente 10,25 % attendue)",
+  "source": "Nationalbanken, Statbank DNRENTD OIRNAA",
+  "relireLe": "2027-01-02"
+ },
+ {
+  "page": "/fi/velkaneuvonta/",
+  "chiffre": "Viitekorko au 1.1.2027 (MRO de la BCE à 2,65 % au 2026-12-10, donc 3,0 % attendu)",
+  "source": "Suomen Pankki, viitekorko ; BCE MRR_FR",
+  "relireLe": "2027-01-02"
+ },
+ {
+  "page": "/nb/namsmannen/",
+  "chiffre": "Livsoppholdssatser au 1.7.2027",
+  "source": "lovdata.no, forskrift 2014-06-13-724",
+  "relireLe": "2027-07-01"
+ }
+]

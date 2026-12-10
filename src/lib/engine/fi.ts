@@ -9,13 +9,16 @@ export function viivastyskorko(iso: string): number {
   return ([...v].reverse().find((x) => x.alkaen <= iso) ?? v[0]).korko + F.viivastyskorko.lisa;
 }
 
+/** Barème de suojaosuus en vigueur à une date (annuel, publié par Ulosottolaitos). Sans date : 2026, l'année des pages existantes. */
+export const suojaosuusVuosi = (iso: string = F.suojaosuus.alkaen) => (iso >= F.suojaosuus2027.alkaen ? F.suojaosuus2027 : F.suojaosuus);
+
 /** Suojaosuus mensuelle (30 jours) : débiteur + personnes à charge. */
-export const suojaosuusKk = (huollettavat: number) => r2((F.suojaosuus.velallinen + Math.max(0, Math.round(huollettavat)) * F.suojaosuus.huollettava) * F.suojaosuus.paivat);
+export const suojaosuusKk = (huollettavat: number, iso?: string) => { const s = suojaosuusVuosi(iso); return r2((s.velallinen + Math.max(0, Math.round(huollettavat)) * s.huollettava) * s.paivat); };
 
 /** Saisie mensuelle sur le salaire net (ulosottokaari 4:49, calcul publié par Ulosottolaitos) :
  *  ≤ P : rien ; P–2P : 2/3 de l'excédent ; 2P–4P : 1/3 du salaire ; > 4P : 1/3 de 4P + 4/5 du surplus, au plus la moitié. */
-export function ulosmittaus(netto: number, huollettavat: number) {
-  const P = suojaosuusKk(huollettavat); const u = F.ulosmittaus;
+export function ulosmittaus(netto: number, huollettavat: number, iso?: string) {
+  const P = suojaosuusKk(huollettavat, iso); const u = F.ulosmittaus;
   let maara = 0; let laji: 'ei' | 'tuloraja' | 'kolmasosa' | 'yla' = 'ei';
   if (netto > 4 * P) { maara = Math.min(u.enintaan * netto, u.kolmasosa * 4 * P + u.ylaOsuus * (netto - 4 * P)); laji = 'yla'; }
   else if (netto > 2 * P) { maara = u.kolmasosa * netto; laji = 'kolmasosa'; }
@@ -28,8 +31,8 @@ export function ulosmittaus(netto: number, huollettavat: number) {
 export const taulukkomaksu = (summa: number) => (summa <= 0 ? 0 : (F.taulukkomaksu.find((t) => summa <= t.asti) ?? F.taulukkomaksu[F.taulukkomaksu.length - 1]).maksu);
 
 /** Saisie d'une dette : montant mensuel, frais de table, mois nécessaires (sans intérêts ni mois libres). */
-export function ulosotto(o: { netto: number; huollettavat: number; velka: number }) {
-  const u = ulosmittaus(o.netto, o.huollettavat);
+export function ulosotto(o: { netto: number; huollettavat: number; velka: number; pvm?: string }) {
+  const u = ulosmittaus(o.netto, o.huollettavat, o.pvm);
   const maksu = taulukkomaksu(u.maara);
   const lyhennys = u.maara - maksu;
   return { ...u, taulukkomaksu: maksu, kuukaudet: lyhennys > 0 ? Math.ceil(o.velka / lyhennys) : 0 };

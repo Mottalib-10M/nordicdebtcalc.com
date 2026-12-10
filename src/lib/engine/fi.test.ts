@@ -1,8 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import { suojaosuusKk, ulosmittaus, taulukkomaksu, ulosotto, velkajarjestely, merkintaPoistuu, perintakulut, liikaa, velka, viivastyskorko, synthese } from './fi';
+import { suojaosuusVuosi, suojaosuusKk, ulosmittaus, taulukkomaksu, ulosotto, velkajarjestely, merkintaPoistuu, perintakulut, liikaa, velka, viivastyskorko, synthese } from './fi';
 describe('Suomi', () => {
   it('suojaosuus 2026 par mois (valeurs publiées par Ulosottolaitos)', () => {
     expect(suojaosuusKk(0)).toBe(990.9); expect(suojaosuusKk(1)).toBe(1280.4); expect(suojaosuusKk(2)).toBe(1569.9); expect(suojaosuusKk(3)).toBe(1859.4);
+  });
+  it('suojaosuus 2027 selon la date (valeurs publiées par Ulosottolaitos pour le 1.1.2027)', () => {
+    expect(suojaosuusVuosi('2026-12-31').vuosi).toBe(2026); expect(suojaosuusVuosi('2027-01-15').vuosi).toBe(2027);
+    expect(suojaosuusKk(0, '2027-01-15')).toBe(1013.4); expect(suojaosuusKk(1, '2027-01-15')).toBe(1309.5); expect(suojaosuusKk(2, '2027-01-15')).toBe(1605.6); expect(suojaosuusKk(3, '2027-01-15')).toBe(1901.7);
+    expect(ulosmittaus(1500, 0, '2027-01-15').suojaosuus).toBe(1013.4);
   });
   it('exemples officiels d’Ulosottolaitos (sans personne à charge)', () => {
     expect(ulosmittaus(900, 0).maara).toBe(0);

@@ -35,7 +35,7 @@
   ],
   "src": "inkassoforskriften"
  },
- "forsinkelsesrente": { "tillegg": 0.08, "satser": [{ "fra": "2026-07-01", "rente": 0.1225 }], "standardkompensasjon": 430, "src": "forsinkelsesrenteloven" },
+ "forsinkelsesrente": { "tillegg": 0.08, "satser": [{ "fra": "2026-01-01", "rente": 0.12 }, { "fra": "2026-07-01", "rente": 0.1225 }], "standardkompensasjon": 430, "src": "forsinkelsesrenteloven" },
  "anmerkning": { "ar": 4, "nyeSkrittAr": 4, "varselDager": 14, "src": "kredittopplysningsloven" },
  "tvangssalg": { "varselUker": 2, "uttalelseManeder": 1, "oppgjorManeder": 3, "budUker": 6, "innsigelseUker": 2, "ankeManeder": 1, "src": "tvangsfullbyrdelsesloven" },
  "utlegg": { "uttalelseUker": 3, "src": "tvangsfullbyrdelsesloven" },

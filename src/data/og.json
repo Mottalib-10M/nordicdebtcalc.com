@@ -6,21 +6,21 @@
    "file": "og-sv.png",
    "title": "Skulder 2026\nvad du får behålla, uträknat",
    "subtitle": "Skuldsanering · Löneutmätning · Inkasso · Betalningsanmärkning",
-   "badge": "Enligt lag, värden 2026 och 2027",
+   "badge": "Enligt lag, värden 2026",
    "brand": "Nordic Debt Calc"
   },
   {
    "file": "og-nb.png",
    "title": "Gjeld 2026\nhva du får beholde, utregnet",
    "subtitle": "Gjeldsordning · Utleggstrekk · Inkasso · Betalingsanmerkning",
-   "badge": "Etter loven, satser 2026 og 2027",
+   "badge": "Etter loven, satser 2026",
    "brand": "Nordic Debt Calc"
   },
   {
    "file": "og-da.png",
    "title": "Gæld 2026\nhvad du må beholde, udregnet",
    "subtitle": "Gældssanering · RKI · Inkasso · Fogedretten",
-   "badge": "Efter loven, satser 2026 og 2027",
+   "badge": "Efter loven, satser 2026",
    "brand": "Nordic Debt Calc"
   },
   {
@@ -34,7 +34,7 @@
    "file": "og-en.png",
    "title": "Debt in the Nordics 2026\nwhat you may keep, worked out",
    "subtitle": "Sweden · Norway · Denmark · Finland",
-   "badge": "From the statutes, 2026 and 2027 values",
+   "badge": "From the statutes, 2026 values",
    "brand": "Nordic Debt Calc"
   }
  ]
