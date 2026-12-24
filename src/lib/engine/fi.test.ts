@@ -43,7 +43,7 @@ describe('Suomi', () => {
     expect(liikaa(250, 3000)).toBe(40); expect(liikaa(100, 3000)).toBe(0);
   });
   it('intérêt, prescription, synthese', () => {
-    expect(viivastyskorko('2026-11-26')).toBeCloseTo(0.095, 10);
+    expect(viivastyskorko('2026-12-31')).toBeCloseTo(0.095, 10); expect(viivastyskorko('2027-01-01')).toBeCloseTo(0.1, 10);
     expect(velka({ maara: 3000, korko: 0.095, erapaiva: '2026-03-01', tuomio: false })).toEqual({ korkoKk: 23.75, vanhenee: '2029-03-01', lopullisesti: '2046-03-01' });
     expect(velka({ maara: 3000, korko: 0.095, erapaiva: '2026-03-01', tuomio: true }).vanhenee).toBe('2031-03-01');
     expect(synthese('2026-11-26')).toMatchObject({ minimumSeul: 990.9, dureePlan: 3, dureeFichage: 3 });

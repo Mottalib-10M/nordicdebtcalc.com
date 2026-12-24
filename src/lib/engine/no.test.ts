@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { NO, forsinkelsesrente, livsopphold, livsoppholdBarn, utleggstrekk, gjeldsordning, purregebyr, oppfordringsgebyr, salaer, inkassoKostnad, tungtOm, anmerkningSlettes, tvangssalg, synthese } from './no';
+import { NO, forsinkelsesrente, forsinkelsesrenteSats, livsopphold, livsoppholdBarn, utleggstrekk, gjeldsordning, purregebyr, oppfordringsgebyr, salaer, inkassoKostnad, tungtOm, anmerkningSlettes, tvangssalg, synthese } from './no';
 describe('Norge', () => {
   it('livsopphold : enslig + barn 8 år + bolig (forskrift §§ 3–4)', () => {
     expect(livsoppholdBarn(5)).toBe(3645); expect(livsoppholdBarn(6)).toBe(4835); expect(livsoppholdBarn(15)).toBe(7020);
@@ -37,5 +37,5 @@ describe('Norge', () => {
     expect(e.gebyr).toBeCloseTo(7.4 * 1345, 2); expect(e.begjaering).toBe('2026-09-15'); expect(e.uttalelse).toBe('2026-10-15'); expect(e.oppgjor).toBe('2027-01-15');
     const l = tvangssalg('losore', '2026-09-01'); expect(l.gebyr).toBeCloseTo(3.45 * 1345, 2); expect(l.oppgjor).toBeNull();
   });
-  it('synthese', () => { expect(forsinkelsesrente('2026-03-01')).toBe(0.12); expect(forsinkelsesrente('2026-11-26')).toBe(0.1225); expect(synthese('2026-11-26')).toMatchObject({ minimumSeul: 11388, dureePlan: 5, dureeFichage: 4, tauxRetard: 0.1225 }); });
+  it('synthese', () => { expect(forsinkelsesrente('2026-03-01')).toBe(0.12); expect(forsinkelsesrente('2026-12-31')).toBe(0.1225); expect(forsinkelsesrente('2027-01-01')).toBe(0.125); expect(forsinkelsesrenteSats('2026-12-31').standardkompensasjon).toBe(430); expect(forsinkelsesrenteSats('2027-01-01').standardkompensasjon).toBe(420); expect(synthese('2026-11-26')).toMatchObject({ minimumSeul: 11388, dureePlan: 5, dureeFichage: 4, tauxRetard: 0.1225 }); });
 });

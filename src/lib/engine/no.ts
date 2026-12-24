@@ -3,10 +3,11 @@ import N from '../../data/pays-no.json';
 export const NO = N;
 
 /** Forsinkelsesrente annuelle en vigueur à une date (forsinkelsesrenteloven § 3 ; taux fixé par forskrift chaque semestre). */
-export function forsinkelsesrente(iso: string): number {
+export function forsinkelsesrenteSats(iso: string) {
   const s = N.forsinkelsesrente.satser;
-  return ([...s].reverse().find((x) => x.fra <= iso) ?? s[0]).rente;
+  return [...s].reverse().find((x) => x.fra <= iso) ?? s[0];
 }
+export const forsinkelsesrente = (iso: string): number => forsinkelsesrenteSats(iso).rente;
 
 /** Tillegg pour un enfant selon son âge (forskrift om livsoppholdssatser § 4). */
 export const livsoppholdBarn = (alder: number) => (N.livsopphold.barn.find((b) => alder <= b.til) ?? N.livsopphold.barn[N.livsopphold.barn.length - 1]).belop;

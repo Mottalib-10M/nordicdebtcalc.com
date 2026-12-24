@@ -19,7 +19,7 @@
   "suoraVaatimus": 14, "suoraSuunnitelma": 20, "suoraYhteensa": 51,
   "src": "perintalaki"
  },
- "viivastyskorko": { "lisa": 0.07, "viitekorko": [{ "alkaen": "2026-01-01", "korko": 0.025 }, { "alkaen": "2026-07-01", "korko": 0.025 }], "src": "korkolaki" },
+ "viivastyskorko": { "lisa": 0.07, "viitekorko": [{ "alkaen": "2026-01-01", "korko": 0.025 }, { "alkaen": "2026-07-01", "korko": 0.025 }, { "alkaen": "2027-01-01", "korko": 0.03 }], "src": "korkolaki" },
  "merkinta": { "velkojaVuodet": 2, "viranomainenVuodet": 3, "konkurssiVuodet": 5, "maksunJalkeenKk": 1, "src": "luottotietolaki" },
  "vanhentuminen": { "yleinen": 3, "tuomio": 5, "lopullinen": 20, "lopullinenYksityinen": 25, "src": "vanhentumislaki" },
  "sources": {

@@ -25,7 +25,7 @@
  },
  {
   "page": "/nb/inkasso/",
-  "chiffre": "Forsinkelsesrente au 1.1.2027",
+  "chiffre": "Forsinkelsesrente 12,50 % et standardkompensasjon 420 kr au 1.1.2027 : saisis le 2026-12-24 (FOR-2026-12-17-2976), bascule par la date ; vérifier le site",
   "source": "lovdata.no, forsinkelsesrenteloven § 3, note de bas de page (forskrift Finansdepartementet de décembre)",
   "relireLe": "2027-01-02"
  },
@@ -43,7 +43,7 @@
  },
  {
   "page": "/fi/velkaneuvonta/",
-  "chiffre": "Viitekorko au 1.1.2027 (MRO de la BCE à 2,65 % au 2026-12-10, donc 3,0 % attendu)",
+  "chiffre": "Viitekorko 3 % au 1.1.2027 (viivästyskorko 10 %) : saisi le 2026-12-24 (communiqué Suomen Pankki du 22.12.2026), bascule par la date ; vérifier le site",
   "source": "Suomen Pankki, viitekorko ; BCE MRR_FR",
   "relireLe": "2027-01-02"
  },
