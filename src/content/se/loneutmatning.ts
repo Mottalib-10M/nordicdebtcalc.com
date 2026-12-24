@@ -1,8 +1,9 @@
 import { defineGuide, type Helpers } from '../../lib/guide-types';
 
 const bsp = (H: Helpers) => H.M.loneutmatning(H.ex.netPay, { vuxna: 1, barnAldrar: [H.ex.childAge], boende: H.ex.housing });
-const tabell = (H: Helpers) => {
-  const n = H.P.normalbelopp; const sv = H.lang === 'sv';
+// Table d'un barème annuel ; sans second argument : celui en vigueur le jour du build (H.P.normalbelopp).
+const tabell = (H: Helpers, n = H.P.normalbelopp) => {
+  const sv = H.lang === 'sv';
   const alder = (i: number) => (i === 0 ? `0–${n.barn[0].till}` : i === n.barn.length - 1 ? `${n.barn[i - 1].till + 1}+` : `${n.barn[i - 1].till + 1}–${n.barn[i].till}`);
   return H.table(sv ? ['Hushållsmedlem', `Normalbelopp per månad ${n.ar}`] : ['Household member', `Standard amount a month, ${n.ar}`], [
     [sv ? 'Ensamstående vuxen' : 'Single adult', H.kr(n.ensam)],
@@ -11,10 +12,30 @@ const tabell = (H: Helpers) => {
   ], undefined, ['l', 'r']);
 };
 
+// L'autre millésime : 2027 tant que 2026 est en vigueur (KFMFS 2026:3, décidé le 30.11.2026), puis 2026 pour mémoire.
+const annat = (H: Helpers) => {
+  const n = H.P.normalbelopp; const sv = H.lang === 'sv'; const nytt = n.ar < H.M.SE.normalbelopp2027.ar;
+  const o = nytt ? H.M.SE.normalbelopp2027 : H.M.SE.normalbelopp; const k = H.src(o.src, o.namn);
+  if (nytt) return sv
+    ? `<h2>Normalbeloppen ${o.ar}: gäller från 1 januari ${o.ar}</h2>
+${tabell(H, o)}
+<p>Kronofogden beslutade beloppen för ${o.ar} den 30 november 2026 i ${k}. De gäller från den 1 januari till den 31 december ${o.ar}: för en ensamstående vuxen höjs normalbeloppet från ${H.kr(n.ensam)} till ${H.kr(o.ensam)} i månaden. Räknaren på sidan byter till de nya beloppen vid årsskiftet.</p>`
+    : `<h2>Standard amounts for ${o.ar}: in force from 1 January ${o.ar}</h2>
+${tabell(H, o)}
+<p>Kronofogden set the ${o.ar} amounts on 30 November 2026 in ${k}. They apply from 1 January to 31 December ${o.ar}: for a single adult the standard amount rises from ${H.kr(n.ensam)} to ${H.kr(o.ensam)} a month. The calculator on this page switches to the new amounts at the turn of the year.</p>`;
+  return sv
+    ? `<h2>Normalbeloppen ${o.ar}, föregående år</h2>
+${tabell(H, o)}
+<p>Beloppen för ${o.ar} kom från ${k} och gällde till och med den 31 december ${o.ar}.</p>`
+    : `<h2>Standard amounts for ${o.ar}, the previous year</h2>
+${tabell(H, o)}
+<p>The ${o.ar} amounts came from ${k} and applied until 31 December ${o.ar}.</p>`;
+};
+
 export default defineGuide({
   id: 'se-loneutmatning', pays: 'se', rubrique: 'enforcement', order: 20, mini: 'se-loneutmatning',
   related: ['se-skuldsanering', 'se-betalningsforelaggande', 'se-inkassokrav', 'se-betalningsanmarkning'],
-  sources: ['utsokningsbalk', 'kfmfs'],
+  sources: ['utsokningsbalk', 'kfmfs', 'kfmfs2027'],
   local: {
     slug: 'loneutmatning',
     nav: 'Löneutmätning',
@@ -35,7 +56,8 @@ export default defineGuide({
     ],
     body: (H) => `<h2>Löneutmätning: normalbeloppen ${H.P.normalbelopp.ar}</h2>
 ${tabell(H)}
-<p>Beloppen kommer från ${H.src('kfmfs', 'Kronofogdens föreskrifter KFMFS 2025:1')}. Beloppen för nästa år publiceras normalt mot slutet av året; när de finns läggs de till här.</p>
+<p>Beloppen kommer från ${H.src(H.P.normalbelopp.src, `Kronofogdens föreskrifter ${H.P.normalbelopp.namn}`)}.</p>
+${annat(H)}
 <h2>Så räknas förbehållsbeloppet</h2>
 <p>${H.src('utsokningsbalk', 'Utsökningsbalken 7 kap. 4 och 5 §§')} säger att gäldenären alltid ska få behålla det som behövs för underhåll av sig själv, maken eller sambon och barnen. Normalbeloppen täcker de löpande levnadskostnaderna. Till dem läggs boendekostnaden. Är ni två vuxna med inkomst delas normalbeloppet för makar och boendekostnaden i förhållande till inkomsterna, så att du bara bär din andel.</p>
 <h2>Vad som händer i praktiken</h2>
@@ -62,7 +84,8 @@ ${tabell(H)}
     ],
     body: (H) => `<h2>Löneutmätning in Sweden: standard amounts for ${H.P.normalbelopp.ar}</h2>
 ${tabell(H)}
-<p>The amounts come from ${H.src('kfmfs', 'Kronofogden regulation KFMFS 2025:1')}. The next year's amounts are normally published towards the end of the year and will be added here once they are.</p>
+<p>The amounts come from ${H.src(H.P.normalbelopp.src, `Kronofogden regulation ${H.P.normalbelopp.namn}`)}.</p>
+${annat(H)}
 <h2>How the protected amount is worked out</h2>
 <p>${H.src('utsokningsbalk', 'Chapter 7, sections 4 and 5 of the Enforcement Code')} guarantee that the debtor keeps what is needed to support themselves, their spouse or partner and their children. The standard amounts cover everyday living costs, and housing is added on top. Where two adults both have income, the couple's standard amount and the housing cost are shared in proportion to income, so you carry only your share.</p>
 <h2>What happens in practice</h2>

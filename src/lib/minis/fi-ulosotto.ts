@@ -1,4 +1,4 @@
-import { ulosotto } from '../engine/fi';
+import { ulosotto, suojaosuusVuosi } from '../engine/fi';
 import { T, EX, money, unite, exemple, num } from './_kit';
 import type { MiniSpec } from '../mini-types';
 const eur = money('fi');
@@ -24,7 +24,7 @@ export default (l: string): MiniSpec => ({
         [T(l, 'Vapaakuukausia vuodessa ilman hakemusta', 'Payment-free months a year without applying'), num(r.vapaakuukaudet, l)],
       ],
       note: T(l, 'Laskettu 30 päivän kuukauden mukaan. Kestossa taulukkomaksu on vähennetty ulosmitatusta määrästä. Korkoja ja vapaakuukausia ei ole laskettu mukaan; vapaakuukaudet alkavat vasta, kun ulosmittaus on jatkunut vuoden.', 'Worked out for a 30-day month. The duration deducts the table fee from the amount garnished. Interest and payment-free months are not counted; payment-free months start only once garnishment has run for a year.'),
-      sources: T(l, 'Ulosottokaari 4 luku 48, 49, 52 ja 53 §; suojaosuus vuodelle 2026; asetus ulosottomaksuista 2 §.', 'Enforcement Code ch. 4 ss. 48, 49, 52 and 53; protected portion for 2026; Decree on enforcement fees s. 2.'),
+      sources: T(l, `Ulosottokaari 4 luku 48, 49, 52 ja 53 §; suojaosuus vuodelle ${suojaosuusVuosi().vuosi}; asetus ulosottomaksuista 2 §.`, `Enforcement Code ch. 4 ss. 48, 49, 52 and 53; protected portion for ${suojaosuusVuosi().vuosi}; Decree on enforcement fees s. 2.`),
     };
   },
 });

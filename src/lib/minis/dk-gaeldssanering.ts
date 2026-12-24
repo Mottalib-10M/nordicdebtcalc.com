@@ -1,4 +1,4 @@
-import { gaeldssanering, plusAr } from '../engine/dk';
+import { gaeldssanering, plusAr, raadighedAr } from '../engine/dk';
 import { T, EX, money, pct, unite, exemple, ages, moisAnnee } from './_kit';
 import { BUILD_TODAY } from '../today';
 import type { MiniSpec } from '../mini-types';
@@ -28,7 +28,7 @@ export default (l: string): MiniSpec => ({
         [T(l, 'Færdig, hvis kendelsen bliver endelig nu', 'Finished, if the order became final now'), moisAnnee(plusAr(BUILD_TODAY, r.ar), l)],
       ],
       note: T(l, 'Vejledende: skifteretten fastsætter afdraget. Rimelige udgifter til transport, samvær og særlige behov kan trækkes fra oveni.', 'Indicative: the bankruptcy court sets the instalment. Reasonable costs for transport, contact with children and special needs can be deducted as well.'),
-      sources: T(l, 'Konkursloven § 216, stk. 4; bekendtgørelse nr. 1133 af 2022 §§ 3, 5, 6 og 11 med satser for 2026.', 'Konkursloven s. 216(4); Executive Order 1133/2022 ss. 3, 5, 6 and 11 with the 2026 amounts.'),
+      sources: T(l, `Konkursloven § 216, stk. 4; bekendtgørelse nr. 1133 af 2022 §§ 3, 5, 6 og 11 med satser for ${raadighedAr().ar}.`, `Konkursloven s. 216(4); Executive Order 1133/2022 ss. 3, 5, 6 and 11 with the ${raadighedAr().ar} amounts.`),
     };
   },
 });

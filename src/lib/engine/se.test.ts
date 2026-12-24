@@ -15,24 +15,32 @@ describe('Sverige – inkasso', () => {
     expect(r.ranta).toBe(0); expect(r.avgifter).toBe(SE.inkasso.inkassokrav);
   });
 });
-import { forbehallsbelopp, loneutmatning, skuldsanering, anmarkningGallras, inkassoSteg, kontrolleraKrav, skuldebrev, normalbeloppBarn } from './se';
+import { forbehallsbelopp, loneutmatning, skuldsanering, anmarkningGallras, inkassoSteg, kontrolleraKrav, skuldebrev, normalbeloppBarn, normalbeloppAr } from './se';
+const D26 = '2026-06-01';
 describe('Sverige – förbehållsbelopp och utmätning', () => {
   it('ensam med barn 8 år och hyra', () => {
-    const f = forbehallsbelopp({ vuxna: 1, barnAldrar: [8], boende: 8000 });
-    expect(f.totalt).toBe(SE.normalbelopp.ensam + normalbeloppBarn(8) + 8000);
-    expect(normalbeloppBarn(8)).toBe(SE.normalbelopp.barn[1].belopp);
+    const f = forbehallsbelopp({ vuxna: 1, barnAldrar: [8], boende: 8000, datum: D26 });
+    expect(f.totalt).toBe(6243 + 4004 + 8000);
+    expect(normalbeloppBarn(8, D26)).toBe(SE.normalbelopp.barn[1].belopp);
+  });
+  it('normalbelopp 2027 selon la date (KFMFS 2026:3, en vigueur le 1.1.2027)', () => {
+    expect(normalbeloppAr('2026-12-31').ar).toBe(2026); expect(normalbeloppAr('2027-01-01').ar).toBe(2027);
+    const f = forbehallsbelopp({ vuxna: 1, barnAldrar: [8], boende: 8000, datum: '2027-01-01' });
+    expect(f.totalt).toBe(6300 + 4041 + 8000);
+    expect([3, 8, 12, 16].map((a) => normalbeloppBarn(a, '2027-06-01'))).toEqual([3367, 4041, 4714, 5387]);
+    expect(forbehallsbelopp({ vuxna: 2, barnAldrar: [], boende: 0, datum: '2027-06-01' }).vuxen).toBe(10407 / 2);
   });
   it('sambor delar gemensamma kostnader efter inkomst', () => {
-    const f = forbehallsbelopp({ vuxna: 2, barnAldrar: [], boende: 10000, andel: 0.6 });
+    const f = forbehallsbelopp({ vuxna: 2, barnAldrar: [], boende: 10000, andel: 0.6, datum: D26 });
     expect(f.totalt).toBeCloseTo(SE.normalbelopp.sambor / 2 + 6000, 5);
   });
   it('ingen utmätning under förbehållsbeloppet', () => {
-    expect(loneutmatning(5000, { vuxna: 1, barnAldrar: [], boende: 4000 }).utmatning).toBe(0);
+    expect(loneutmatning(5000, { vuxna: 1, barnAldrar: [], boende: 4000, datum: D26 }).utmatning).toBe(0);
   });
   it('skuldsanering över fem år, aldrig mer än skulden', () => {
-    const s = skuldsanering({ netto: 25000, skulder: 600000, vuxna: 1, barnAldrar: [8], boende: 8000 });
+    const s = skuldsanering({ netto: 25000, skulder: 600000, vuxna: 1, barnAldrar: [8], boende: 8000, datum: D26 });
     expect(s.ar).toBe(5); expect(s.totalt).toBe(s.perManad * 60); expect(s.avskrivs).toBe(600000 - s.totalt);
-    expect(skuldsanering({ netto: 90000, skulder: 1000, vuxna: 1, barnAldrar: [], boende: 0 }).totalt).toBe(1000);
+    expect(skuldsanering({ netto: 90000, skulder: 1000, vuxna: 1, barnAldrar: [], boende: 0, datum: D26 }).totalt).toBe(1000);
   });
 });
 describe('Sverige – anmärkning, steg, kontroll, skuldebrev', () => {

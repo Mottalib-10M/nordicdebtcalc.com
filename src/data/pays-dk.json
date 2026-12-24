@@ -11,7 +11,22 @@
    { "til": 17, "belob": 3970 }
   ],
   "transportGraense": 970,
-  "src": "gaeldssaneringsbek2026"
+  "src": "gaeldssaneringsbek2026",
+  "fra": "2026-01-01"
+ },
+ "raadighed2027": {
+  "_lu": "BEK nr. 1245 af 2. december 2026 (Lovtidende 2026-12-10), XML lu le 2026-12-24 ; en vigueur le 2027-01-01 pour les kendelser rendues après",
+  "ar": 2027,
+  "enlig": 8120,
+  "aegtefaelleTillaeg": 5660,
+  "barn": [
+   { "til": 1, "belob": 2220 },
+   { "til": 6, "belob": 2850 },
+   { "til": 17, "belob": 4090 }
+  ],
+  "transportGraense": 990,
+  "src": "gaeldssaneringsbek2027",
+  "fra": "2027-01-01"
  },
  "gaeldssanering": { "planAr": 3, "maksStudieAr": 6, "afgift": 0, "src": "konkursloven" },
  "rki": { "ar": 5, "privatGraense": 1000, "offentligGraense": 7500, "offentligVarselUger": 4, "src": "databeskyttelsesloven" },
@@ -40,6 +55,7 @@
  "sources": {
   "konkursloven": { "url": "https://www.retsinformation.dk/eli/lta/2024/1162", "label": { "da": "Konkursloven, §§ 197, 199, 216 og 229 (retsinformation.dk)", "en": "Danish Bankruptcy Act (konkursloven), ss. 197, 199, 216 and 229 (retsinformation.dk)" }, "statut": "lu" },
   "gaeldssaneringsbek": { "url": "https://www.retsinformation.dk/eli/lta/2022/1133", "label": { "da": "Bekendtgørelse nr. 1133 af 6. juli 2022 om gældssanering, §§ 3–6 og 11 (retsinformation.dk)", "en": "Danish Executive Order 1133/2022 on debt relief, ss. 3–6 and 11 (retsinformation.dk)" }, "statut": "lu" },
+  "gaeldssaneringsbek2027": { "url": "https://www.retsinformation.dk/eli/lta/2026/1245", "label": { "da": "Bekendtgørelse nr. 1245 af 2. december 2026: rådighedsbeløb fra 1. januar 2027 (retsinformation.dk)", "en": "Danish Executive Order 1245/2026: disposable amounts from 1 January 2027 (retsinformation.dk)" }, "statut": "lu" },
   "gaeldssaneringsbek2026": { "url": "https://www.retsinformation.dk/eli/lta/2025/1431", "label": { "da": "Bekendtgørelse nr. 1431 af 2025: rådighedsbeløb fra 1. januar 2026 (retsinformation.dk)", "en": "Danish Executive Order 1431/2025: disposable amounts from 1 January 2026 (retsinformation.dk)" }, "statut": "lu" },
   "borgerGaeldssanering": { "url": "https://www.borger.dk/oekonomi-skat-su/gaeld/gaeldssanering", "label": { "da": "borger.dk – Gældssanering", "en": "borger.dk – debt relief (official Danish citizen portal)" }, "statut": "lu" },
   "databeskyttelsesloven": { "url": "https://www.retsinformation.dk/eli/lta/2024/289", "label": { "da": "Databeskyttelsesloven, §§ 16, 17, 20 og 21 (retsinformation.dk)", "en": "Danish Data Protection Act, ss. 16, 17, 20 and 21 (retsinformation.dk)" }, "statut": "lu" },

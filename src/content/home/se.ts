@@ -33,6 +33,6 @@ export default defineHome({
 <h2>Lån mellan privatpersoner</h2>
 <p>Lånar du ut till en vän eller släkting, skriv ett ${H.a('se-skuldebrev', 'skuldebrev')}. Det visar beloppet, räntan och hur lånet ska betalas tillbaka, och det är underlaget om du senare behöver hjälp av Kronofogden.</p>
 <h2>Om räknarna</h2>
-<p>Varje räknare på webbplatsen bygger på lagtexten och de belopp som myndigheterna har publicerat, med länk till källan. Beloppen för ${H.P.normalbelopp.ar + 1} läggs till när de är beslutade. Resultaten är beräkningar, inte beslut: Kronofogden, domstolen eller borgenären avgör i ditt ärende. Räknarna sparar inget av det du skriver.</p>`,
+<p>Varje räknare på webbplatsen bygger på lagtexten och de belopp som myndigheterna har publicerat, med länk till källan. Normalbeloppen för 2027 är beslutade (KFMFS 2026:3) och står på sidan om ${H.a('se-loneutmatning', 'löneutmätning')}; räknarna använder dem från den 1 januari 2027. Resultaten är beräkningar, inte beslut: Kronofogden, domstolen eller borgenären avgör i ditt ärende. Räknarna sparar inget av det du skriver.</p>`,
   },
 });

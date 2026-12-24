@@ -1,4 +1,4 @@
-import { loneutmatning, SE } from '../engine/se';
+import { loneutmatning, SE, normalbeloppAr } from '../engine/se';
 import { T, EX, money, unite, exemple, ages, num } from './_kit';
 import type { MiniSpec } from '../mini-types';
 const kr = money('se');
@@ -29,7 +29,7 @@ export default (l: string): MiniSpec => ({
         [T(l, 'Över förbehållsbeloppet per månad', 'Above the protected amount each month'), kr(r.utmatning, l)],
       ],
       note: T(l, 'Räntan på skulderna är inte medräknad. Kronofogden prövar själv om du är insolvent.', 'Interest on the debts is not included. Kronofogden decides whether you are insolvent.'),
-      sources: T(l, 'Utsökningsbalken 7 kap. 4–5 §§; KFMFS 2025:1; skuldsaneringslag 7 och 34 §§.', 'Enforcement Code ch. 7 ss. 4–5; KFMFS 2025:1; Debt Restructuring Act ss. 7 and 34.'),
+      sources: T(l, `Utsökningsbalken 7 kap. 4–5 §§; ${normalbeloppAr().namn}; skuldsaneringslag 7 och 34 §§.`, `Enforcement Code ch. 7 ss. 4–5; ${normalbeloppAr().namn}; Debt Restructuring Act ss. 7 and 34.`),
     };
   },
 });

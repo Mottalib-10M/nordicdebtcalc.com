@@ -1,5 +1,6 @@
 /** Moteur Suède : fonctions pures, valeurs de data/pays-se.json (jamais en dur). Tests : se.test.ts. */
 import S from '../../data/pays-se.json';
+import { BUILD_TODAY } from '../today';
 export const SE = S;
 
 /** Dröjsmålsränta annuelle en vigueur à une date (ISO) : referensränta du semestre + tillägg (räntelag 6 §, 9 §). */
@@ -18,15 +19,19 @@ export function inkassoKostnad(o: { belopp: number; dagar: number; paminnelse: b
   return { ranteSats, ranta, avgifter, totalt: o.belopp + avgifter + ranta, tillagg: avgifter + ranta };
 }
 
-/** Normalbelopp d'un enfant selon son âge (KFMFS 2025:1, 3 §). */
-export const normalbeloppBarn = (alder: number) => (S.normalbelopp.barn.find((b) => alder <= b.till) ?? S.normalbelopp.barn[S.normalbelopp.barn.length - 1]).belopp;
+/** Normalbelopp en vigueur à une date (KFMFS annuel). Sans date : le jour du build, pour que pages et outils basculent
+ *  ensemble au 1er janvier (reconstruction programmée dans deploy.yml). */
+export const normalbeloppAr = (iso: string = BUILD_TODAY) => (iso >= S.normalbelopp2027.fran ? S.normalbelopp2027 : S.normalbelopp);
+
+/** Normalbelopp d'un enfant selon son âge (KFMFS, 2–3 §§). */
+export const normalbeloppBarn = (alder: number, iso?: string) => { const b = normalbeloppAr(iso).barn; return (b.find((x) => alder <= x.till) ?? b[b.length - 1]).belopp; };
 
 /** Förbehållsbelopp mensuel (UB 7 kap. 4–5 §§ ; KFMFS 2025:1) : normalbelopp du foyer + logement. Couple : normalbelopp
  *  de couple et frais communs (logement, enfants) partagés au prorata des revenus (`andel` = part du débiteur, 0–1). */
-export function forbehallsbelopp(o: { vuxna: 1 | 2; barnAldrar: number[]; boende: number; andel?: number }) {
-  const n = S.normalbelopp;
+export function forbehallsbelopp(o: { vuxna: 1 | 2; barnAldrar: number[]; boende: number; andel?: number; datum?: string }) {
+  const n = normalbeloppAr(o.datum);
   const vuxen = o.vuxna === 2 ? n.sambor / 2 : n.ensam;
-  const barn = o.barnAldrar.reduce((s, a) => s + normalbeloppBarn(a), 0);
+  const barn = o.barnAldrar.reduce((s, a) => s + normalbeloppBarn(a, o.datum), 0);
   const andel = o.vuxna === 2 ? Math.min(1, Math.max(0, o.andel ?? 0.5)) : 1;
   const gemensamt = (barn + Math.max(0, o.boende)) * andel;
   return { vuxen, barn: barn * andel, boende: Math.max(0, o.boende) * andel, totalt: vuxen + gemensamt };
@@ -92,4 +97,4 @@ export function skuldebrev(o: { belopp: number; ranta: number; manader: number; 
 }
 
 /** Chiffres clés pour l'accueil anglais. */
-export const synthese = (jour: string) => ({ minimumSeul: S.normalbelopp.ensam, minimumSrc: 'kfmfs', dureePlan: S.skuldsanering.planAr, dureePlanSrc: 'skuldsaneringslag', dureeFichage: S.anmarkning.privatAr, dureeFichageSrc: 'kreditupplysningslag', tauxRetard: drojsmalsranta(jour), tauxRetardSrc: 'rantelag' });
+export const synthese = (jour: string) => ({ minimumSeul: normalbeloppAr(jour).ensam, minimumSrc: normalbeloppAr(jour).src, dureePlan: S.skuldsanering.planAr, dureePlanSrc: 'skuldsaneringslag', dureeFichage: S.anmarkning.privatAr, dureeFichageSrc: 'kreditupplysningslag', tauxRetard: drojsmalsranta(jour), tauxRetardSrc: 'rantelag' });

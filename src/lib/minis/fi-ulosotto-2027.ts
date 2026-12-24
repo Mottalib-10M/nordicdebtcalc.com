@@ -3,7 +3,7 @@ import { T, EX, money, unite, exemple, num } from './_kit';
 import type { MiniSpec } from '../mini-types';
 const eur = money('fi');
 const V27 = suojaosuusVuosi('2027-01-01').alkaen;
-const V26 = suojaosuusVuosi().alkaen;
+const V26 = suojaosuusVuosi('2026-01-01').alkaen;
 export default (l: string): MiniSpec => ({
   title: T(l, 'Paljonko palkasta ulosmitataan vuonna 2027?', 'How much of your pay is garnished in 2027?'),
   cta: '',

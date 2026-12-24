@@ -8,6 +8,9 @@ on:
   workflow_run:
     workflows: [update-data]
     types: [completed]
+  # Barèmes annuels (SE, DK, FI) choisis par le jour du build : deux reconstructions au changement d'année, pas plus.
+  schedule:
+    - cron: '23 5 1,2 1 *'
   workflow_dispatch:
 
 permissions:

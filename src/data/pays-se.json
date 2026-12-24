@@ -55,6 +55,14 @@
    },
    "statut": "lu"
   },
+  "kfmfs2027": {
+   "url": "https://kronofogden.se/download/18.78fe46141a215717dac1522f/1796710893315/Kronofogdemyndighetens-foreskrifter-om-bestammande-av-forbehallsbeloppet-vid-loneutmatning-under-2027.pdf",
+   "label": {
+    "sv": "KFMFS 2026:3 – Kronofogdens föreskrifter om förbehållsbeloppet vid löneutmätning under 2027",
+    "en": "KFMFS 2026:3 – Kronofogden regulations on the protected amount for wage garnishment in 2027"
+   },
+   "statut": "lu"
+  },
   "utsokningsbalk": {
    "url": "https://data.riksdagen.se/dokument/sfs-1981-774.text",
    "label": {
@@ -135,7 +143,23 @@
    }
   ],
   "src": "kfmfs",
-  "_2027": "KFMFS för 2027 inte publicerad 2026-11-26"
+  "namn": "KFMFS 2025:1",
+  "fran": "2026-01-01"
+ },
+ "normalbelopp2027": {
+  "_lu": "KFMFS 2026:3, beslutad 2026-11-30, utkom 2026-12-08 ; PDF lu le 2026-12-24",
+  "ar": 2027,
+  "ensam": 6300,
+  "sambor": 10407,
+  "barn": [
+   { "till": 6, "belopp": 3367 },
+   { "till": 10, "belopp": 4041 },
+   { "till": 14, "belopp": 4714 },
+   { "till": 99, "belopp": 5387 }
+  ],
+  "src": "kfmfs2027",
+  "namn": "KFMFS 2026:3",
+  "fran": "2027-01-01"
  },
  "prisbasbelopp": {
   "2026": 59200,

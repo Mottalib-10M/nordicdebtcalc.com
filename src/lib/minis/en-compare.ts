@@ -8,7 +8,7 @@ import type { MiniSpec } from '../mini-types';
 import type { Synthese } from '../guide-types';
 const actifs = PAYS_LISTE.filter((p) => 'synthese' in MOTEURS[p]);
 const NOTE: Record<Pays, string> = {
-  se: 'Sweden: the standard amount (normalbelopp) for 2026. Reasonable housing costs and amounts for children are protected on top; Kronofogden takes the rest of your net pay.',
+  se: `Sweden: the standard amount (normalbelopp) for ${MOTEURS.se.normalbeloppAr().ar}. Reasonable housing costs and amounts for children are protected on top; Kronofogden takes the rest of your net pay.`,
   no: 'Norway: the living-allowance rate. Housing costs and additions for children come on top, and the enforcement officer may depart from the rate after an individual assessment.',
   dk: 'Denmark: the disposable amount used in debt relief, with housing deducted separately. Private creditors cannot garnish wages month by month in Denmark.',
   fi: 'Finland: the protected portion over a 30-day month. Above it only part of your pay is taken, never more than half.',

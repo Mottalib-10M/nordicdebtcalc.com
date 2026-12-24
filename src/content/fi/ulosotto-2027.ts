@@ -2,13 +2,14 @@ import { defineGuide, type Helpers } from '../../lib/guide-types';
 
 // Page de l'année suivante (MASTERFACTORY IV.8.4) : seulement les données 2027 publiées par Ulosottolaitos, comparées à 2026.
 const D27 = '2027-01-01';
+const D26 = '2026-01-01';
 const S27 = (H: Helpers) => H.M.suojaosuusVuosi(D27);
-const S26 = (H: Helpers) => H.M.suojaosuusVuosi();
-const bsp = (H: Helpers) => ({ u27: H.M.ulosmittaus(H.ex.netPay, H.ex.children, D27), u26: H.M.ulosmittaus(H.ex.netPay, H.ex.children) });
+const S26 = (H: Helpers) => H.M.suojaosuusVuosi(D26);
+const bsp = (H: Helpers) => ({ u27: H.M.ulosmittaus(H.ex.netPay, H.ex.children, D27), u26: H.M.ulosmittaus(H.ex.netPay, H.ex.children, D26) });
 const vertailu = (H: Helpers) => {
   const fi = H.lang === 'fi';
   const rivi = (n: number) => {
-    const a = H.M.suojaosuusKk(n); const b = H.M.suojaosuusKk(n, D27);
+    const a = H.M.suojaosuusKk(n, D26); const b = H.M.suojaosuusKk(n, D27);
     return [fi ? (n === 0 ? 'velallinen yksin' : `velallinen + ${n} huollettava${n > 1 ? 'a' : ''}`) : (n === 0 ? 'debtor alone' : `debtor + ${n} dependant${n > 1 ? 's' : ''}`), H.kr(a, 2), H.kr(b, 2), `+${H.kr(b - a, 2)}`];
   };
   return H.table(
@@ -47,7 +48,7 @@ export default defineGuide({
     intro: 'Ulosotto jättää vuonna 2027 palkasta enemmän, koska suojaosuus nousee vuodenvaihteessa. Syötä nettopalkkasi ja huollettavien määrä: laskuri näyttää ulosmittauksen 1.1.2027 alkaen ja vertaa sitä vuoteen 2026.',
     resume: (H) => {
       const s = S27(H); const v = S26(H); const b = bsp(H);
-      return `Ulosottolaitos on julkaissut vuoden ${s.vuosi} suojaosuuden. Se on ${H.kr(s.velallinen, 2)} päivässä velalliselle itselleen, kun se vuonna ${v.vuosi} on ${H.kr(v.velallinen, 2)}, ja ${H.kr(s.huollettava, 2)} päivässä jokaisesta huollettavasta aiemman ${H.kr(v.huollettava, 2)} sijaan. Kuukausipalkassa summat kerrotaan ${H.num(s.paivat)} päivällä, joten yksin elävän suojaosuus nousee ${H.kr(H.M.suojaosuusKk(0), 2)}:sta ${H.kr(H.M.suojaosuusKk(0, D27), 2)}:een. Uusia määriä sovelletaan palkkaan, joka maksetaan 1.1.2027 tai sen jälkeen, eikä niitä tarvitse hakea erikseen. Koska kaikki ulosmittauksen rajat lasketaan suojaosuudesta, myös kahden ja neljän suojaosuuden rajat siirtyvät ylöspäin. <!--ex-->Yhden lapsen yksinhuoltajalta, jonka nettopalkka on ${H.kr(H.ex.netPay)}, ulosmitataan vuonna 2027 ${H.kr(b.u27.maara, 2)} kuukaudessa, kun samasta palkasta vuonna 2026 meni ${H.kr(b.u26.maara, 2)}. Käteen jää siis ${H.kr(b.u26.maara - b.u27.maara, 2)} enemmän joka kuukausi.<!--/ex--> Muutos tuntuu eniten pienissä palkoissa, joissa ulosmitataan kaksi kolmasosaa suojaosuuden ylittävästä osasta. Suurissa palkoissa, joista menee kolmasosa, ulosmitattava määrä pysyy samana, mutta raja, jonka jälkeen ulosmittaus kasvaa, siirtyy hieman ylemmäs.`;
+      return `Ulosottolaitos on julkaissut vuoden ${s.vuosi} suojaosuuden. Se on ${H.kr(s.velallinen, 2)} päivässä velalliselle itselleen, kun se vuonna ${v.vuosi} on ${H.kr(v.velallinen, 2)}, ja ${H.kr(s.huollettava, 2)} päivässä jokaisesta huollettavasta aiemman ${H.kr(v.huollettava, 2)} sijaan. Kuukausipalkassa summat kerrotaan ${H.num(s.paivat)} päivällä, joten yksin elävän suojaosuus nousee ${H.kr(H.M.suojaosuusKk(0, D26), 2)}:sta ${H.kr(H.M.suojaosuusKk(0, D27), 2)}:een. Uusia määriä sovelletaan palkkaan, joka maksetaan 1.1.2027 tai sen jälkeen, eikä niitä tarvitse hakea erikseen. Koska kaikki ulosmittauksen rajat lasketaan suojaosuudesta, myös kahden ja neljän suojaosuuden rajat siirtyvät ylöspäin. <!--ex-->Yhden lapsen yksinhuoltajalta, jonka nettopalkka on ${H.kr(H.ex.netPay)}, ulosmitataan vuonna 2027 ${H.kr(b.u27.maara, 2)} kuukaudessa, kun samasta palkasta vuonna 2026 meni ${H.kr(b.u26.maara, 2)}. Käteen jää siis ${H.kr(b.u26.maara - b.u27.maara, 2)} enemmän joka kuukausi.<!--/ex--> Muutos tuntuu eniten pienissä palkoissa, joissa ulosmitataan kaksi kolmasosaa suojaosuuden ylittävästä osasta. Suurissa palkoissa, joista menee kolmasosa, ulosmitattava määrä pysyy samana, mutta raja, jonka jälkeen ulosmittaus kasvaa, siirtyy hieman ylemmäs.`;
     },
     faqs: (H) => {
       const s = S27(H);
@@ -80,7 +81,7 @@ ${rajat(H)}
     intro: 'Ulosotto in Finland leaves more of your pay in 2027, as the protected portion rises at the turn of the year. Enter net pay and dependants: the calculator shows garnishment from 1 January 2027 next to 2026.',
     resume: (H) => {
       const s = S27(H); const v = S26(H); const b = bsp(H);
-      return `The Finnish National Enforcement Authority has published the protected portion for ${s.vuosi}. It is ${H.kr(s.velallinen, 2)} a day for the debtor, up from ${H.kr(v.velallinen, 2)} in ${v.vuosi}, and ${H.kr(s.huollettava, 2)} a day for each dependant instead of ${H.kr(v.huollettava, 2)}. For monthly pay the daily amounts are multiplied by ${H.num(s.paivat)}, so a person living alone sees the protected portion rise from ${H.kr(H.M.suojaosuusKk(0), 2)} to ${H.kr(H.M.suojaosuusKk(0, D27), 2)}. The new amounts apply to pay made on or after 1 January 2027, with no application needed. Every garnishment band is a multiple of the protected portion, so the two-times and four-times limits move up too. <!--ex-->A single parent with one child and net pay of ${H.kr(H.ex.netPay)} has ${H.kr(b.u27.maara, 2)} garnished a month in 2027, against ${H.kr(b.u26.maara, 2)} from the same pay in 2026, which leaves ${H.kr(b.u26.maara - b.u27.maara, 2)} more each month.<!--/ex--> The change matters most for low pay, where two thirds of the amount above the protected portion is taken.`;
+      return `The Finnish National Enforcement Authority has published the protected portion for ${s.vuosi}. It is ${H.kr(s.velallinen, 2)} a day for the debtor, up from ${H.kr(v.velallinen, 2)} in ${v.vuosi}, and ${H.kr(s.huollettava, 2)} a day for each dependant instead of ${H.kr(v.huollettava, 2)}. For monthly pay the daily amounts are multiplied by ${H.num(s.paivat)}, so a person living alone sees the protected portion rise from ${H.kr(H.M.suojaosuusKk(0, D26), 2)} to ${H.kr(H.M.suojaosuusKk(0, D27), 2)}. The new amounts apply to pay made on or after 1 January 2027, with no application needed. Every garnishment band is a multiple of the protected portion, so the two-times and four-times limits move up too. <!--ex-->A single parent with one child and net pay of ${H.kr(H.ex.netPay)} has ${H.kr(b.u27.maara, 2)} garnished a month in 2027, against ${H.kr(b.u26.maara, 2)} from the same pay in 2026, which leaves ${H.kr(b.u26.maara - b.u27.maara, 2)} more each month.<!--/ex--> The change matters most for low pay, where two thirds of the amount above the protected portion is taken.`;
     },
     faqs: (H) => {
       const s = S27(H);

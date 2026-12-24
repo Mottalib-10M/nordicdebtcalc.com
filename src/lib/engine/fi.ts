@@ -1,5 +1,6 @@
 /** Moteur Finlande : fonctions pures, valeurs de data/pays-fi.json (jamais en dur). Tests : fi.test.ts (exemples officiels d'Ulosottolaitos). */
 import F from '../../data/pays-fi.json';
+import { BUILD_TODAY } from '../today';
 export const FI = F;
 const r2 = (x: number) => Math.round(x * 100) / 100;
 
@@ -9,8 +10,9 @@ export function viivastyskorko(iso: string): number {
   return ([...v].reverse().find((x) => x.alkaen <= iso) ?? v[0]).korko + F.viivastyskorko.lisa;
 }
 
-/** Barème de suojaosuus en vigueur à une date (annuel, publié par Ulosottolaitos). Sans date : 2026, l'année des pages existantes. */
-export const suojaosuusVuosi = (iso: string = F.suojaosuus.alkaen) => (iso >= F.suojaosuus2027.alkaen ? F.suojaosuus2027 : F.suojaosuus);
+/** Barème de suojaosuus en vigueur à une date (annuel, publié par Ulosottolaitos). Sans date : le jour du build, pour que pages et outils
+ *  basculent ensemble au 1er janvier (reconstruction programmée dans deploy.yml). */
+export const suojaosuusVuosi = (iso: string = BUILD_TODAY) => (iso >= F.suojaosuus2027.alkaen ? F.suojaosuus2027 : F.suojaosuus);
 
 /** Suojaosuus mensuelle (30 jours) : débiteur + personnes à charge. */
 export const suojaosuusKk = (huollettavat: number, iso?: string) => { const s = suojaosuusVuosi(iso); return r2((s.velallinen + Math.max(0, Math.round(huollettavat)) * s.huollettava) * s.paivat); };
@@ -70,4 +72,4 @@ export function velka(o: { maara: number; korko: number; erapaiva: string; tuomi
 }
 
 /** Chiffres clés pour l'accueil anglais. */
-export const synthese = (jour: string) => ({ minimumSeul: suojaosuusKk(0), minimumSrc: 'ulosottolaitos', dureePlan: F.velkajarjestely.vuodet, dureePlanSrc: 'velkajarjestelylaki', dureeFichage: F.merkinta.viranomainenVuodet, dureeFichageSrc: 'luottotietolaki', tauxRetard: viivastyskorko(jour), tauxRetardSrc: 'korkolaki' });
+export const synthese = (jour: string) => ({ minimumSeul: suojaosuusKk(0, jour), minimumSrc: 'ulosottolaitos', dureePlan: F.velkajarjestely.vuodet, dureePlanSrc: 'velkajarjestelylaki', dureeFichage: F.merkinta.viranomainenVuodet, dureeFichageSrc: 'luottotietolaki', tauxRetard: viivastyskorko(jour), tauxRetardSrc: 'korkolaki' });

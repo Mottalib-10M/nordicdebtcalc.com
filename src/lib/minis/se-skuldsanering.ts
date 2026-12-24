@@ -1,4 +1,4 @@
-import { skuldsanering, plusAr } from '../engine/se';
+import { skuldsanering, plusAr, normalbeloppAr } from '../engine/se';
 import { T, EX, money, pct, unite, exemple, ages, moisAnnee } from './_kit';
 import { BUILD_TODAY } from '../today';
 import type { MiniSpec } from '../mini-types';
@@ -27,7 +27,7 @@ export default (l: string): MiniSpec => ({
       ],
       alert: r.perManad === 0 ? T(l, 'Inget betalningsutrymme: Kronofogden kan bestämma en plan med noll kronor i månaden.', 'No room to pay: Kronofogden can set a plan at zero per month.') : undefined,
       note: T(l, 'Uppskattning med förbehållsbeloppet som riktmärke. Kronofogden prövar om du är kvalificerat insolvent och om skuldsanering är skälig.', 'Estimate using the protected amount as the benchmark. Kronofogden decides whether you are insolvent and whether restructuring is reasonable.'),
-      sources: T(l, 'Skuldsaneringslag (2016:675) 7, 9, 33 och 34 §§; KFMFS 2025:1.', 'Debt Restructuring Act (2016:675) ss. 7, 9, 33 and 34; KFMFS 2025:1.'),
+      sources: T(l, `Skuldsaneringslag (2016:675) 7, 9, 33 och 34 §§; ${normalbeloppAr().namn}.`, `Debt Restructuring Act (2016:675) ss. 7, 9, 33 and 34; ${normalbeloppAr().namn}.`),
     };
   },
 });

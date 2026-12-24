@@ -1,5 +1,6 @@
 /** Moteur Danemark : fonctions pures, valeurs de data/pays-dk.json (jamais en dur). Tests : dk.test.ts. */
 import D from '../../data/pays-dk.json';
+import { BUILD_TODAY } from '../today';
 export const DK = D;
 
 /** Morarente annuelle en vigueur à une date : udlånsrente de la Nationalbank au 1.1 / 1.7 + 8 points (renteloven § 5). */
@@ -8,19 +9,24 @@ export function morarente(iso: string): number {
   return ([...u].reverse().find((x) => x.fra <= iso) ?? u[0]).rente + D.morarente.tillaeg;
 }
 
+/** Satser en vigueur à une date (bekendtgørelse annuelle, kendelser rendues à partir du 1er janvier). Sans date : le jour
+ *  du build, pour que pages et outils basculent ensemble au 1er janvier (reconstruction programmée dans deploy.yml). */
+export const raadighedAr = (iso: string = BUILD_TODAY) => (iso >= D.raadighed2027.fra ? D.raadighed2027 : D.raadighed);
+
 /** Rådighedsbeløb d'un enfant selon son âge (bekendtgørelse om gældssanering § 6, stk. 3). */
-export const raadighedBarn = (alder: number) => (D.raadighed.barn.find((b) => alder <= b.til) ?? D.raadighed.barn[D.raadighed.barn.length - 1]).belob;
+export const raadighedBarn = (alder: number, iso?: string) => { const b = raadighedAr(iso).barn; return (b.find((x) => alder <= x.til) ?? b[b.length - 1]).belob; };
 
 /** Rådighedsbeløb mensuel du foyer (§ 11 : adulte, + tillæg pour l'ægtefælle/samlever ; § 6 : enfants). Le logement n'en fait pas partie (§ 5). */
-export function raadighed(o: { par: boolean; barnAldre: number[] }) {
-  const voksne = D.raadighed.enlig + (o.par ? D.raadighed.aegtefaelleTillaeg : 0);
-  const barn = o.barnAldre.reduce((s, a) => s + raadighedBarn(a), 0);
+export function raadighed(o: { par: boolean; barnAldre: number[]; dato?: string }) {
+  const n = raadighedAr(o.dato);
+  const voksne = n.enlig + (o.par ? n.aegtefaelleTillaeg : 0);
+  const barn = o.barnAldre.reduce((s, a) => s + raadighedBarn(a, o.dato), 0);
   return { voksne, barn, ialt: voksne + barn };
 }
 
 /** Gældssanering : paiement mensuel = revenus nets du foyer − logement raisonnable − rådighedsbeløb, plafonné au revenu net
  *  du débiteur (bek. § 3) ; total sur la durée (konkursloven § 216, stk. 4 : 3 ans) ; le reste est effacé. */
-export function gaeldssanering(o: { netto: number; partnerNetto?: number; bolig: number; gaeld: number; par: boolean; barnAldre: number[]; ar?: number }) {
+export function gaeldssanering(o: { netto: number; partnerNetto?: number; bolig: number; gaeld: number; par: boolean; barnAldre: number[]; ar?: number; dato?: string }) {
   const ar = o.ar ?? D.gaeldssanering.planAr;
   const r = raadighed(o);
   const perManed = Math.min(Math.max(0, o.netto), Math.max(0, Math.round(o.netto + (o.par ? o.partnerNetto ?? 0 : 0) - Math.max(0, o.bolig) - r.ialt)));
@@ -64,4 +70,4 @@ export function retsafgift(type: 'paakrav' | 'udlaeg' | 'auktion') {
 }
 
 /** Chiffres clés pour l'accueil anglais. Le Danemark n'a pas de saisie sur salaire pour les dettes privées : le minimum est le rådighedsbeløb de la gældssanering. */
-export const synthese = (jour: string) => ({ minimumSeul: D.raadighed.enlig, minimumSrc: 'gaeldssaneringsbek2026', dureePlan: D.gaeldssanering.planAr, dureePlanSrc: 'konkursloven', dureeFichage: D.rki.ar, dureeFichageSrc: 'databeskyttelsesloven', tauxRetard: morarente(jour), tauxRetardSrc: 'renteloven' });
+export const synthese = (jour: string) => ({ minimumSeul: raadighedAr(jour).enlig, minimumSrc: raadighedAr(jour).src, dureePlan: D.gaeldssanering.planAr, dureePlanSrc: 'konkursloven', dureeFichage: D.rki.ar, dureeFichageSrc: 'databeskyttelsesloven', tauxRetard: morarente(jour), tauxRetardSrc: 'renteloven' });

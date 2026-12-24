@@ -2,8 +2,9 @@ import { defineGuide, type Helpers } from '../../lib/guide-types';
 
 const GAELD = (H: Helpers) => H.ex.debt * 15;
 const bsp = (H: Helpers) => H.M.gaeldssanering({ netto: H.ex.netPay, bolig: H.ex.housing, gaeld: GAELD(H), par: false, barnAldre: [H.ex.childAge] });
-const satser = (H: Helpers) => {
-  const r = H.P.raadighed; const da = H.lang === 'da';
+// Table d'un millésime de satser ; sans second argument : celui en vigueur le jour du build (H.P.raadighed).
+const satser = (H: Helpers, r = H.P.raadighed) => {
+  const da = H.lang === 'da';
   return H.table(
     da ? ['Hvem', 'Rådighedsbeløb pr. måned'] : ['Who', 'Disposable amount per month'],
     [
@@ -17,6 +18,26 @@ const satser = (H: Helpers) => {
   );
 };
 
+// L'autre millésime : 2027 tant que 2026 est en vigueur (BEK nr. 1245 af 2.12.2026), puis 2026 pour mémoire.
+const andet = (H: Helpers) => {
+  const n = H.P.raadighed; const da = H.lang === 'da'; const nyt = n.ar < H.M.DK.raadighed2027.ar;
+  const o = nyt ? H.M.DK.raadighed2027 : H.M.DK.raadighed;
+  if (nyt) return da
+    ? `<h2>Rådighedsbeløb ${o.ar}: gælder fra 1. januar ${o.ar}</h2>
+${satser(H, o)}
+<p>Satserne for ${o.ar} står i ${H.src(o.src, 'bekendtgørelse nr. 1245 af 2. december 2026')}. Den træder i kraft den 1. januar ${o.ar} og gælder for kendelser om gældssanering, der afsiges efter dette tidspunkt: skyldnerens rådighedsbeløb stiger fra ${H.kr(n.enlig)} til ${H.kr(o.enlig)} om måneden. Beregneren på siden skifter til de nye satser ved årsskiftet.</p>`
+    : `<h2>Disposable amounts for ${o.ar}: in force from 1 January ${o.ar}</h2>
+${satser(H, o)}
+<p>The ${o.ar} amounts are in ${H.src(o.src, 'Executive Order 1245 of 2 December 2026')}. It enters into force on 1 January ${o.ar} and applies to debt relief orders made after that date: the debtor’s disposable amount rises from ${H.kr(n.enlig)} to ${H.kr(o.enlig)} a month. The calculator on this page switches to the new amounts at the turn of the year.</p>`;
+  return da
+    ? `<h2>Rådighedsbeløb ${o.ar}, året før</h2>
+${satser(H, o)}
+<p>Satserne for ${o.ar} stod i ${H.src(o.src, 'ændringsbekendtgørelsen for ' + o.ar)} og gjaldt for kendelser afsagt til og med den 31. december ${o.ar}.</p>`
+    : `<h2>Disposable amounts for ${o.ar}, the previous year</h2>
+${satser(H, o)}
+<p>The ${o.ar} amounts were in ${H.src(o.src, 'the amending order for ' + o.ar)} and applied to orders made up to 31 December ${o.ar}.</p>`;
+};
+
 export default defineGuide({
   id: 'dk-gaeldssanering',
   pays: 'dk',
@@ -24,7 +45,7 @@ export default defineGuide({
   order: 200,
   mini: 'dk-gaeldssanering',
   related: ['dk-rki', 'dk-fogedretten', 'dk-inkasso'],
-  sources: ['konkursloven', 'gaeldssaneringsbek', 'gaeldssaneringsbek2026', 'borgerGaeldssanering'],
+  sources: ['konkursloven', 'gaeldssaneringsbek', 'gaeldssaneringsbek2026', 'gaeldssaneringsbek2027', 'borgerGaeldssanering'],
   local: {
     slug: 'gaeldssanering',
     nav: 'Gældssanering',
@@ -53,7 +74,8 @@ export default defineGuide({
 <p>Reglerne står i ${H.src('konkursloven', 'konkurslovens afsnit om gældssanering')}. Efter § 197 kan skifteretten afsige kendelse, når du kan vise, at du er insolvent, og når kendelsen må forventes at give en varig forbedring af din økonomi. Du søger hos skifteretten, og ifølge ${H.src('borgerGaeldssanering', 'borger.dk')} koster det ikke noget at søge.</p>
 <h2>Sådan beregnes afdraget</h2>
 ${satser(H)}
-<p>Fremgangsmåden følger af ${H.src('gaeldssaneringsbek', 'bekendtgørelsen om gældssanering')}: fra din og din ægtefælles månedlige nettoindkomst trækkes en rimelig nettoboligudgift, udgifter til børn og samvær og rådighedsbeløbet. Resten er afdraget, som dog aldrig kan overstige din egen nettoindkomst. Satserne reguleres hvert år; tallene for ${H.P.raadighed.ar} står i ${H.src('gaeldssaneringsbek2026', 'ændringsbekendtgørelsen')}. I eksemplet er rådighedsbeløbet ${H.kr(b.raadighed)}.</p>
+${andet(H)}
+<p>Fremgangsmåden følger af ${H.src('gaeldssaneringsbek', 'bekendtgørelsen om gældssanering')}: fra din og din ægtefælles månedlige nettoindkomst trækkes en rimelig nettoboligudgift, udgifter til børn og samvær og rådighedsbeløbet. Resten er afdraget, som dog aldrig kan overstige din egen nettoindkomst. Satserne reguleres hvert år; tallene for ${H.P.raadighed.ar} står i ${H.src(H.P.raadighed.src, 'ændringsbekendtgørelsen')}. I eksemplet er rådighedsbeløbet ${H.kr(b.raadighed)}.</p>
 <h2>Tre år, og så er resten væk</h2>
 <p>Afdragsperioden begynder den første i måneden, efter at kendelsen er blevet endelig, og varer ${H.num(g.planAr)} år. Når den er slut, kan kreditorerne ikke kræve resten; i eksemplet bortfalder ${H.pct(b.andelBortfald, 0)} af gælden. Oplysning om en endeligt godkendt gældssanering må ikke videregives af et kreditoplysningsbureau; se siden om ${H.a('dk-rki', 'RKI')}.</p>
 <h2>Før du søger</h2>
@@ -88,7 +110,8 @@ ${satser(H)}
 <p>The rules are in the ${H.src('konkursloven', 'debt relief part of the Bankruptcy Act (konkursloven)')}. Under § 197 the court may make an order where you show that you are insolvent and the order can be expected to improve your situation lastingly. You apply to the bankruptcy court, and according to ${H.src('borgerGaeldssanering', 'borger.dk')}, the official citizen portal, applying is free.</p>
 <h2>How the instalment is worked out</h2>
 ${satser(H)}
-<p>The method follows the ${H.src('gaeldssaneringsbek', 'Executive Order on debt relief')}: from your and your spouse’s monthly net income, a reasonable net housing cost, costs for children and contact, and the disposable amount are deducted. What remains is the instalment, which can never exceed your own net income. The amounts are adjusted each year; those for ${H.P.raadighed.ar} are in the ${H.src('gaeldssaneringsbek2026', 'amending order')}. In the example the disposable amount is ${H.kr(b.raadighed)}.</p>
+${andet(H)}
+<p>The method follows the ${H.src('gaeldssaneringsbek', 'Executive Order on debt relief')}: from your and your spouse’s monthly net income, a reasonable net housing cost, costs for children and contact, and the disposable amount are deducted. What remains is the instalment, which can never exceed your own net income. The amounts are adjusted each year; those for ${H.P.raadighed.ar} are in the ${H.src(H.P.raadighed.src, 'amending order')}. In the example the disposable amount is ${H.kr(b.raadighed)}.</p>
 <h2>Three years, then the rest is gone</h2>
 <p>The period starts on the first day of the month after the order becomes final and lasts ${H.num(g.planAr)} years. Once it ends, creditors cannot claim the remainder; in the example ${H.pct(b.andelBortfald, 0)} of the debt lapses. A finally approved debt relief may not be disclosed by a credit reference agency; see the page on ${H.a('dk-rki', 'RKI')}.</p>
 <h2>Before you apply</h2>

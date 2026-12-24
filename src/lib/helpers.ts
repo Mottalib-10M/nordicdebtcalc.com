@@ -11,7 +11,8 @@ import { MOTEURS } from './engine/index';
 const esc = (s: string | number) => String(s).replace(/&(?!(?:[a-z]+|#\d+);)/g, '&amp;').replace(/</g, '&lt;');
 
 export function helpers(lang: Locale, pays: Pays): Helpers {
-  const P = PP[pays];
+  // Barème annuel en vigueur le jour du build : le texte des pages bascule avec les outils (moteurs : même règle).
+  const P = { ...PP[pays], ...(pays === 'se' ? { normalbelopp: MOTEURS.se.normalbeloppAr() } : pays === 'dk' ? { raadighed: MOTEURS.dk.raadighedAr() } : pays === 'fi' ? { suojaosuus: MOTEURS.fi.suojaosuusVuosi() } : {}) };
   return {
     lang, pays, P, M: MOTEURS[pays], ex: EX[pays], today: BUILD_TODAY,
     a: (id, text) => (ROUTES.some((r) => r.id === id) ? `<a href="${route(id, lang)}">${text}</a>` : text),

@@ -1,17 +1,24 @@
 import { describe, it, expect } from 'vitest';
-import { DK, morarente, raadighed, raadighedBarn, gaeldssanering, inkassoomkostninger, inkassoKostnad, rki, retsafgift, synthese } from './dk';
+import { DK, morarente, raadighed, raadighedBarn, raadighedAr, gaeldssanering, inkassoomkostninger, inkassoKostnad, rki, retsafgift, synthese } from './dk';
+const D26 = '2026-06-01';
 describe('Danmark', () => {
   it('morarente = udlånsrente + 8 points', () => { expect(morarente('2026-03-01')).toBeCloseTo(0.0975, 10); expect(morarente('2026-11-26')).toBeCloseTo(0.1, 10); });
   it('rådighedsbeløb 2026 (bek. 1431/2025)', () => {
-    expect(raadighedBarn(1)).toBe(2160); expect(raadighedBarn(2)).toBe(2770); expect(raadighedBarn(7)).toBe(3970); expect(raadighedBarn(17)).toBe(3970);
-    expect(raadighed({ par: false, barnAldre: [8] }).ialt).toBe(7900 + 3970);
-    expect(raadighed({ par: true, barnAldre: [] }).ialt).toBe(13400);
+    expect([1, 2, 7, 17].map((x) => raadighedBarn(x, D26))).toEqual([2160, 2770, 3970, 3970]);
+    expect(raadighed({ par: false, barnAldre: [8], dato: D26 }).ialt).toBe(7900 + 3970);
+    expect(raadighed({ par: true, barnAldre: [], dato: D26 }).ialt).toBe(13400);
+  });
+  it('satser 2027 selon la date (BEK nr. 1245 af 2.12.2026, en vigueur le 1.1.2027)', () => {
+    expect(raadighedAr('2026-12-31').ar).toBe(2026); expect(raadighedAr('2027-01-01').ar).toBe(2027);
+    expect([1, 2, 7, 17].map((x) => raadighedBarn(x, '2027-01-01'))).toEqual([2220, 2850, 4090, 4090]);
+    expect(raadighed({ par: false, barnAldre: [8], dato: '2027-01-01' }).ialt).toBe(8120 + 4090);
+    expect(raadighed({ par: true, barnAldre: [], dato: '2027-06-01' }).ialt).toBe(8120 + 5660);
   });
   it('gældssanering : 3 ans, plafonnée à la dette et au revenu du débiteur', () => {
-    const r = gaeldssanering({ netto: 24000, bolig: 7500, gaeld: 400000, par: false, barnAldre: [8] });
+    const r = gaeldssanering({ netto: 24000, bolig: 7500, gaeld: 400000, par: false, barnAldre: [8], dato: D26 });
     expect(r.perManed).toBe(24000 - 7500 - 11870); expect(r.ialt).toBe(4630 * 36); expect(r.bortfalder).toBe(400000 - 4630 * 36);
-    expect(gaeldssanering({ netto: 10000, partnerNetto: 60000, bolig: 0, gaeld: 1e6, par: true, barnAldre: [] }).perManed).toBe(10000);
-    expect(gaeldssanering({ netto: 9000, bolig: 6000, gaeld: 1e5, par: false, barnAldre: [] }).perManed).toBe(0);
+    expect(gaeldssanering({ netto: 10000, partnerNetto: 60000, bolig: 0, gaeld: 1e6, par: true, barnAldre: [], dato: D26 }).perManed).toBe(10000);
+    expect(gaeldssanering({ netto: 9000, bolig: 6000, gaeld: 1e5, par: false, barnAldre: [], dato: D26 }).perManed).toBe(0);
   });
   it('frais d’inkasso par tranche (bilag 1 et 2)', () => {
     expect(inkassoomkostninger(1000, false)).toBe(500); expect(inkassoomkostninger(1001, false)).toBe(850);

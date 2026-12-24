@@ -1,15 +1,21 @@
 [
  {
   "page": "/sv/loneutmatning/",
-  "chiffre": "Normalbelopp 2027 (KFMFS pour 2027)",
-  "source": "Kronofogden, föreskrifter om förbehållsbeloppet vid löneutmätning under 2027",
-  "relireLe": "2026-12-15"
+  "chiffre": "Bascule automatique sur les barèmes 2027 (SE 6 300 kr, DK 8 120 kr, FI 33,78 €) : reconstruction programmée les 1er et 2 janvier (deploy.yml) ; vérifier que le site affiche 2027, sinon relancer le déploiement",
+  "source": "KFMFS 2026:3 ; BEK nr. 1245 af 2.12.2026 ; ulosottolaitos.fi",
+  "relireLe": "2027-01-02"
+ },
+ {
+  "page": "/sv/loneutmatning/",
+  "chiffre": "Normalbelopp 2028 (KFMFS pour 2028, d'ordinaire fin novembre - début décembre)",
+  "source": "Kronofogden, föreskrifter om förbehållsbeloppet vid löneutmätning under 2028",
+  "relireLe": "2027-12-10"
  },
  {
   "page": "/da/gaeldssanering/",
-  "chiffre": "Rådighedsbeløb 2027 (bekendtgørelse om ændring af bekendtgørelse om gældssanering)",
+  "chiffre": "Rådighedsbeløb 2028 (bekendtgørelse om ændring af bekendtgørelse om gældssanering, d'ordinaire fin novembre - début décembre)",
   "source": "retsinformation.dk, Justitsministeriet",
-  "relireLe": "2026-12-15"
+  "relireLe": "2027-12-10"
  },
  {
   "page": "/sv/inkasso/",

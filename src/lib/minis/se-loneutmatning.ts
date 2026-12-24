@@ -1,4 +1,4 @@
-import { loneutmatning } from '../engine/se';
+import { loneutmatning, normalbeloppAr } from '../engine/se';
 import { T, EX, money, unite, exemple, ages, num } from './_kit';
 import type { MiniSpec } from '../mini-types';
 const kr = money('se');
@@ -32,7 +32,7 @@ export default (l: string): MiniSpec => ({
         [T(l, 'Boendekostnad som räknas', 'Housing cost counted'), kr(r.boende, l)],
       ],
       note: T(l, 'Kronofogden prövar om boendekostnaden är skälig och kan räkna med andra kostnader, till exempel umgänge eller sjukvård.', 'Kronofogden checks that the housing cost is reasonable and may add other costs, such as contact with children or healthcare.'),
-      sources: T(l, 'Utsökningsbalken 7 kap. 4–5 §§; KFMFS 2025:1 (normalbelopp 2026).', 'Enforcement Code ch. 7 ss. 4–5; KFMFS 2025:1 (2026 standard amounts).'),
+      sources: T(l, `Utsökningsbalken 7 kap. 4–5 §§; ${normalbeloppAr().namn} (normalbelopp ${normalbeloppAr().ar}).`, `Enforcement Code ch. 7 ss. 4–5; ${normalbeloppAr().namn} (${normalbeloppAr().ar} standard amounts).`),
     };
   },
 });
