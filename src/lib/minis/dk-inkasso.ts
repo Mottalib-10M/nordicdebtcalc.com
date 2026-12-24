@@ -11,7 +11,7 @@ export default (l: string): MiniSpec => ({
   inputs: [
     { id: 'fordring', label: T(l, 'Ubetalt beløb', 'Unpaid amount'), def: EX.dk.debt, unit: unite('dk'), max: 100000000, remember: 'ndc-dk-fordring' },
     { id: 'dage', label: T(l, 'Dage siden forfaldsdagen', 'Days since the due date'), def: 60, max: 3650 },
-    { id: 'hvem', label: T(l, 'Hvem inddriver gælden?', 'Who is collecting the debt?'), choisir: T(l, 'Vælg', 'Choose'), def: 0, options: [{ value: '1', label: T(l, 'Inkassobureau eller advokat', 'Collection agency or lawyer') }, { value: '2', label: T(l, 'Kreditor selv', 'The creditor itself') }] },
+    { id: 'hvem', label: T(l, 'Hvem inddriver gælden?', 'Who is collecting the debt?'), choisir: T(l, 'Vælg, hvem der inddriver gælden', 'Choose who is collecting the debt'), def: 0, options: [{ value: '1', label: T(l, 'Inkassobureau eller advokat', 'Collection agency or lawyer') }, { value: '2', label: T(l, 'Kreditor selv', 'The creditor itself') }] },
     { id: 'rykkere', label: T(l, 'Rykkere med gebyr', 'Reminders with a fee'), def: 3, options: [{ value: '0', label: '0' }, { value: '1', label: '1' }, { value: '2', label: '2' }, { value: '3', label: '3' }], avance: true },
   ],
   run: (v) => {
