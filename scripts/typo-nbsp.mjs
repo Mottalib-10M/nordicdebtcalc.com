@@ -126,6 +126,7 @@ function fix(html) {
         const av = str.slice(Math.max(0, off - 30), off), ap = str.slice(off + m.length, off + m.length + 8);
         return estVersion(av, ap) || estHeure(lang, m, av, ap) ? m : (decimales++, m.replace('.', ','));
       });
+      t = t.replace(/(?<=[\p{L}\d)])\.\.(?=\s|$)/gu, '.'); // abréviation en fin de phrase : « Inc.. », « 7 p.m.. »
       return t;
     };
     // Dans un JSON-LD, seul le contenu des chaînes est du texte : corriger un
