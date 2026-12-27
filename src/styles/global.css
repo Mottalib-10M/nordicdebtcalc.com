@@ -135,3 +135,6 @@ main td[data-long] { text-align: left; }
 :where(form, div, fieldset):has(> .grid-rows-subgrid) { align-content: start; }
 /* Dans une grille, le cadre du formulaire s'arrête sous ses champs au lieu de s'étirer à la hauteur du résultat. */
 .grid > form:has(> .grid-rows-subgrid) { align-self: start; }
+
+/* Lien brut dans un texte (sans classe) : souligné, sinon il a la couleur du texte et ne se voit pas (2026-12-27). */
+:where(main) :is(p, li, dd) a:not([class]) { text-decoration: underline; text-underline-offset: 3px; }
