@@ -14,7 +14,7 @@
   ],
   "src": "livsoppholdsforskrift"
  },
- "rettsgebyr": { "ar": 2026, "R": 1345, "utlegg": 0.69, "tvangssalgLosore": [1.25, 2.2], "tvangssalgEiendom": [1.1, 6.3], "src": "rettsgebyrloven" },
+ "rettsgebyr": { "ar": 2026, "R": 1345, "utlegg": 0.69, "tvangssalgLosore": [1.25, 2.2], "tvangssalgLosore2027": [1.04, 2.2], "_tvangssalgLosore2027": "LOV-2026-12-21-107, i kraft 1.1.2027 : 1,04 ganger rettsgebyret ved begjæringen (kapittel 8), lu le 2026-12-30 sur lovdata.no", "tvangssalgEiendom": [1.1, 6.3], "src": "rettsgebyrloven" },
  "gjeldsordning": { "planAr": 5, "maksAr": 10, "forhandlingManeder": 4, "sperreAr": 5, "src": "gjeldsordningsloven" },
  "inkasso": {
   "sats": 750,

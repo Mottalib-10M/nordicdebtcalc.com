@@ -74,11 +74,14 @@ export function anmerkningSlettes(dato: string, o: { betalt: boolean; nyeSkritt:
   return { ar, dato: plusAr(dato, ar), straks: o.betalt };
 }
 
+/** Facteurs du gebyr pour løsøre selon la date de la begjæring : 1,25 R, puis 1,04 R dès le 1.1.2027 (LOV-2026-12-21-107). */
+export const losoreSatser = (iso: string) => iso >= '2027-01-01' ? N.rettsgebyr.tvangssalgLosore2027 : N.rettsgebyr.tvangssalgLosore;
+
 /** Tvangssalg : gebyrs (rettsgebyrloven § 14) et jalons légaux minimaux à partir du varsel (tvangsfullbyrdelsesloven § 4-18 ; ch. 11 pour un bien immobilier). */
 export function tvangssalg(type: 'eiendom' | 'losore', varsel: string) {
-  const [a, b] = type === 'eiendom' ? N.rettsgebyr.tvangssalgEiendom : N.rettsgebyr.tvangssalgLosore;
   const R = N.rettsgebyr.R; const t = N.tvangssalg;
   const begjaering = plusDager(varsel, t.varselUker * 7);
+  const [a, b] = type === 'eiendom' ? N.rettsgebyr.tvangssalgEiendom : losoreSatser(begjaering);
   const uttalelse = plusManeder(begjaering, t.uttalelseManeder);
   const r2 = (x: number) => Math.round(x * 100) / 100;
   return { gebyrBegjaering: r2(a * R), gebyrSalg: r2(b * R), gebyr: r2((a + b) * R), begjaering, uttalelse, oppgjor: type === 'eiendom' ? plusManeder(uttalelse, t.oppgjorManeder) : null };

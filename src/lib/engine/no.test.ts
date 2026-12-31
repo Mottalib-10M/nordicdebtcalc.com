@@ -36,6 +36,10 @@ describe('Norge', () => {
     const e = tvangssalg('eiendom', '2026-09-01');
     expect(e.gebyr).toBeCloseTo(7.4 * 1345, 2); expect(e.begjaering).toBe('2026-09-15'); expect(e.uttalelse).toBe('2026-10-15'); expect(e.oppgjor).toBe('2027-01-15');
     const l = tvangssalg('losore', '2026-09-01'); expect(l.gebyr).toBeCloseTo(3.45 * 1345, 2); expect(l.oppgjor).toBeNull();
+    // LOV-2026-12-21-107 : 1,04 R pour une begjæring dès le 1.1.2027 ; bien immobilier inchangé
+    expect(tvangssalg('losore', '2026-12-17').gebyrBegjaering).toBeCloseTo(1.25 * 1345, 2);
+    expect(tvangssalg('losore', '2026-12-18').gebyrBegjaering).toBeCloseTo(1.04 * 1345, 2);
+    expect(tvangssalg('eiendom', '2027-02-01').gebyr).toBeCloseTo(7.4 * 1345, 2);
   });
   it('synthese', () => { expect(forsinkelsesrente('2026-03-01')).toBe(0.12); expect(forsinkelsesrente('2026-12-31')).toBe(0.1225); expect(forsinkelsesrente('2027-01-01')).toBe(0.125); expect(forsinkelsesrenteSats('2026-12-31').standardkompensasjon).toBe(430); expect(forsinkelsesrenteSats('2027-01-01').standardkompensasjon).toBe(420); expect(synthese('2026-11-26')).toMatchObject({ minimumSeul: 11388, dureePlan: 5, dureeFichage: 4, tauxRetard: 0.1225 }); });
 });

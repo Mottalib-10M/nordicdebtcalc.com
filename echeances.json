@@ -31,7 +31,7 @@
  },
  {
   "page": "/nb/tvangssalg/",
-  "chiffre": "Rettsgebyr 2027",
+  "chiffre": "Rettsgebyr 2027 (pas sur Lovdata le 2026-12-30 : 1 345 kr affiché ; 1,04 R pour løsøre dès le 1.1.2027 déjà saisi, LOV-2026-12-21-107) ; corriger aussi la phrase du 30 décembre dans src/content/no/tvangssalg.ts",
   "source": "lovdata.no, rettsgebyrloven § 1, note de bas de page",
   "relireLe": "2027-01-02"
  },

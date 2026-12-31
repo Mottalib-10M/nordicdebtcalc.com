@@ -8,7 +8,7 @@ const gebyr = (H: Helpers) => {
     nb ? ['Hva som selges', 'Ved begjæringen', 'Når salg besluttes', 'I alt'] : ['What is sold', 'On the request', 'When the sale is ordered', 'Total'],
     [
       [nb ? 'Bolig og annen fast eiendom' : 'Home and other real property', H.kr(g.tvangssalgEiendom[0] * R, 2), H.kr(g.tvangssalgEiendom[1] * R, 2), H.kr((g.tvangssalgEiendom[0] + g.tvangssalgEiendom[1]) * R, 2)],
-      [nb ? 'Løsøre' : 'Movables', H.kr(g.tvangssalgLosore[0] * R, 2), H.kr(g.tvangssalgLosore[1] * R, 2), H.kr((g.tvangssalgLosore[0] + g.tvangssalgLosore[1]) * R, 2)],
+      ...([[g.tvangssalgLosore, nb ? 'Løsøre, begjæring til og med 31. desember 2026' : 'Movables, request up to December 31, 2026'], [g.tvangssalgLosore2027, nb ? 'Løsøre, begjæring fra 1. januar 2027' : 'Movables, request from January 1, 2027']] as Array<[number[], string]>).map(([s, navn]) => [navn, H.kr(s[0] * R, 2), H.kr(s[1] * R, 2), H.kr((s[0] + s[1]) * R, 2)]),
     ],
     nb ? `Gebyr etter rettsgebyrloven § 14, rettsgebyr ${H.kr(R)} i ${g.ar}` : `Fees under section 14 of the Court Fees Act, fee unit ${H.kr(R)} in ${g.ar}`, ['l', 'r', 'r', 'r'],
   );
@@ -52,7 +52,7 @@ export default defineGuide({
 ${gebyr(H)}
 <p>Gebyrene følger av ${H.src('rettsgebyrloven', 'rettsgebyrloven § 14')} og regnes i rettsgebyr. Kreditor legger ut, men beløpene tas av kjøpesummen før noen kreditor får betalt. I tillegg kommer medhjelperens godtgjørelse. Det er derfor mye å spare på å løse saken før retten beslutter salg.</p>
 <h2>Løsøre</h2>
-<p>For bil, båt og annet løsøre er gebyrene lavere, og saken følger et annet kapittel i loven. Varselfristen på ${H.num(t.varselUker)} uker er den samme.</p>
+<p>For bil, båt og annet løsøre er gebyrene lavere, og saken følger et annet kapittel i loven. Varselfristen på ${H.num(t.varselUker)} uker er den samme. Fra 1. januar 2027 går gebyret for begjæringen ned fra ${H.num(H.P.rettsgebyr.tvangssalgLosore[0], 2)} til ${H.num(H.P.rettsgebyr.tvangssalgLosore2027[0], 2)} ganger rettsgebyret (<a href="https://lovdata.no/dokument/LTI/lov/2026-12-21-107" rel="noopener" target="_blank">lov 21. desember 2026 nr. 107</a>). Tabellen og kalkulatoren regner med rettsgebyret for ${H.P.rettsgebyr.ar}; satsen for 2027 sto ikke på Lovdata 30. desember 2026.</p>
 <h2>Før det går så langt</h2>
 <p>Ta kontakt med kreditor straks du får varselet, og be om en betalingsavtale. Er gjelden for stor til at det hjelper, kan en søknad om ${H.a('no-gjeldsordning', 'gjeldsordning')} stanse tvangssalget mens gjeldsforhandlingen pågår. Har du i stedet fått varsel om trekk i lønn, se siden om ${H.a('no-namsmannen', 'namsmannen')}.</p>`;
     },
@@ -87,7 +87,7 @@ ${gebyr(H)}
 ${gebyr(H)}
 <p>The fees come from ${H.src('rettsgebyrloven', 'section 14 of the Court Fees Act')} and are counted in court fee units. The creditor advances them, but they are taken from the price before any creditor is paid, together with the assistant’s remuneration. Settling the matter before the court orders a sale therefore saves a good deal.</p>
 <h2>Movables</h2>
-<p>For a car, a boat and other movable property the fees are lower and a different chapter of the Act applies. The ${H.num(t.varselUker)}-week notice period is the same.</p>
+<p>For a car, a boat and other movable property the fees are lower and a different chapter of the Act applies. The ${H.num(t.varselUker)}-week notice period is the same. From January 1, 2027 the fee for the request falls from ${H.num(H.P.rettsgebyr.tvangssalgLosore[0], 2)} to ${H.num(H.P.rettsgebyr.tvangssalgLosore2027[0], 2)} court fee units (<a href="https://lovdata.no/dokument/LTI/lov/2026-12-21-107" rel="noopener" target="_blank">Act LOV-2026-12-21-107</a>). The table and the calculator use the ${H.P.rettsgebyr.ar} fee unit; the 2027 unit was not on Lovdata on December 30, 2026.</p>
 <h2>Before it goes that far</h2>
 <p>Contact the creditor as soon as the notice arrives and ask for a payment arrangement. If the debt is too large for that, an application for ${H.a('no-gjeldsordning', 'debt settlement')} can halt enforcement while negotiations are open. If the notice concerns a deduction from pay instead, see the page on ${H.a('no-namsmannen', 'namsmannen')}.</p>`;
     },
